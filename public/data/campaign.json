@@ -41,17 +41,17 @@
   },
   "match": {
     "words": [
-      "\\bchristmas\\b", "\\bxmas\\b", "\\bfestive\\b", "no[eë]l", "\\byule\\b", "yuletide", "\\badvent\\b",
-      "\\bsanta\\b", "reindeer", "mince ?pie", "gingerbread", "mulled", "cranberr", "plum pudding",
-      "christmas pudding", "figgy", "egg ?nog", "wassail", "\\bspiced\\b", "cinnamon", "nutmeg",
-      "\\bclove\\b", "mistletoe", "\\bwinter\\b", "snowball", "\\bfrost(y|bite)?\\b", "\\bsnow\\b"
+      "\\bchristmas\\b", "\\bxmas\\b", "\\bfestive\\b", "no[eë]l\\b", "\\byule", "\\badvent\\b", "\\bsanta\\b",
+      "reindeer", "mince ?pie", "ginger ?bread", "\\bmulled\\b", "plum pudding", "christmas pudding", "figgy",
+      "egg ?nog", "wassail", "mistletoe", "\\bholly\\b", "\\bjingle\\b", "\\bsleigh\\b", "naughty (&|and) nice",
+      "\\bjule(bryg|øl|ol|bier)?\\b", "weihnacht", "\\bwinter\\b", "winterbock"
     ],
     "classics": [
-      "old tom", "king goblin", "winter warmer", "samichlaus", "our special ale", "sierra nevada celebration",
+      "\\bold tom\\b", "king goblin", "samichlaus", "our special ale", "sierra nevada celebration",
       "st\\.? ?bernardus (christmas|xmas)", "gouden carolus no[eë]l", "delirium no[eë]l", "bush de no[eë]l",
       "corsendonk christmas", "affligem no[eë]l", "n[oø]gne ø"
     ],
-    "exclude": [],
+    "exclude": ["hollyrood", "churros"],
     "alcohol_free": false
   },
   "blog_category": "christmas",
