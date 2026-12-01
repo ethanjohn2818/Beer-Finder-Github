@@ -242,7 +242,18 @@ const NAME_ALIASES = [
     // Normalise all of them to the real name so they stack as one card.
     [/\bjumbo jungle juice\b/gi, "Jungle Juice"],
     [/\bjungle juice tropical\b/gi, "Jungle Juice"],
-    [/\bjungle juice\b/gi, "Jumbo Jungle Juice"]
+    [/\bjungle juice\b/gi, "Jumbo Jungle Juice"],
+    // BrewDog x Mackie's Triple Ripple: Morrisons abbreviates "Rasp".
+    [/\brasp\b/gi, "Raspberry"],
+    // Shop taglines on beers the brewery names more plainly (all the same
+    // product): Greene King's 5% Abbot Ale is sold as "Abbot Rich & Malty
+    // Premium Ale"; Morrisons calls Landlord "Landlord Strong Pale Ale";
+    // Asda calls Northern Monk Heathen "Extra Hazy"; Kirkstall's own page
+    // calls Virtuous an "Aromatic Session IPA".
+    [/\babbot rich\s*&\s*malty\b/gi, "Abbot"],
+    [/\blandlord strong pale ale\b/gi, "Landlord Pale Ale"],
+    [/\bheathen extra hazy\b/gi, "Heathen Hazy"],
+    [/\bvirtuous aromatic\b/gi, "Virtuous"]
 ];
 
 function applyAliases(s) {
@@ -328,7 +339,10 @@ const STYLE_SUFFIX = new Set([
     // ("Adnams Southwold Ghost Ship" == "Adnams Ghost Ship"), and the
     // "Abbey" style word on Belgian abbey ales ("Leffe Blonde Abbey Beer"
     // == "Leffe Blonde").
-    "southwold", "abbey"
+    "southwold", "abbey",
+    // Collab partner some shops print and others don't (BrewDog x Mackie's
+    // Triple Ripple == BrewDog Triple Ripple).
+    "mackies"
 ]);
 
 // Words of 2+ chars, lowercased, punctuation stripped (keeps "af"). We also
