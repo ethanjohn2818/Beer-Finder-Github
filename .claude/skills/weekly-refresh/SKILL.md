@@ -15,17 +15,33 @@ report what you would have published instead.
 The scrapers can't run in the cloud (they need a real visible Chrome on
 Katie's laptop), so you work with the catalogue already in the repo.
 
+## Running unattended
+
+Nobody is watching this run, and nobody can answer a question.
+- Never stop to ask. Make the safest reasonable choice, carry on, and note
+  the choice in your summary.
+- Use only non-destructive git: no `checkout -B`, `reset --hard`,
+  `branch -D`, `clean`, or force pushes. Create branches with
+  `git switch -c` from an up-to-date base.
+- If a command is refused by a permission check, don't try to get round it
+  another way. Finish the rest, and quote the refusal in your summary.
+- **Never lose the week's work.** If publishing to `main` fails for any
+  reason (refused, conflicts you can't resolve, check failing), push your
+  commits to a `weekly-YYYY-MM-DD` branch instead and open a PR (step 6.3),
+  so Katie can publish it with one click.
+
 ## 0. Set up
 
 1. Make sure you're in the repository root (the folder with `CLAUDE.md`).
    Read `CLAUDE.md`, then `public/data/campaign.json`.
-2. Start from the latest live site:
-   `git fetch origin main && git checkout -B weekly-$(date +%F) origin/main`
-   (if your session tells you to use a particular branch name, use that
-   instead; you still publish by pushing to `main` in step 6).
+2. Start from the latest live site, non-destructively:
+   `git fetch origin main`, then `git switch -c weekly-$(date +%F) origin/main`
+   (if that branch name exists, add `-2`). If your session gives you a
+   branch name to use, use it; you still publish by pushing to `main` in
+   step 6.
 3. Run `npm run check`. If it fails before you've changed anything, the
-   maintainer's first job (step 4) is to fix that; if it can't, stop and
-   report what's broken.
+   maintainer's first job (step 4) is to fix that; if it can't, finish the
+   other steps anyway and report what's broken.
 
 ## 1. Campaign planner
 
@@ -67,17 +83,21 @@ weekly branch's base, `origin/main`), never in the commits you publish.
 ## 6. Publish (skip in a dry run)
 
 1. `git fetch origin main && git rebase origin/main` (Katie's scraper runs
-   also push to main). If the rebase conflicts, `git rebase --abort`, reset
-   your branch onto the new `origin/main`, and redo the conflicting step on
-   top of it (for `catalog.json`, re-apply your row removals to the fresh
-   file). Run `npm run check` again.
+   also push to main). If the rebase conflicts, `git rebase --abort`, make a
+   new branch from the fresh `origin/main` (`git switch -c weekly-DATE-2
+   origin/main`), `git cherry-pick` your commits onto it, and redo any
+   conflicting change by hand (for `catalog.json`, re-apply your row
+   removals to the fresh file). Run `npm run check` again.
 2. `git push origin HEAD:main`. It must be a fast-forward: never force-push
    main. On a network error retry up to 4 times (2s, 4s, 8s, 16s). If it's
    rejected because main moved, go back to 6.1.
-3. Review branch (if any): push it and open a PR against `main` with
+3. Review branch (if any), or the whole week's work if step 6.2 couldn't
+   publish: push the branch and open a PR against `main` with
    `gh api repos/ethanjohn2818/Beer-Finder-Github/pulls -f title=... -f head=BRANCH -f base=main -f body=...`
    explaining what it does and why it needs Katie's eye. If `gh` isn't
    available, push the branch and give its name in the summary.
+4. Confirm: `git fetch origin main && git log --oneline -5 origin/main`
+   shows your commits (or the PR exists). Say which in the summary.
 
 ## 7. Summary for Katie (your final message)
 
