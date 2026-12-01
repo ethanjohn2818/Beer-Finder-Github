@@ -15,7 +15,11 @@
     "debug": "node scripts/debugSearch.js",
     "report": "node scripts/matchReport.js",
     "migrate-supabase": "node scripts/migrateSupabase.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "check": "node scripts/checkSite.js",
+    "campaign": "node scripts/campaignBeers.js",
+    "dupes": "node scripts/findDupes.js",
+    "regroup-diff": "node scripts/regroupDiff.js",
+    "test": "node scripts/checkSite.js"
   },
   "keywords": [],
   "author": "",

@@ -1,0 +1,187 @@
+// ---------------------------------------------------------------
+// Pre-publish safety checks.   Run:  npm run check
+//
+// The weekly refresh agents (and anyone editing by hand) must get a clean
+// run before pushing to main, which deploys straight to the live site.
+// ERRORS fail the run (exit code 1). WARNINGS are printed but don't block.
+//
+// Checks: data JSON parses; campaign.json is well-formed and its beers and
+// blog links exist; every blog post is linked from the blog index and the
+// sitemap; internal /blog/ links resolve; blog posts have their SEO tags;
+// house style (no em dashes); JS parses; one cache-buster version site-wide;
+// every hop in beers.json has a profile in hops.json.
+// ---------------------------------------------------------------
+
+const fs = require("fs");
+const path = require("path");
+const { execFileSync } = require("child_process");
+const site = require("./lib/site");
+
+const errors = [];
+const warnings = [];
+const err = m => errors.push(m);
+const warn = m => warnings.push(m);
+const rel = f => path.relative(site.ROOT, f);
+
+// ---- 1. Data files parse -------------------------------------------
+const data = {};
+for (const name of fs.readdirSync(site.DATA).filter(f => f.endsWith(".json"))) {
+    try { data[name] = site.readJson(path.join(site.DATA, name)); }
+    catch (e) { err(`public/data/${name} is not valid JSON: ${e.message}`); }
+}
+
+// ---- 2. JavaScript parses ------------------------------------------
+for (const f of fs.readdirSync(site.PUBLIC).filter(f => f.endsWith(".js"))) {
+    try { execFileSync(process.execPath, ["--check", path.join(site.PUBLIC, f)], { stdio: "pipe" }); }
+    catch (e) { err(`public/${f} has a syntax error:\n${String(e.stderr || e.message).trim()}`); }
+}
+
+// ---- 3. Blog posts: index cards, sitemap, SEO tags -------------------
+const slugs = site.blogSlugs();
+const slugSet = new Set(slugs);
+const blogIndex = fs.readFileSync(path.join(site.PUBLIC, "blog", "index.html"), "utf8");
+const sitemap = fs.readFileSync(path.join(site.PUBLIC, "sitemap.xml"), "utf8");
+const cards = new Set([...blogIndex.matchAll(/class="blog-card" href="\/blog\/([a-z0-9-]+)"/g)].map(m => m[1]));
+const sitemapBlogs = new Set([...sitemap.matchAll(/\/blog\/([a-z0-9-]+)<\/loc>/g)].map(m => m[1]));
+
+for (const s of slugs) {
+    if (!cards.has(s)) err(`blog post "${s}" has no card in public/blog/index.html`);
+    if (!sitemapBlogs.has(s)) err(`blog post "${s}" is missing from public/sitemap.xml`);
+    const html = fs.readFileSync(path.join(site.PUBLIC, "blog", s, "index.html"), "utf8");
+    if (!/<title>[^<]{10,}<\/title>/.test(html)) err(`blog/${s}: missing or empty <title>`);
+    if (!/<meta name="description" content="[^"]{30,}"/.test(html)) err(`blog/${s}: missing meta description`);
+    if (!html.includes(`<link rel="canonical" href="https://mybeerfinder.co.uk/blog/${s}">`)) err(`blog/${s}: canonical URL doesn't match its folder`);
+    if (/noindex/.test(html)) err(`blog/${s}: has noindex (copied from _TEMPLATE without changing it?)`);
+    if (/POST TITLE HERE|YOUR-SLUG-HERE|DD Month/.test(html)) err(`blog/${s}: still contains _TEMPLATE placeholder text`);
+}
+for (const c of cards) if (!slugSet.has(c)) err(`blog index card links to /blog/${c}, which doesn't exist`);
+for (const s of sitemapBlogs) if (!slugSet.has(s)) err(`sitemap lists /blog/${s}, which doesn't exist`);
+
+// Sitemap basic shape + duplicates.
+const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+if ((sitemap.match(/<url>/g) || []).length !== (sitemap.match(/<\/url>/g) || []).length) err("sitemap.xml has unbalanced <url> tags");
+const dupLocs = locs.filter((l, i) => locs.indexOf(l) !== i);
+if (dupLocs.length) err(`sitemap.xml has duplicate URLs: ${[...new Set(dupLocs)].join(", ")}`);
+
+// ---- 4. Every HTML page: /blog links resolve, no em dashes, one ?v= --
+const versions = new Map();
+for (const f of site.htmlFiles()) {
+    const html = fs.readFileSync(path.join(site.PUBLIC, f), "utf8");
+    for (const m of html.matchAll(/href="\/blog\/([a-z0-9-]+)"/g)) {
+        if (!slugSet.has(m[1])) err(`${f} links to /blog/${m[1]}, which doesn't exist`);
+    }
+    if (html.includes("—")) err(`${f} contains an em dash (—); house style is commas or full stops`);
+    for (const m of html.matchAll(/\?v=([0-9a-z]+)/g)) {
+        if (!versions.has(m[1])) versions.set(m[1], f);
+    }
+}
+if (versions.size > 1) {
+    err(`mixed cache-buster versions in the HTML (${[...versions.keys()].join(", ")}); bump them all together`);
+}
+
+// ---- 5. Seasonal campaign -------------------------------------------
+const c = data["campaign.json"];
+if (c) {
+    const L = site.loadBeerLogic();
+    const isStr = v => typeof v === "string" && v.trim().length > 0;
+    if (typeof c.active !== "boolean") err("campaign.json: \"active\" must be true or false");
+    if (!/^[a-z0-9-]+$/.test(String(c.slug || ""))) err("campaign.json: \"slug\" must be lowercase letters, numbers and hyphens");
+    if (!isStr(c.name)) err("campaign.json: \"name\" is required");
+    for (const k of ["heading", "text", "button"]) if (!isStr((c.banner || {})[k])) err(`campaign.json: banner.${k} is required`);
+    for (const k of ["title", "intro", "meta_title", "meta_description"]) if (!isStr((c.page || {})[k])) err(`campaign.json: page.${k} is required`);
+
+    const dateRe = /^\d{4}-\d{2}-\d{2}$/;
+    for (const k of ["starts", "ends"]) if (c[k] !== undefined && !dateRe.test(c[k])) err(`campaign.json: "${k}" must be YYYY-MM-DD`);
+    if (c.starts && c.ends && c.starts > c.ends) err("campaign.json: \"starts\" is after \"ends\"");
+
+    const theme = c.theme || {};
+    let coloursOk = true;
+    for (const [k, v] of Object.entries(theme)) {
+        if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(v))) { err(`campaign.json: theme.${k} must be a hex colour like #1e6b4f`); coloursOk = false; }
+    }
+    // Readability: WCAG AA contrast (4.5:1) for every text/background pair the
+    // banner uses, so a theme can't ship unreadable text. Defaults mirror the CSS.
+    if (coloursOk) {
+        const lum = hex => {
+            let h = hex.slice(1);
+            if (h.length === 3) h = h.split("").map(x => x + x).join("");
+            const ch = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
+                .map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+            return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+        };
+        const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+        const t = Object.assign({ from: "#1e6b4f", to: "#14503b", text: "#ffffff", kicker_bg: "#e8b84b",
+            kicker_text: "#14503b", button: "#b23a2e", button_hover: "#933025" }, theme);
+        const pairs = [["text", "from"], ["text", "to"], ["kicker_text", "kicker_bg"]];
+        for (const [fg, bg] of pairs) {
+            const r = ratio(t[fg], t[bg]);
+            if (r < 4.5) err(`campaign.json: theme.${fg} on theme.${bg} is hard to read (contrast ${r.toFixed(2)}:1, needs 4.5:1)`);
+        }
+        for (const bg of ["button", "button_hover"]) {
+            const r = ratio("#ffffff", t[bg]);
+            if (r < 4.5) err(`campaign.json: white button text on theme.${bg} is hard to read (contrast ${r.toFixed(2)}:1, needs 4.5:1)`);
+        }
+    }
+
+    const m = c.match || {};
+    for (const key of ["words", "classics", "exclude"]) {
+        if (m[key] !== undefined && !Array.isArray(m[key])) { err(`campaign.json: match.${key} must be a list`); continue; }
+        (m[key] || []).forEach(src => {
+            try { new RegExp(src, "i"); } catch (e) { err(`campaign.json: match.${key} pattern "${src}" is not a valid regex (${e.message})`); }
+        });
+    }
+
+    // Text only: the site inserts every campaign string as plain text.
+    const walk = (v, where) => {
+        if (typeof v === "string") {
+            if (where.startsWith("match.")) return;   // regexes may contain < etc.
+            if (/<[a-z!/]/i.test(v)) err(`campaign.json: ${where} contains HTML; use plain text only`);
+            if (v.includes("—")) err(`campaign.json: ${where} contains an em dash (—)`);
+        } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${where}[${i}]`));
+        else if (v && typeof v === "object") Object.entries(v).forEach(([k, x]) => walk(x, where ? `${where}.${k}` : k));
+    };
+    walk(c, "");
+
+    for (const b of c.blogs || []) {
+        if (!slugSet.has(b.slug)) err(`campaign.json: blogs lists "${b.slug}", which isn't a blog post`);
+        if (!isStr(b.title)) err(`campaign.json: blog "${b.slug}" needs a title`);
+    }
+
+    if (L.campaignIsLive(c)) {
+        const beers = site.campaignBeers(c, { logic: L });
+        if (beers.length === 0) err(`campaign "${c.name}" is live but matches 0 beers; broaden match rules, pick another theme, or set active:false`);
+        else if (beers.length < 3) warn(`campaign "${c.name}" only matches ${beers.length} beer(s)`);
+        if (c.blog_category && !blogIndex.includes(`data-cat="${c.blog_category}"`)) {
+            warn(`campaign blog_category "${c.blog_category}" has no filter button/cards in the blog index`);
+        }
+        console.log(`Campaign "${c.name}" is live (${c.starts || "?"} to ${c.ends || "?"}), ${beers.length} matching beers, ${(c.blogs || []).length} linked posts.`);
+    } else {
+        console.log(`Campaign "${c.name || c.slug}" is not live today (banner hidden).`);
+    }
+
+    // Sitemap should list the live campaign page, and no ended ones.
+    const seasonalLocs = locs.filter(l => l.includes("/seasonal/")).map(l => l.split("/seasonal/")[1]);
+    if (L.campaignIsLive(c) && !seasonalLocs.includes(c.slug)) err(`sitemap.xml is missing https://mybeerfinder.co.uk/seasonal/${c.slug}`);
+    for (const s of seasonalLocs) {
+        if (!(L.campaignIsLive(c) && s === c.slug)) warn(`sitemap.xml lists /seasonal/${s}, which isn't the live campaign; replace or remove it`);
+    }
+
+    const redirects = fs.readFileSync(path.join(site.PUBLIC, "_redirects"), "utf8");
+    if (!/^\/seasonal\/\*\s+\/index\.html\s+200/m.test(redirects)) err("_redirects is missing the /seasonal/* rule the campaign page needs");
+}
+
+// ---- 6. Hop integrity (CLAUDE.md rule) -------------------------------
+if (data["beers.json"] && data["hops.json"]) {
+    const known = new Set(Object.keys(data["hops.json"]).map(k => k.toLowerCase()));
+    const missing = new Set();
+    for (const b of data["beers.json"]) for (const h of b.hops || []) if (!known.has(String(h).toLowerCase())) missing.add(h);
+    if (missing.size) err(`hops named in beers.json with no profile in hops.json: ${[...missing].join(", ")}`);
+}
+
+// ---- Report ------------------------------------------------------------
+for (const w of warnings) console.log(`WARN  ${w}`);
+for (const e of errors) console.log(`ERROR ${e}`);
+console.log(errors.length
+    ? `\n✗ ${errors.length} error(s), ${warnings.length} warning(s). Fix the errors before publishing.`
+    : `\n✓ All checks passed (${slugs.length} blog posts, ${warnings.length} warning(s)).`);
+process.exit(errors.length ? 1 : 0);

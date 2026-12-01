@@ -29,9 +29,9 @@
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261104a">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261104a">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261104a">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261201a">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261201a">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261201a">
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website">
@@ -50,7 +50,7 @@
     <meta name="twitter:image" content="https://mybeerfinder.co.uk/logo.png">
     <meta name="twitter:image:alt" content="MyBeerFinder logo">
 
-    <link rel="stylesheet" href="style.css?v=20261104a">
+    <link rel="stylesheet" href="style.css?v=20261201a">
 
     <!-- Structured data (helps Google understand the site) -->
     <script type="application/ld+json">
@@ -111,8 +111,8 @@
 
         <div class="nav-left">
             <a class="nav-brand" href="/" data-view="welcome">
-                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261104a" alt="" width="36" height="36" aria-hidden="true">
-                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261104a" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261201a" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261201a" alt="" width="36" height="36" aria-hidden="true">
                 <span class="brand-word">My<span class="brand-word-accent">Beer</span>Finder</span>
             </a>
             <a class="nav-btn nav-search-btn" href="/search" data-view="search">🔎 Search Beer</a>
@@ -133,7 +133,7 @@
                     <a class="nav-btn" href="/find" data-view="find">Find Your Flavour</a>
                     <a class="nav-btn" href="/hops" data-view="hops">Hops</a>
                     <a class="nav-btn" href="/brewery" data-view="brewery">Brewery</a>
-                    <a class="nav-btn" href="/christmas" data-view="christmas">Christmas</a>
+                    <a class="nav-btn" href="/" data-view="campaign" id="nav-campaign" hidden></a>
                 </div>
             </div>
             <div class="nav-group">
@@ -224,14 +224,15 @@
                 </div>
             </div>
 
-            <!-- Seasonal Christmas banner (links to the Christmas beers page) -->
-            <aside class="xmas-banner">
-                <div class="xmas-banner-text">
-                    <span class="xmas-banner-kicker">🎄 Seasonal</span>
-                    <h2>Christmas beers are here</h2>
-                    <p>Winter warmers, spiced ales and rich festive stouts, plus our guides to the Christmas beers drunk around the world. Find the perfect beer for the big day, or a gift for the beer lover in your life.</p>
+            <!-- Seasonal campaign banner. Filled from data/campaign.json by
+                 script.js (renderCampaign); stays hidden when no campaign is live. -->
+            <aside class="campaign-banner" id="campaign-banner" hidden>
+                <div class="campaign-banner-text">
+                    <span class="campaign-banner-kicker" id="campaign-kicker"></span>
+                    <h2 id="campaign-heading"></h2>
+                    <p id="campaign-text"></p>
                 </div>
-                <button type="button" class="xmas-banner-btn" onclick="navigate('christmas')">See Christmas beers &rsaquo;</button>
+                <button type="button" class="campaign-banner-btn" id="campaign-btn" onclick="navigate('campaign')"></button>
             </aside>
 
             <!-- Slideshow of ~30 hand-picked beers (built from the live catalogue
@@ -328,38 +329,20 @@
         </section>
 
 
-        <!-- CHRISTMAS VIEW -->
-        <section id="christmas-view" class="view hidden">
-            <div class="xmas-page-hero">
-                <h1>Christmas beers 🎄🍺</h1>
-                <p class="view-intro">Ho ho ho! The festive beers worth pouring this winter, from rich spiced stouts and warming old ales to the Christmas brews drunk around the world. Here are the ones we have found on UK supermarket shelves, with the cheapest shop for each.</p>
+        <!-- SEASONAL CAMPAIGN VIEW (/seasonal/<slug>). Every word on this page
+             comes from data/campaign.json, filled in by script.js. -->
+        <section id="campaign-view" class="view hidden">
+            <div class="campaign-page-hero">
+                <h1 id="campaign-title"></h1>
+                <p class="view-intro" id="campaign-intro"></p>
             </div>
 
-            <div class="ad-slot" data-ad="xmas-top"></div>
+            <div class="ad-slot" data-ad="campaign-top"></div>
 
-            <p id="xmas-count" class="results-count"></p>
-            <div id="xmas-results"></div>
+            <p id="campaign-count" class="results-count"></p>
+            <div id="campaign-results"></div>
 
-            <section class="view-article">
-                <h2>The most wonderful beers of the year</h2>
-                <p>Christmas is the one time of year when brewers really let loose: bigger, darker, spicier, and stronger. Think winter warmers laced with cinnamon and orange, imperial stouts that taste of Christmas pudding, Belgian Noël ales glowing ruby-red, and golden Scandinavian julebryg. The beers above are the genuinely festive and winter brews we have found in UK supermarkets right now. We only list beers that really fit the season, so the list is honest, and it fills out through December as the festive stock lands, so check back.</p>
-                <p>Shopping for someone else? A good bottle of winter ale or a rich pastry stout makes a lovely stocking filler, and our <button class="link-btn" data-view="gifts">Gifting</button> page has glassware and gift sets to go with it.</p>
-
-                <h2>Christmas beers around the world</h2>
-                <p>Ten guides to the festive beers of the season, and the traditions behind them:</p>
-                <ul class="xmas-blog-links">
-                    <li><a href="/blog/christmas-beers-around-the-world">Christmas beers around the world: a festive tour</a></li>
-                    <li><a href="/blog/what-is-a-winter-warmer">What is a winter warmer? The big beer of the cold months</a></li>
-                    <li><a href="/blog/belgian-christmas-ales">Belgian Christmas ales: the No&euml;l beers explained</a></li>
-                    <li><a href="/blog/british-christmas-ales">British Christmas ales and winter warmers</a></li>
-                    <li><a href="/blog/german-winter-beers">German winter beers: Winterbock, Doppelbock and Festbier</a></li>
-                    <li><a href="/blog/scandinavian-julebryg">Scandinavian julebryg: the Nordic Christmas brew</a></li>
-                    <li><a href="/blog/american-christmas-beers">American Christmas beers: Anchor, Celebration and friends</a></li>
-                    <li><a href="/blog/christmas-stouts-and-pastry-stouts">Christmas stouts: gingerbread, mince pie and pudding in a glass</a></li>
-                    <li><a href="/blog/mulled-beer-and-spiced-beer">Mulled beer and spiced beer: a cosy Christmas how-to</a></li>
-                    <li><a href="/blog/christmas-beer-and-food-pairing">Christmas beer and food pairing: what to drink with dinner</a></li>
-                </ul>
-            </section>
+            <section class="view-article" id="campaign-article"></section>
         </section>
 
 
@@ -702,8 +685,8 @@
 
     <footer class="footer">
         <div class="footer-brand">
-            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261104a" alt="" width="44" height="44" aria-hidden="true">
-            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261104a" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261201a" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261201a" alt="" width="44" height="44" aria-hidden="true">
             <span class="footer-brand-text">
                 <span class="footer-word">My<span class="brand-word-accent">Beer</span>Finder</span>
                 <span class="footer-tagline">Craft beer, decoded by its hops.</span>
@@ -760,12 +743,12 @@
 
     <!-- ?v= is a cache-buster: bump it whenever these files change so
          returning visitors never get a stale JS/CSS mix. -->
-    <script src="beerlogic.js?v=20261104a"></script>
-    <script src="script.js?v=20261104a"></script>
-    <script src="ads.js?v=20261104a"></script>
+    <script src="beerlogic.js?v=20261201a"></script>
+    <script src="script.js?v=20261201a"></script>
+    <script src="ads.js?v=20261201a"></script>
     <!-- User accounts (Supabase) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="auth.js?v=20261104a"></script>
+    <script src="auth.js?v=20261201a"></script>
 
 </body>
 </html>

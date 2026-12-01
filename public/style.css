@@ -499,7 +499,7 @@ main {
 --------------------------------------------------------------- */
 #results,
 #find-results,
-#xmas-results {
+#campaign-results {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
@@ -830,7 +830,7 @@ html[data-theme="dark"] .footer-icon-dark { display: block; }
 @media (max-width: 900px) {
     #results,
     #find-results,
-    #xmas-results {
+    #campaign-results {
         grid-template-columns: repeat(2, 1fr);
     }
     .list-grid {
@@ -860,7 +860,7 @@ html[data-theme="dark"] .footer-icon-dark { display: block; }
        keeps everything (hops, buy, compare). */
     #results,
     #find-results,
-    #xmas-results {
+    #campaign-results {
         grid-template-columns: repeat(2, 1fr);
         gap: 14px;
     }
@@ -2207,25 +2207,21 @@ html[data-theme="dark"] .blog-card-more { color: var(--amber); }
 .blog-card-cat.cat-hop   { background: var(--pale-ale);   color: var(--amber-dark); }
 .blog-card-cat.cat-style { background: var(--stout);      color: #fff; }
 .blog-card-cat.cat-good  { background: var(--blonde-ale); color: var(--amber-dark); border: 1px solid var(--pale-ale); }
-.blog-card-cat.cat-christmas { background: var(--xmas-red); color: #fff; }
+/* Seasonal posts (Christmas, Dry January...): one badge style for every
+   campaign; the badge's text names the season. */
+.blog-card-cat.cat-seasonal { background: #b23a2e; color: #fff; }
 html[data-theme="dark"] .blog-card-cat.cat-hop   { background: rgba(240,140,27,0.16); color: var(--amber-ale); }
 html[data-theme="dark"] .blog-card-cat.cat-style { background: #3a3c49; color: #fff; }
 html[data-theme="dark"] .blog-card-cat.cat-good  { background: rgba(240,140,27,0.10); color: var(--amber-ale); border-color: rgba(240,140,27,0.3); }
-html[data-theme="dark"] .blog-card-cat.cat-christmas { background: var(--xmas-red); color: #fff; }
+html[data-theme="dark"] .blog-card-cat.cat-seasonal { background: #b23a2e; color: #fff; }
 
 
 /* ---------------------------------------------------------------
-   Christmas: home-page banner + the Christmas beers page.
-   Festive accent tokens, kept local to these seasonal components so the
-   rest of the site stays on the amber brand palette.
+   Seasonal campaign: home-page banner + the /seasonal/<slug> page.
+   Colours come from data/campaign.json "theme" (set as --c-* custom
+   properties by script.js); the fallbacks below are the Christmas palette.
 --------------------------------------------------------------- */
-:root {
-    --xmas-green: #1e6b4f;   /* pine */
-    --xmas-green-deep: #14503b;
-    --xmas-red: #b23a2e;     /* warm cranberry */
-    --xmas-gold: #e8b84b;
-}
-.xmas-banner {
+.campaign-banner {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -2235,28 +2231,29 @@ html[data-theme="dark"] .blog-card-cat.cat-christmas { background: var(--xmas-re
     margin: 8px auto 0;
     padding: 24px 28px;
     border-radius: 18px;
-    background: linear-gradient(135deg, var(--xmas-green), var(--xmas-green-deep));
-    color: #fff;
+    background: linear-gradient(135deg, var(--c-from, #1e6b4f), var(--c-to, #14503b));
+    color: var(--c-text, #fff);
     box-shadow: var(--shadow-md);
 }
-.xmas-banner-text { flex: 1 1 320px; }
-.xmas-banner-kicker {
+.campaign-banner[hidden] { display: none; }
+.campaign-banner-text { flex: 1 1 320px; }
+.campaign-banner-kicker {
     display: inline-block;
     font-size: 0.72rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--xmas-green-deep);
-    background: var(--xmas-gold);
+    color: var(--c-kicker-text, #14503b);
+    background: var(--c-kicker-bg, #e8b84b);
     padding: 3px 10px;
     border-radius: 999px;
     margin-bottom: 8px;
 }
-.xmas-banner-text h2 { margin: 0 0 6px; font-size: 1.6rem; }
-.xmas-banner-text p { margin: 0; max-width: 60ch; line-height: 1.5; }
-.xmas-banner-btn {
+.campaign-banner-text h2 { margin: 0 0 6px; font-size: 1.6rem; color: inherit; }
+.campaign-banner-text p { margin: 0; max-width: 60ch; line-height: 1.5; }
+.campaign-banner-btn {
     flex: 0 0 auto;
-    background: var(--xmas-red);
+    background: var(--c-button, #b23a2e);
     color: #fff;
     border: none;
     border-radius: 999px;
@@ -2267,16 +2264,16 @@ html[data-theme="dark"] .blog-card-cat.cat-christmas { background: var(--xmas-re
     box-shadow: var(--shadow-sm);
     transition: transform 0.15s ease, background 0.15s ease;
 }
-.xmas-banner-btn:hover { transform: translateY(-2px); background: #933025; }
+.campaign-banner-btn:hover { transform: translateY(-2px); background: var(--c-button-hover, #933025); }
 
-.xmas-page-hero {
+.campaign-page-hero {
     text-align: center;
     max-width: 760px;
     margin: 0 auto 10px;
 }
-.xmas-page-hero h1 { margin-bottom: 8px; }
+.campaign-page-hero h1 { margin-bottom: 8px; }
 
-.xmas-blog-links {
+.campaign-blog-links {
     list-style: none;
     padding: 0;
     margin: 12px 0 0;
@@ -2284,12 +2281,12 @@ html[data-theme="dark"] .blog-card-cat.cat-christmas { background: var(--xmas-re
     grid-template-columns: repeat(2, 1fr);
     gap: 8px 24px;
 }
-.xmas-blog-links li { padding: 4px 0; }
+.campaign-blog-links li { padding: 4px 0; }
 
 @media (max-width: 640px) {
-    .xmas-banner { padding: 20px; }
-    .xmas-banner-btn { width: 100%; }
-    .xmas-blog-links { grid-template-columns: 1fr; }
+    .campaign-banner { padding: 20px; }
+    .campaign-banner-btn { width: 100%; }
+    .campaign-blog-links { grid-template-columns: 1fr; }
 }
 
 

@@ -560,6 +560,64 @@ function deriveFlavours(text) {
 }
 
 
+// ---- Seasonal campaign (data/campaign.json) ----------------------
+//
+// The home-page banner, the menu link and the /seasonal/<slug> page all come
+// from data/campaign.json, which the weekly refresh agents edit. This matcher
+// decides which catalogue beers belong on the campaign page. It lives here
+// (not in script.js) so the agents' Node scripts use exactly the same rules
+// as the live site.
+//
+// match.words     regex strings tested against name + style
+// match.classics  regex strings tested against name + style + brewery
+// match.breweries exact brewery names (case-insensitive)
+// match.alcohol_free  true to include every alcohol-free beer
+// match.exclude   regex strings that veto a beer (name + style + brewery)
+// match.min_abv / match.max_abv  bounds, applied only when a beer's ABV is known
+// A pattern that fails to compile is skipped, never fatal.
+function compileCampaignPattern(list) {
+    const parts = [];
+    (Array.isArray(list) ? list : []).forEach(src => {
+        try { new RegExp(src, "i"); parts.push(`(?:${src})`); } catch (e) { /* skip bad pattern */ }
+    });
+    return parts.length ? new RegExp(parts.join("|"), "i") : null;
+}
+
+function campaignMatcher(campaign) {
+    const m = (campaign && campaign.match) || {};
+    const words = compileCampaignPattern(m.words);
+    const classics = compileCampaignPattern(m.classics);
+    const exclude = compileCampaignPattern(m.exclude);
+    const breweries = new Set((m.breweries || []).map(b => String(b).trim().toLowerCase()));
+
+    return function (beer) {
+        const text = `${beer.name || ""} ${beer.style || ""}`;
+        const all = `${text} ${beer.brewery || ""}`;
+        if (exclude && exclude.test(all)) return false;
+        if (typeof beer.abv === "number") {
+            if (typeof m.min_abv === "number" && beer.abv < m.min_abv) return false;
+            if (typeof m.max_abv === "number" && beer.abv > m.max_abv) return false;
+        }
+        if (words && words.test(text)) return true;
+        if (classics && classics.test(all)) return true;
+        if (breweries.size && breweries.has(String(beer.brewery || "").trim().toLowerCase())) return true;
+        if (m.alcohol_free &&
+            ((typeof beer.abv === "number" && beer.abv > 0 && beer.abv <= 0.5) || looksAlcoholFree(text))) return true;
+        return false;
+    };
+}
+
+// Is the campaign live today? Needs active:true, and today within
+// starts..ends (inclusive) when those dates are given.
+function campaignIsLive(campaign, today = new Date()) {
+    if (!campaign || campaign.active !== true || !campaign.slug) return false;
+    const day = today.toISOString().slice(0, 10);
+    if (campaign.starts && day < campaign.starts) return false;
+    if (campaign.ends && day > campaign.ends) return false;
+    return true;
+}
+
+
 // Free-text search across name, brewery, style, hop and flavour.
 function beerMatchesQuery(beer, query) {
     const q = query.toLowerCase();

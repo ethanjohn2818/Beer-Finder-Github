@@ -1,0 +1,70 @@
+{
+  "_doc": "The seasonal campaign shown on the home page banner, the menu and the /seasonal/SLUG page. Edited by the weekly refresh agents (see .claude/skills/weekly-refresh/SKILL.md). Plain text only in every string, no HTML. Regex strings in match.* use JSON escaping (\\b not \b). Run `npm run check` after any edit.",
+  "active": true,
+  "slug": "christmas",
+  "name": "Christmas",
+  "starts": "2026-11-01",
+  "ends": "2026-12-26",
+  "nav_label": "Christmas",
+  "banner": {
+    "kicker": "🎄 Seasonal",
+    "heading": "Christmas beers are here",
+    "text": "Winter warmers, spiced ales and rich festive stouts, plus our guides to the Christmas beers drunk around the world. Find the perfect beer for the big day, or a gift for the beer lover in your life.",
+    "button": "See Christmas beers"
+  },
+  "page": {
+    "title": "Christmas beers 🎄🍺",
+    "intro": "Ho ho ho! The festive beers worth pouring this winter, from rich spiced stouts and warming old ales to the Christmas brews drunk around the world. Here are the ones we have found on UK supermarket shelves, with the cheapest shop for each.",
+    "meta_title": "Christmas beers to buy in the UK | MyBeerFinder",
+    "meta_description": "Festive winter beers to buy in the UK, spiced ales, winter warmers and Christmas stouts, plus guides to the Christmas beers of the world, with where each is cheapest.",
+    "empty_message": "No festive beers in the listings just yet. The Christmas stock starts landing through November and December, so check back soon. In the meantime, unwrap our Christmas beer guides below.",
+    "sections": [
+      {
+        "heading": "The most wonderful beers of the year",
+        "paragraphs": [
+          "Christmas is the one time of year when brewers really let loose: bigger, darker, spicier, and stronger. Think winter warmers laced with cinnamon and orange, imperial stouts that taste of Christmas pudding, Belgian Noël ales glowing ruby-red, and golden Scandinavian julebryg. The beers above are the genuinely festive and winter brews we have found in UK supermarkets right now. We only list beers that really fit the season, so the list is honest, and it fills out through December as the festive stock lands, so check back."
+        ]
+      }
+    ],
+    "gifting_cta": "Shopping for someone else? A good bottle of winter ale or a rich pastry stout makes a lovely stocking filler, and our Gifting page has glassware and gift sets to go with it.",
+    "blogs_heading": "Christmas beers around the world",
+    "blogs_intro": "Guides to the festive beers of the season, and the traditions behind them:"
+  },
+  "theme": {
+    "from": "#1e6b4f",
+    "to": "#14503b",
+    "text": "#ffffff",
+    "kicker_bg": "#e8b84b",
+    "kicker_text": "#14503b",
+    "button": "#b23a2e",
+    "button_hover": "#933025"
+  },
+  "match": {
+    "words": [
+      "\\bchristmas\\b", "\\bxmas\\b", "\\bfestive\\b", "no[eë]l", "\\byule\\b", "yuletide", "\\badvent\\b",
+      "\\bsanta\\b", "reindeer", "mince ?pie", "gingerbread", "mulled", "cranberr", "plum pudding",
+      "christmas pudding", "figgy", "egg ?nog", "wassail", "\\bspiced\\b", "cinnamon", "nutmeg",
+      "\\bclove\\b", "mistletoe", "\\bwinter\\b", "snowball", "\\bfrost(y|bite)?\\b", "\\bsnow\\b"
+    ],
+    "classics": [
+      "old tom", "king goblin", "winter warmer", "samichlaus", "our special ale", "sierra nevada celebration",
+      "st\\.? ?bernardus (christmas|xmas)", "gouden carolus no[eë]l", "delirium no[eë]l", "bush de no[eë]l",
+      "corsendonk christmas", "affligem no[eë]l", "n[oø]gne ø"
+    ],
+    "exclude": [],
+    "alcohol_free": false
+  },
+  "blog_category": "christmas",
+  "blogs": [
+    { "slug": "christmas-beers-around-the-world", "title": "Christmas beers around the world: a festive tour" },
+    { "slug": "what-is-a-winter-warmer", "title": "What is a winter warmer? The big beer of the cold months" },
+    { "slug": "belgian-christmas-ales", "title": "Belgian Christmas ales: the Noël beers explained" },
+    { "slug": "british-christmas-ales", "title": "British Christmas ales and winter warmers" },
+    { "slug": "german-winter-beers", "title": "German winter beers: Winterbock, Doppelbock and Festbier" },
+    { "slug": "scandinavian-julebryg", "title": "Scandinavian julebryg: the Nordic Christmas brew" },
+    { "slug": "american-christmas-beers", "title": "American Christmas beers: Anchor, Celebration and friends" },
+    { "slug": "christmas-stouts-and-pastry-stouts", "title": "Christmas stouts: gingerbread, mince pie and pudding in a glass" },
+    { "slug": "mulled-beer-and-spiced-beer", "title": "Mulled beer and spiced beer: a cosy Christmas how-to" },
+    { "slug": "christmas-beer-and-food-pairing", "title": "Christmas beer and food pairing: what to drink with dinner" }
+  ]
+}

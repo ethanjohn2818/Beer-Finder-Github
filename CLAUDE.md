@@ -57,9 +57,12 @@ fill-in feature.
   in `beers.json` needs an entry here).
 - `breweries.json` — brewery → "Town, Country".
 - `meta.json` — last-updated timestamp + per-shop counts (shown on Contact).
+- `campaign.json` — the seasonal campaign (see below); edited by the weekly
+  refresh agents.
 
 The only two files Katie edits by hand are `beers.json` and `hops.json`. The
-scrapers/build write everything else.
+scrapers/build write the catalogue files; the weekly agents write
+`campaign.json` and the blog.
 
 ## Deduplication / grouping (why the same beer stacks across shops)
 
@@ -78,14 +81,55 @@ The knobs, all in `beerlogic.js`:
 - `cleanName` strips pack sizes and stray counts ("x4"); `nameTokens`
   normalises "alcohol free"/"non alcoholic"/"low alcohol" → `af`.
 When Katie reports duplicate cards, add a targeted rule here (usually one line)
-rather than editing data. Verify by grouping the real `catalog.json` in Node and
-checking nothing distinct gets wrongly merged.
+rather than editing data. Verify with `npm run regroup-diff` (groups the real
+catalogue with the committed vs your working `beerlogic.js` and lists exactly
+which cards merged); `npm run dupes` lists likely duplicate pairs to judge.
+
+## Seasonal campaign (data-driven)
+
+The home-page banner, the campaign menu link and the page at
+`/seasonal/<slug>` (e.g. `/seasonal/christmas`) are all rendered by
+`script.js` from **`public/data/campaign.json`**: copy, dates (`starts`/`ends`,
+the banner hides itself outside them or when `active` is false), theme colours,
+linked blog posts, and the `match` rules that pick its beers. Switching
+campaign (Christmas → Dry January…) is a JSON edit, never an HTML/JS/CSS one.
+- Matching lives in `beerlogic.js` (`campaignMatcher`, `campaignIsLive`) so the
+  site and the Node scripts agree. `npm run campaign` prints exactly the beers
+  the page will show (`npm run campaign -- draft.json` tests a draft).
+- Text fields are inserted as plain text (no HTML). `_redirects` sends
+  `/seasonal/*` to the app; an ended campaign's URL shows a polite "finished"
+  page. The live campaign's URL belongs in `sitemap.xml`.
+
+## Checks before publishing
+
+`npm run check` (also `npm test`) must pass before anything is pushed to `main`:
+data JSON parses, campaign.json is valid (fields, dates, regexes, readable
+colour contrast, real blog links, live campaign matches ≥1 beer), every blog
+post has a card + sitemap entry + SEO tags and no template leftovers, internal
+`/blog/` links resolve, no em dashes anywhere in the HTML, JS parses, one
+`?v=` version site-wide, every hop in `beers.json` has a `hops.json` profile.
+
+## Weekly refresh agents
+
+A weekly cloud routine runs `.claude/skills/weekly-refresh/SKILL.md`, which
+drives four subagents in `.claude/agents/`:
+1. `campaign-planner` — keep or switch the campaign (UK beer calendar +
+   what's in stock), writes the campaign copy.
+2. `beer-curator` — writes `campaign.json` `match` rules; precision over recall.
+3. `blog-writer` — ~2 posts a week for the campaign, then evergreen posts.
+4. `site-maintainer` — dupes, junk listings, broken links, sourced hops; bigger
+   changes go to Katie as a PR, never straight to main.
+Content and safe fixes publish to `main` automatically once `npm run check`
+passes; Katie gets a plain-English summary. The scrapers are NOT part of this
+(they need her laptop). To run it by hand in any session: "run the weekly
+refresh" (or "weekly refresh, dry run" to publish nothing).
 
 ## The site (all client-side in `public/`)
 
 - `index.html` — single page; sections are "views" toggled by `script.js`
-  (Search, beer detail, Find-by-flavour, Hops, Brewery, Gifts, About, Contact,
-  Account, Leaderboard). Burger menu on the right; Search Beer button top-left.
+  (Search, beer detail, Find-by-flavour, Hops, Brewery, seasonal Campaign,
+  Gifts, About, Contact, Account, Leaderboard). Burger menu on the right;
+  Search Beer button top-left.
 - `script.js` — search/filter/sort, beer cards (shop + pack-size toggles,
   cheapest highlight), the **compare** feature (up to 4 beers), History-API
   routing (`VIEW_PATHS`/`PATH_VIEWS`; `_redirects` rewrites the real URLs

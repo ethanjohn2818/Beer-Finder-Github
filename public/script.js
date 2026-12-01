@@ -91,7 +91,6 @@ const VIEW_PATHS = {
     find:    "/find",
     hops:    "/hops",
     brewery: "/brewery",
-    christmas: "/christmas",
     partners: "/partners",
     gifts:   "/gifting",
     giftshop: "/gift-shop",
@@ -117,8 +116,6 @@ const VIEW_META = {
               "Explore the hops behind UK craft beer and what each one tastes like, citrus, pine, tropical and more."],
     brewery: ["Breweries & where they're based | MyBeerFinder",
               "Browse craft breweries stocked at UK supermarkets, where each is based, and the beers we found."],
-    christmas: ["Christmas beers to buy in the UK | MyBeerFinder",
-              "Festive winter beers to buy in the UK, spiced ales, winter warmers and Christmas stouts, plus guides to the Christmas beers of the world, with where each is cheapest."],
     partners: ["Partner breweries | MyBeerFinder",
               "The independent breweries we partner with, coming soon to MyBeerFinder."],
     gifts:   ["Gifting: craft beer gifts & glassware | MyBeerFinder",
@@ -135,14 +132,31 @@ const VIEW_META = {
               "See who's tried the most craft beers on MyBeerFinder."]
 };
 
+// The seasonal campaign (data/campaign.json), loaded at boot. Its page lives
+// at /seasonal/<slug>, so its URL and meta come from the data, not VIEW_PATHS.
+let campaign = null;
+
+function campaignPath() {
+    return campaign && campaign.slug ? `/seasonal/${campaign.slug}` : null;
+}
+
+// URL for a view: the fixed routes above, plus the data-driven campaign page.
+function viewPath(name) {
+    return name === "campaign" ? campaignPath() : VIEW_PATHS[name];
+}
+
 function applyViewMeta(name) {
-    const m = VIEW_META[name];
+    let m = VIEW_META[name];
+    if (name === "campaign" && campaign && campaign.page) {
+        m = [campaign.page.meta_title || `${campaign.name} beers | MyBeerFinder`,
+             campaign.page.meta_description || ""];
+    }
     if (!m) return;
     document.title = m[0];
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", m[1]);
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", "https://mybeerfinder.co.uk" + (VIEW_PATHS[name] || "/"));
+    if (canonical) canonical.setAttribute("href", "https://mybeerfinder.co.uk" + (viewPath(name) || "/"));
 }
 
 function showView(name) {
@@ -158,13 +172,13 @@ function showView(name) {
         btn.classList.toggle("active", btn.dataset.view === name);
     });
 
-    if (VIEW_PATHS[name]) applyViewMeta(name);   // only for real routes
+    if (viewPath(name)) applyViewMeta(name);   // only for real routes
 
     // Account / leaderboard content is built by auth.js (loaded after this).
     if (name === "account" && typeof renderAccount === "function") renderAccount();
     if (name === "leaderboard" && typeof renderLeaderboard === "function") renderLeaderboard();
     if (name === "contact" && typeof renderUserCount === "function") renderUserCount();
-    if (name === "christmas") buildChristmas();
+    if (name === "campaign") renderCampaignPage();
     // Re-render (not re-pick) on every visit, since another view's card grid
     // resets the shared cardData/cardState arrays this slideshow also uses.
     if (name === "welcome" && slideBeers.length) renderSlideshowCards();
@@ -174,7 +188,7 @@ function showView(name) {
 
 // Switch view AND update the URL (adds a browser history entry).
 function navigate(name) {
-    const path = VIEW_PATHS[name];
+    const path = viewPath(name);
     if (path && location.pathname !== path) {
         history.pushState({ view: name }, "", path);
     }
@@ -182,7 +196,10 @@ function navigate(name) {
 }
 
 // Show whichever view matches the current URL (first load + back/forward).
+// Any /seasonal/* URL opens the campaign page (it explains itself if that
+// campaign has ended).
 function routeFromUrl() {
+    if (location.pathname.startsWith("/seasonal/")) return showView("campaign");
     showView(PATH_VIEWS[location.pathname] || "welcome");
 }
 window.addEventListener("popstate", routeFromUrl);
@@ -195,7 +212,7 @@ document.querySelectorAll("[data-view]").forEach(el => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
         event.preventDefault();
         const name = el.dataset.view;
-        if (VIEW_PATHS[name]) navigate(name);
+        if (viewPath(name)) navigate(name);
         else showView(name);
     });
 });
@@ -247,6 +264,13 @@ let breweryData = {};   // lowercased brewery name -> "Town, Country"
 async function loadBeerData() {
 
     try {
+        // Seasonal campaign first, so the home banner appears as early as
+        // possible. A missing or broken file just means no campaign.
+        campaign = await fetch("data/campaign.json")
+            .then(r => r.ok ? r.json() : null)
+            .catch(() => null);
+        renderCampaign();
+
         const curated = await fetch("data/beers.json").then(r => r.json());
 
         hopData = await fetch("data/hops.json")
@@ -464,50 +488,150 @@ function showGlutenFree() {
 }
 
 // ---------------------------------------------------------------
-// Christmas: festive and winter beers, spiced ales, winter warmers, rich
-// Christmas stouts, Belgian Noel ales and Scandinavian julebryg. Deliberately
-// conservative, we never want to mislabel an everyday beer as festive, so this
-// matches clear Christmas/winter/spice signals plus a short list of classic
-// winter beers. The set stays honest, and fills out as festive stock lands.
+// Seasonal campaign (Christmas, Dry January, St Patrick's...). Everything
+// comes from data/campaign.json, edited weekly by the refresh agents, so a
+// new campaign never needs an HTML/JS/CSS change. The matching rules live in
+// beerlogic.js (campaignMatcher) so the agents' Node scripts agree with the
+// site. All campaign text goes in via textContent, never as HTML.
 // ---------------------------------------------------------------
-// Clear festive / winter / mulling-spice words. A beer with any of these in
-// its name or style is genuinely seasonal.
-const CHRISTMAS_WORDS =
-    /\bchristmas\b|\bxmas\b|\bfestive\b|no[eë]l|\byule\b|yuletide|\badvent\b|\bsanta\b|reindeer|mince ?pie|gingerbread|mulled|cranberr|plum pudding|christmas pudding|figgy|egg ?nog|wassail|\bspiced\b|cinnamon|nutmeg|\bclove\b|mistletoe|\bwinter\b|snowball|\bfrost(y|bite)?\b|\bsnow\b/i;
-// A short allowlist of classic winter / Christmas beers whose names don't
-// contain an obvious festive word (Old Tom, King Goblin, Samichlaus, the
-// Belgian Noels, Anchor's Our Special Ale, Sierra Nevada Celebration...).
-const WINTER_CLASSICS =
-    /old tom|king goblin|winter warmer|samichlaus|our special ale|sierra nevada celebration|st\.? ?bernardus (christmas|xmas)|gouden carolus no[eë]l|delirium no[eë]l|bush de no[eë]l|corsendonk christmas|affligem no[eë]l|n[oø]gne ø/i;
+const HEX_COLOUR = /^#[0-9a-f]{3,8}$/i;
 
-function isChristmas(beer) {
-    const name = `${beer.name || ""} ${beer.style || ""}`;
-    return CHRISTMAS_WORDS.test(name) ||
-           WINTER_CLASSICS.test(`${name} ${beer.brewery || ""}`);
+function campaignLive() {
+    return typeof campaignIsLive === "function" && campaignIsLive(campaign);
 }
 
-// Build the standalone Christmas page: filter the catalogue, sort by brewery
-// then name, and render into the page's own grid. Falls back to a friendly
-// message if no festive beers are in stock yet.
-function buildChristmas() {
-    const grid = document.getElementById("xmas-results");
-    const count = document.getElementById("xmas-count");
-    if (!grid) return;
+// Apply the campaign's colours as CSS custom properties on an element.
+function applyCampaignTheme(el) {
+    const t = (campaign && campaign.theme) || {};
+    const vars = { from: "--c-from", to: "--c-to", text: "--c-text", kicker_bg: "--c-kicker-bg",
+                   kicker_text: "--c-kicker-text", button: "--c-button", button_hover: "--c-button-hover" };
+    Object.entries(vars).forEach(([key, cssVar]) => {
+        if (HEX_COLOUR.test(String(t[key] || ""))) el.style.setProperty(cssVar, t[key]);
+    });
+}
 
-    const beers = allBeers.filter(isChristmas).sort((a, b) =>
-        (a.brewery || "").localeCompare(b.brewery || "") ||
-        (a.name || "").localeCompare(b.name || ""));
+// Home-page banner + menu link. Hidden when no campaign is live.
+function renderCampaign() {
+    const live = campaignLive();
+    const banner = document.getElementById("campaign-banner");
+    const nav = document.getElementById("nav-campaign");
 
-    if (!beers.length) {
-        grid.innerHTML = "<p class='searching'>No festive beers in the listings just yet. " +
-            "The Christmas stock starts landing through November and December, so check back soon. " +
-            "In the meantime, unwrap our <a href='/blog/christmas-beers-around-the-world'>Christmas beer guides</a> below.</p>";
-        if (count) count.textContent = "";
+    if (nav) {
+        nav.hidden = !live;
+        if (live) {
+            nav.textContent = campaign.nav_label || campaign.name;
+            nav.setAttribute("href", campaignPath());
+        }
+    }
+    if (!banner) return;
+    banner.hidden = !live;
+    if (!live) return;
+
+    const b = campaign.banner || {};
+    document.getElementById("campaign-kicker").textContent = b.kicker || "Seasonal";
+    document.getElementById("campaign-heading").textContent = b.heading || campaign.name;
+    document.getElementById("campaign-text").textContent = b.text || "";
+    document.getElementById("campaign-btn").textContent = `${b.button || `See ${campaign.name} beers`} ›`;
+    applyCampaignTheme(banner);
+}
+
+// The /seasonal/<slug> page: heading, intro, beer grid, article and blog links.
+function renderCampaignPage() {
+    const title = document.getElementById("campaign-title");
+    const intro = document.getElementById("campaign-intro");
+    const article = document.getElementById("campaign-article");
+    const grid = document.getElementById("campaign-results");
+    const count = document.getElementById("campaign-count");
+    if (!title || !grid) return;
+
+    article.textContent = "";
+    if (count) count.textContent = "";
+
+    // Still loading, or an old /seasonal/<slug> link for a campaign that ended.
+    const askedFor = location.pathname.startsWith("/seasonal/")
+        ? location.pathname.slice("/seasonal/".length).replace(/\/$/, "") : "";
+    if (!campaign) {
+        title.textContent = "Seasonal beers";
+        intro.textContent = "Loading…";
+        grid.textContent = "";
+        return;
+    }
+    if (!campaignLive() || (askedFor && askedFor !== campaign.slug)) {
+        title.textContent = "Seasonal beers";
+        intro.textContent = "That seasonal selection has finished. Have a browse of everything we stock instead.";
+        grid.innerHTML = "";
+        const p = document.createElement("p");
+        p.className = "searching";
+        const a = document.createElement("a");
+        a.href = "/search";
+        a.textContent = "Find a beer ›";
+        p.appendChild(a);
+        grid.appendChild(p);
         return;
     }
 
-    if (count) count.textContent = `${beers.length} beer${beers.length === 1 ? "" : "s"}`;
-    renderBeerCards(beers, grid);
+    const page = campaign.page || {};
+    title.textContent = page.title || `${campaign.name} beers`;
+    intro.textContent = page.intro || "";
+    applyViewMeta("campaign");
+
+    // Beer grid (needs the catalogue; re-run by loadBeerData once it's in).
+    if (allBeers.length) {
+        const beers = allBeers.filter(campaignMatcher(campaign)).sort((a, b) =>
+            (a.brewery || "").localeCompare(b.brewery || "") ||
+            (a.name || "").localeCompare(b.name || ""));
+        if (beers.length) {
+            if (count) count.textContent = `${beers.length} beer${beers.length === 1 ? "" : "s"}`;
+            renderBeerCards(beers, grid);
+        } else {
+            grid.innerHTML = "";
+            const p = document.createElement("p");
+            p.className = "searching";
+            p.textContent = page.empty_message || "No beers in this selection just yet, check back soon.";
+            grid.appendChild(p);
+        }
+    } else {
+        grid.innerHTML = "<p class='searching'>Loading beers…</p>";
+    }
+
+    // Article sections.
+    const addEl = (tag, text, cls) => {
+        const el = document.createElement(tag);
+        if (cls) el.className = cls;
+        el.textContent = text;
+        article.appendChild(el);
+        return el;
+    };
+    (page.sections || []).forEach(s => {
+        if (s.heading) addEl("h2", s.heading);
+        (s.paragraphs || []).forEach(t => addEl("p", t));
+    });
+    if (page.gifting_cta) {
+        const p = addEl("p", page.gifting_cta + " ");
+        const btn = document.createElement("button");
+        btn.className = "link-btn";
+        btn.textContent = "Visit Gifting ›";
+        btn.addEventListener("click", () => navigate("gifts"));
+        p.appendChild(btn);
+    }
+
+    // Links to this campaign's blog posts (slugs validated: a-z, 0-9, hyphens).
+    const blogs = (campaign.blogs || []).filter(b => /^[a-z0-9-]+$/.test(String(b.slug || "")));
+    if (blogs.length) {
+        addEl("h2", page.blogs_heading || `Read up on ${campaign.name}`);
+        if (page.blogs_intro) addEl("p", page.blogs_intro);
+        const ul = document.createElement("ul");
+        ul.className = "campaign-blog-links";
+        blogs.forEach(b => {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = `/blog/${b.slug}`;
+            a.textContent = b.title || b.slug;
+            li.appendChild(a);
+            ul.appendChild(li);
+        });
+        article.appendChild(ul);
+    }
 }
 
 function clearSearch() {
