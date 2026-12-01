@@ -330,7 +330,9 @@ function detectPackLabel(text) {
 // line and a useless "Marketplace." title; and groceries that sneak onto a
 // beer search, milk is sold in "pints" so it trips the volume check below.
 // The milk pattern deliberately spares "milk stout" and "milkshake" beers.
-const NON_BEER = /(drynites|dry nites|incontinence|bed[\s-]?mat|bed[\s-]?wetting|huggies|nappy|nappies|baby wipes|skip to content|pepsi|coca.cola|fentimans|dandelion\s*&?\s*burdock|lemonade|schweppes|sold by marketplace seller|\bmilk\b(?!\s*(?:stout|shake))|semi[\s-]?skimmed|skimmed milk|whole milk)/i;
+// innocent fruit smoothies ("innocent 750ml ... Creamy Smoothie") also turn
+// up on a Sainsbury's beer search; the 750ml passes the volume check.
+const NON_BEER = /(drynites|dry nites|incontinence|bed[\s-]?mat|bed[\s-]?wetting|huggies|nappy|nappies|baby wipes|skip to content|pepsi|coca.cola|fentimans|dandelion\s*&?\s*burdock|lemonade|schweppes|sold by marketplace seller|\bmilk\b(?!\s*(?:stout|shake))|semi[\s-]?skimmed|skimmed milk|whole milk|\binnocent\s+\d+\s*ml\b|creamy smoothie)/i;
 
 function looksLikeBeer(text) {
     if (!text) return false;

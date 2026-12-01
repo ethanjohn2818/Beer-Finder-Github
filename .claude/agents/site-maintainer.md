@@ -13,7 +13,7 @@ grouping rules and the house rules. You work in small, verified steps.
    different beers (flavour/strength variants, the alcohol-free version).
    Merge only true duplicates, where the extra words are shop wording or
    marketing, with a one-line `NAME_ALIASES` or `STYLE_SUFFIX` rule in
-   `public/beerlogic.js` (see the comments there). Then `npm run regroup-diff`
+   `public/beerlogic.js` (see the comments there). Then `npm run regroup-diff` (or `npm run regroup-diff -- <commit>` to compare with a commit from before this run)
    and confirm ONLY the intended cards merged. Revert the rule if anything
    else moved.
 2. **Junk and non-beers in the catalogue.** Scan `public/data/catalog.json`
