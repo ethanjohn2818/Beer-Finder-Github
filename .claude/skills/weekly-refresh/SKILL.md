@@ -18,6 +18,12 @@ Katie's laptop), so you work with the catalogue already in the repo.
 ## Running unattended
 
 Nobody is watching this run, and nobody can answer a question.
+- **The run ends the moment your turn ends.** Anything still running in the
+  background is killed and nothing wakes you up again. So run every
+  subagent in the FOREGROUND (Agent tool with `run_in_background: false`)
+  and wait for its result; never end your turn to "wait for a notification";
+  don't use background tasks, sleeps or scheduled check-ins. Keep working
+  until step 7's summary is written.
 - Never stop to ask. Make the safest reasonable choice, carry on, and note
   the choice in your summary.
 - Use only non-destructive git: no `checkout -B`, `reset --hard`,
@@ -45,7 +51,7 @@ Nobody is watching this run, and nobody can answer a question.
 
 ## 1. Campaign planner
 
-Run the **campaign-planner** subagent (Agent tool, subagent type
+Run the **campaign-planner** subagent in the foreground (Agent tool, `run_in_background: false`, subagent type
 `campaign-planner`; if subagents aren't available, follow
 `.claude/agents/campaign-planner.md` yourself). Tell it today's date. Get back
 its keep/switch decision and its brief for the curator.
