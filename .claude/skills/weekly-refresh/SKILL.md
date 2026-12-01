@@ -19,11 +19,15 @@ Katie's laptop), so you work with the catalogue already in the repo.
 
 Nobody is watching this run, and nobody can answer a question.
 - **The run ends the moment your turn ends.** Anything still running in the
-  background is killed and nothing wakes you up again. So run every
-  subagent in the FOREGROUND (Agent tool with `run_in_background: false`)
-  and wait for its result; never end your turn to "wait for a notification";
-  don't use background tasks, sleeps or scheduled check-ins. Keep working
-  until step 7's summary is written.
+  background is killed and nothing wakes you up again. Never end your turn to
+  "wait for a notification"; don't use background tasks, sleeps or scheduled
+  check-ins. Keep working until step 7's summary is written.
+- **So do every step yourself: don't spawn subagents.** For each step, read
+  that role's file in `.claude/agents/` and carry it out directly in this
+  session. (The Agent tool can move a subagent to the background even when
+  you ask for the foreground, and a background subagent dies with the run.
+  Both early test runs were lost this way.) Subagents are only safe when a
+  person is watching the session.
 - Never stop to ask. Make the safest reasonable choice, carry on, and note
   the choice in your summary.
 - Use only non-destructive git: no `checkout -B`, `reset --hard`,
@@ -51,27 +55,26 @@ Nobody is watching this run, and nobody can answer a question.
 
 ## 1. Campaign planner
 
-Run the **campaign-planner** subagent in the foreground (Agent tool, `run_in_background: false`, subagent type
-`campaign-planner`; if subagents aren't available, follow
-`.claude/agents/campaign-planner.md` yourself). Tell it today's date. Get back
+Do the **campaign-planner** role: follow `.claude/agents/campaign-planner.md`
+(in a watched session you may run it as the `campaign-planner` subagent). Tell it today's date. Get back
 its keep/switch decision and its brief for the curator.
 Commit: `Weekly refresh: campaign <name> (<kept|switched>)` if anything changed.
 
 ## 2. Beer curator
 
-Run **beer-curator** with the planner's brief. It owns `campaign.json`
+Do the **beer-curator** role (`.claude/agents/beer-curator.md`) with the planner's brief. It owns `campaign.json`
 `match`. If it reports fewer than 3 honest matches, send that back to the
 planner once to choose another theme (or set `active: false`), then curate
 again. Commit if changed.
 
 ## 3. Blog writer
 
-Run **blog-writer**. Usually 2 posts for the campaign (or 1 to 2 evergreen
+Do the **blog-writer** role (`.claude/agents/blog-writer.md`). Usually 2 posts for the campaign (or 1 to 2 evergreen
 posts once the campaign has 10). Commit: `Weekly refresh: blog posts (<titles>)`.
 
 ## 4. Site maintainer
 
-Run **site-maintainer**. Commit its publishable fixes here. If it produced a
+Do the **site-maintainer** role (`.claude/agents/site-maintainer.md`). Commit its publishable fixes here. If it produced a
 change for review, it must be on a separate branch (created from your
 weekly branch's base, `origin/main`), never in the commits you publish.
 
