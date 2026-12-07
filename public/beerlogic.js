@@ -245,6 +245,10 @@ const NAME_ALIASES = [
     [/\bjungle juice\b/gi, "Jumbo Jungle Juice"],
     // BrewDog x Mackie's Triple Ripple: Morrisons abbreviates "Rasp".
     [/\brasp\b/gi, "Raspberry"],
+    // Asda's "Duvel Original - Belgian Strong Blond" is plain Duvel.
+    [/\bduvel\s+original\s*-?\s*belgian\s+strong\s+blond\b/gi, "Duvel"],
+    // "La Chouffe Belgian Blonde" == "La Chouffe Strong Blonde Golden Ale".
+    [/\b(la\s+chouffe)\s+(belgian\s+blonde|strong\s+blonde\s+golden)\b/gi, "$1 Blonde"],
     // Tesco says "Oddballs Foundation Hippy Jungle", Morrisons just "Oddballs".
     [/\boddballs\s+foundation\b/gi, "Oddballs"],
     // Shop taglines on beers the brewery names more plainly (all the same
@@ -321,7 +325,9 @@ const BRAND_BREWERY = [
     ["double maxim", "Double Maxim"],
     ["la goudale", "La Goudale"],
     ["fierce ", "Fierce Beer"],
-    ["morland ", "Greene King"]             // Old Crafty Hen etc, a Greene King brand
+    ["morland ", "Greene King"],            // Old Crafty Hen etc, a Greene King brand
+    ["cherry chouffe", "La Chouffe"],
+    ["chouffe ", "La Chouffe"]
 ];
 
 function deriveBrewery(name, breweries) {
@@ -543,6 +549,11 @@ function buildCatalogBeers(catalog, curated, knownBreweries = []) {
             if (!/alcohol[\s-]?free|\baf\b/i.test(style)) {
                 style = (style ? style + " · " : "") + "Alcohol-free";
             }
+        } else if (/\blow[\s-]?alcohol\b/i.test(name)) {
+            // "Low alcohol" (up to 1.2% in the UK) isn't alcohol-free, and must
+            // never show the full-strength beer's ABV either.
+            abv = null;
+            if (!/low[\s-]?alcohol/i.test(style)) style = (style ? style + " · " : "") + "Low alcohol";
         }
 
         // Flavours come from the curated hop DB first. When a beer isn't in the

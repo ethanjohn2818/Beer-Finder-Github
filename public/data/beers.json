@@ -2342,6 +2342,9 @@
       "Tropical",
       "Pine",
       "Citrus"
+    ],
+    "exclude": [
+      "low"
     ]
   },
   {
@@ -2454,6 +2457,10 @@
       "Pear",
       "Spicy",
       "Floral"
+    ],
+    "exclude": [
+      "666",
+      "tripel"
     ]
   },
   {
@@ -5087,6 +5094,10 @@
       "Pear",
       "Spicy",
       "Fruity"
+    ],
+    "exclude": [
+      "cherry",
+      "ipa"
     ]
   },
   {

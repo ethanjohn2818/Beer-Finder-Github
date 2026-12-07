@@ -98,6 +98,18 @@
   "blog_category": "christmas",
   "blogs": [
     {
+      "slug": "christmas-beer-gift-ideas",
+      "title": "Christmas beer gift ideas from the supermarket shelf"
+    },
+    {
+      "slug": "alcohol-free-christmas-beers",
+      "title": "Alcohol-free beers for Christmas: a guide for drivers and anyone taking it easy"
+    },
+    {
+      "slug": "new-years-eve-beers",
+      "title": "New Year's Eve beers: what to pour when the clock strikes midnight"
+    },
+    {
       "slug": "christmas-beers-around-the-world",
       "title": "Christmas beers around the world: a festive tour"
     },
