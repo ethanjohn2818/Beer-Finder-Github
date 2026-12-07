@@ -64,6 +64,10 @@ fill-in feature.
 - `meta.json` — last-updated timestamp + per-shop counts (shown on Contact).
 - `campaign.json` — the seasonal campaign (see below); edited by the weekly
   refresh agents.
+- `favourites.json` — the hand-picked beers shown first (in order) in the home
+  page's "A few of our favourites" slideshow; `{brewery, name}` per pick
+  (brewery exactly as shown, name = distinctive words). Unstocked picks are
+  skipped; the rest of the slideshow auto-fills. `npm run check` validates it.
 
 The only two files Katie edits by hand are `beers.json` and `hops.json`. The
 scrapers/build write the catalogue files; the weekly agents write
@@ -85,6 +89,14 @@ The knobs, all in `beerlogic.js`:
   (double, triple, tropical, guava…) — those mark a *different* beer.
 - `cleanName` strips pack sizes and stray counts ("x4"); `nameTokens`
   normalises "alcohol free"/"non alcoholic"/"low alcohol" → `af`.
+- `BRAND_BREWERY` — brand prefix → real brewery, for listings whose first word
+  isn't the brewer ("Full Circle …" → Full Circle Brew Co, "Liquid Visions" →
+  BrewDog, "Tula" → Hawkshead). Sourced only (can / shop "brewed by" line).
+  Otherwise an unknown brewery falls back to the name's first word; add the
+  brewery to `breweries.json` (with "Town, Country") to fix that.
+- A `beers.json` entry may carry `"exclude": ["word", …]` so a short name like
+  "Hobgoblin Gold" or "Old Golden Hen" doesn't claim a different beer that
+  shares its words ("Hobgoblin Session IPA", "Old Crafty Hen").
 When Katie reports duplicate cards, add a targeted rule here (usually one line)
 rather than editing data. Verify with `npm run regroup-diff` (groups the real
 catalogue with the committed vs your working `beerlogic.js` and lists exactly
@@ -159,7 +171,8 @@ their own rows). The keys in `auth.js` are the PUBLIC publishable keys — safe 
 the browser. Two `security definer` RPCs power the leaderboard: `leaderboard`
 (top beer hunters) and `popular_beers` (most-ticked beers). Beers are matched to
 ticks by a stable `beerKey(brewery+name)`, so a delisted beer drops off the
-chart. Leaderboard shows top 10 of each; if the signed-in user is outside the
+chart. Fixing a beer's brewery changes its key, so `beerKeys()` also checks the
+old first-word / first-two-words brewery keys (ticks saved before Dec 2026). Leaderboard shows top 10 of each; if the signed-in user is outside the
 top 10 hunters, an 11th "your position" tile is appended.
 
 Katie-side setup (not code): Supabase Auth Site URL `https://mybeerfinder.co.uk`

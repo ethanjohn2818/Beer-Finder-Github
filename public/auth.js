@@ -24,6 +24,22 @@ function beerKey(beer) {
         .replace(/^-+|-+$/g, "");
 }
 
+// Every key a beer may have been ticked under. Before Dec 2026, a beer whose
+// brewery we didn't recognise got the first word (or two) of its name as its
+// "brewery" ("Full Circle ..." -> "Full", "Liquid Visions ..."), so ticks
+// saved then used that. Counting those old keys too means fixing a brewery
+// name never loses anyone's ticks.
+function beerKeys(beer) {
+    const keys = [beerKey(beer)];
+    const parts = String(beer.name || "").split(/\s+/).filter(Boolean);
+    [1, 2].forEach(n => {
+        if (parts.length <= n) return;
+        const k = beerKey({ brewery: parts.slice(0, n).join(" "), name: beer.name });
+        if (!keys.includes(k)) keys.push(k);
+    });
+    return keys;
+}
+
 function initAuth() {
     if (!window.supabase || typeof window.supabase.createClient !== "function") {
         console.warn("Supabase client not loaded, accounts disabled.");
@@ -135,7 +151,7 @@ async function saveUsername() {
 
 // ---- "I liked this" --------------------------------------------
 
-function hasHad(beer) { return hadKeys.has(beerKey(beer)); }
+function hasHad(beer) { return beerKeys(beer).some(k => hadKeys.has(k)); }
 
 async function toggleHad(beerId) {
     const beer = allBeers.find(b => b._id === Number(beerId));
@@ -144,10 +160,11 @@ async function toggleHad(beerId) {
     if (!profile) { openUsernameModal(); return; }
 
     const key = beerKey(beer);
-    if (hadKeys.has(key)) {
+    if (hasHad(beer)) {
+        const keys = beerKeys(beer).filter(k => hadKeys.has(k));
         await sb.from("beers_had").delete()
-            .eq("user_id", authUser.id).eq("beer_key", key);
-        hadKeys.delete(key);
+            .eq("user_id", authUser.id).in("beer_key", keys);
+        keys.forEach(k => hadKeys.delete(k));
     } else {
         await sb.from("beers_had").insert({
             user_id: authUser.id, beer_key: key, beer_name: beer.name
@@ -180,7 +197,7 @@ function hadButtonHtml(beer) {
 // ---- Recommendations (from what you like) ----------------------
 
 function myHadBeers() {
-    return allBeers.filter(b => hadKeys.has(beerKey(b)));
+    return allBeers.filter(hasHad);
 }
 
 function recommendBeers(limit) {
@@ -198,7 +215,7 @@ function recommendBeers(limit) {
     // Score every beer you HAVEN'T had by shared hops/flavours.
     const scored = [];
     for (const b of allBeers) {
-        if (hadKeys.has(beerKey(b))) continue;
+        if (hasHad(b)) continue;
         if (!(b.hops || []).length && !(b.flavours || []).length) continue;
         let score = 0;
         [...(b.hops || []), ...(b.flavours || [])].forEach(x => {
@@ -303,12 +320,22 @@ async function renderLeaderboard() {
     // Map every beer currently on the site by its stable key, so a beer that's
     // been delisted simply drops out of the chart and the rest move up.
     const byKey = {};
+    // Old-style keys (see beerKeys) are mapped too; the current key wins.
+    (allBeers || []).forEach(b => beerKeys(b).slice(1).forEach(k => { if (!byKey[k]) byKey[k] = b; }));
     (allBeers || []).forEach(b => { byKey[beerKey(b)] = b; });
 
     const [popularRaw, users] = await Promise.all([fetchPopularBeers(), fetchLeaderboard()]);
-    const popular = popularRaw
-        .map(r => ({ beer: byKey[r.beer_key], ticks: r.ticks }))
-        .filter(x => x.beer)          // keep only beers still on the site
+    // A beer ticked under both an old and a new key gets one row, ticks summed.
+    const merged = new Map();
+    (popularRaw || []).forEach(r => {
+        const beer = byKey[r.beer_key];
+        if (!beer) return;            // keep only beers still on the site
+        const row = merged.get(beer) || { beer, ticks: 0 };
+        row.ticks += Number(r.ticks) || 0;
+        merged.set(beer, row);
+    });
+    const popular = [...merged.values()]
+        .sort((a, b) => b.ticks - a.ticks)
         .slice(0, 10);                // top 10
 
     const me = profile ? profile.username : null;

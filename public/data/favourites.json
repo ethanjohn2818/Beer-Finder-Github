@@ -1,0 +1,24 @@
+{
+  "_doc": "Hand-picked beers for the home page's 'A few of our favourites' slideshow, shown first and in this order; the rest of the slideshow is filled automatically. Each pick names the brewery exactly as the site shows it, plus distinctive words from the beer's name. A pick that's no longer stocked is simply skipped. Refreshed by the weekly agents to suit the season. Run `npm run check` after editing.",
+  "heading": "🍻 A few of our favourites",
+  "picks": [
+    { "brewery": "Theakston", "name": "Old Peculier" },
+    { "brewery": "Brooklyn", "name": "Black Chocolate Stout" },
+    { "brewery": "Northern Monk", "name": "Death By Chocolate" },
+    { "brewery": "Robinsons", "name": "Old Tom" },
+    { "brewery": "Beavertown", "name": "Neck Oil" },
+    { "brewery": "Thornbridge", "name": "Jaipur" },
+    { "brewery": "Northern Monk", "name": "Faith" },
+    { "brewery": "BrewDog", "name": "Hazy Jane New England" },
+    { "brewery": "Vocation", "name": "Life & Death" },
+    { "brewery": "Sierra Nevada", "name": "Sierra Nevada Pale Ale" },
+    { "brewery": "Tiny Rebel", "name": "Clwb Tropica" },
+    { "brewery": "St Austell", "name": "Proper Job Cornish" },
+    { "brewery": "Beavertown", "name": "Gamma Ray" },
+    { "brewery": "Full Circle Brew Co", "name": "Looper" },
+    { "brewery": "Vault City", "name": "Winter Bramble" },
+    { "brewery": "La Chouffe", "name": "La Chouffe Strong Blonde" },
+    { "brewery": "Athletic Brewing", "name": "Run Wild" },
+    { "brewery": "Kirkstall", "name": "Virtuous Session" }
+  ]
+}

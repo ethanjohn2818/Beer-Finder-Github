@@ -17,6 +17,12 @@ CLAUDE.md before editing.
 4. If switching, write the new campaign's copy and settings (everything except
    `match`, which beer-curator owns; give it a placeholder
    `"match": {"words": [], "classics": [], "exclude": [], "alcohol_free": false}`).
+4b. When you switch campaign, refresh `public/data/favourites.json` (the
+   home page's "A few of our favourites" picks, shown first and in order) so
+   it leads with 4-6 in-stock beers that suit the new season, then a spread
+   of well-loved all-rounders from different breweries. Each pick is
+   `{brewery, name}` with the brewery exactly as the site shows it; run
+   `npm run check` to confirm every pick matches a stocked beer.
 5. Report back: your decision in one or two sentences, why, and a short brief
    for beer-curator describing exactly which kinds of beer belong (and which
    look similar but don't).

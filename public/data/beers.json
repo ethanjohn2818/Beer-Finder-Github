@@ -2739,26 +2739,6 @@
     ]
   },
   {
-    "name": "Hobgoblin",
-    "brewery": "Wychwood",
-    "style": "Ruby Ale",
-    "abv": 5.2,
-    "hops": [
-      "Fuggles",
-      "Styrian Goldings"
-    ],
-    "malts": [
-      "Pale",
-      "Crystal",
-      "Chocolate"
-    ],
-    "flavours": [
-      "Toffee",
-      "Fruity",
-      "Caramel"
-    ]
-  },
-  {
     "name": "Deuchars IPA",
     "brewery": "Caledonian",
     "style": "IPA",
@@ -2875,7 +2855,7 @@
   },
   {
     "name": "Outland East of Eden",
-    "brewery": "Outland",
+    "brewery": "Badger",
     "style": "New England IPA",
     "abv": 6,
     "hops": [
@@ -3160,7 +3140,7 @@
   },
   {
     "name": "Outland Dead Reckoning",
-    "brewery": "Outland",
+    "brewery": "Badger",
     "style": "West Coast IPA",
     "abv": 5,
     "hops": [
@@ -3679,7 +3659,7 @@
   },
   {
     "name": "Stewart Hollyrood",
-    "brewery": "Stewart",
+    "brewery": "Stewart Brewing",
     "style": "Pale Ale",
     "abv": 5,
     "hops": [
@@ -4112,6 +4092,10 @@
       "Passion Fruit",
       "Citrus",
       "Smooth"
+    ],
+    "exclude": [
+      "crafty",
+      "speckled"
     ]
   },
   {
@@ -4245,6 +4229,13 @@
       "Citrus",
       "Floral",
       "Crisp"
+    ],
+    "exclude": [
+      "session",
+      "ipa",
+      "treasure",
+      "ruby",
+      "amber"
     ]
   },
   {
@@ -5323,6 +5314,10 @@
       "Earthy",
       "Floral",
       "Spice"
+    ],
+    "exclude": [
+      "crafty",
+      "morland"
     ]
   },
   {
@@ -5499,7 +5494,7 @@
   },
   {
     "name": "Liquid Visions Dive Bar Sunshine IPA",
-    "brewery": "Liquid Visions",
+    "brewery": "BrewDog",
     "style": "IPA",
     "abv": null,
     "hops": [
@@ -5515,7 +5510,7 @@
   },
   {
     "name": "Liquid Visions Krush Test Dummy Hazy IPA",
-    "brewery": "Liquid Visions",
+    "brewery": "BrewDog",
     "style": "New England IPA",
     "abv": null,
     "hops": [
@@ -5531,7 +5526,7 @@
   },
   {
     "name": "Neon Raptor The Terminator Hazy Ipa 6% Abv",
-    "brewery": "Neon",
+    "brewery": "Neon Raptor",
     "style": "New England IPA",
     "abv": 6,
     "hops": [
@@ -5546,7 +5541,7 @@
   },
   {
     "name": "Polly's Everything Works Again IPA",
-    "brewery": "Polly's",
+    "brewery": "Polly's Brew Co",
     "style": "IPA",
     "abv": null,
     "hops": [
@@ -5562,7 +5557,7 @@
   },
   {
     "name": "Polly's Lupo Capisco Pale Ale",
-    "brewery": "Polly's",
+    "brewery": "Polly's Brew Co",
     "style": "Pale Ale",
     "abv": null,
     "hops": [
@@ -5832,7 +5827,7 @@
   },
   {
     "name": "Impale Ipa (Abv 5.5%)",
-    "brewery": "Impale",
+    "brewery": "Williams Bros",
     "style": "IPA",
     "abv": 5.5,
     "hops": [
@@ -6251,6 +6246,10 @@
       "Citrus",
       "Mango",
       "Stone Fruit"
+    ],
+    "exclude": [
+      "giant",
+      "island"
     ]
   },
   {
@@ -6451,6 +6450,244 @@
       "Citrus",
       "Honey",
       "Biscuit"
+    ]
+  },
+  {
+    "name": "Vocation Exotic Species",
+    "brewery": "Vocation",
+    "style": "New England IPA",
+    "abv": 7.5,
+    "hops": [
+      "Citra",
+      "Galaxy",
+      "Nelson Sauvin"
+    ],
+    "flavours": [
+      "Passionfruit",
+      "Peach",
+      "Grapefruit",
+      "Lime"
+    ]
+  },
+  {
+    "name": "Tiny Rebel Paradise City",
+    "brewery": "Tiny Rebel",
+    "style": "New England IPA",
+    "abv": 6.8,
+    "hops": [
+      "Loral",
+      "Mosaic"
+    ],
+    "flavours": [
+      "Tropical",
+      "Juicy"
+    ]
+  },
+  {
+    "name": "Siren Liquid Mystique",
+    "brewery": "Siren",
+    "style": "Red IPA",
+    "abv": 5.4,
+    "hops": [
+      "Simcoe",
+      "Centennial",
+      "Citra"
+    ],
+    "malts": [
+      "Pale",
+      "Rye"
+    ],
+    "flavours": [
+      "Caramel",
+      "Citrus",
+      "Pine"
+    ]
+  },
+  {
+    "name": "Neon Raptor Boneless",
+    "brewery": "Neon Raptor",
+    "style": "New England IPA",
+    "abv": 6.8,
+    "hops": [
+      "Citra",
+      "Idaho 7"
+    ],
+    "flavours": [
+      "Passionfruit",
+      "Tangerine",
+      "Mango"
+    ]
+  },
+  {
+    "name": "Polly's Floret",
+    "brewery": "Polly's Brew Co",
+    "style": "Extra Pale Ale",
+    "abv": 4.2,
+    "hops": [
+      "Citra",
+      "Azacca"
+    ],
+    "flavours": [
+      "Peach",
+      "Mango",
+      "Pineapple",
+      "Orange"
+    ]
+  },
+  {
+    "name": "Polly's Beginning Futures",
+    "brewery": "Polly's Brew Co",
+    "style": "DDH Pale Ale",
+    "abv": 5.5,
+    "hops": [
+      "Simcoe",
+      "Mosaic",
+      "Idaho 7"
+    ],
+    "flavours": [
+      "Tropical",
+      "Juicy"
+    ]
+  },
+  {
+    "name": "Full Circle Me Vs The Cat People",
+    "brewery": "Full Circle Brew Co",
+    "style": "West Coast IPA",
+    "abv": 6,
+    "hops": [
+      "Chinook",
+      "Strata",
+      "Simcoe"
+    ],
+    "flavours": [
+      "Pine",
+      "Resin",
+      "Citrus"
+    ]
+  },
+  {
+    "name": "Dugges House IPA",
+    "brewery": "Dugges",
+    "style": "IPA",
+    "abv": 5.6,
+    "hops": [
+      "Citra",
+      "Columbus",
+      "Nelson Sauvin"
+    ],
+    "flavours": [
+      "Citrus",
+      "Tropical"
+    ]
+  },
+  {
+    "name": "Marston's Old Empire",
+    "brewery": "Marston's",
+    "style": "IPA",
+    "abv": 5.7,
+    "hops": [
+      "Goldings",
+      "Fuggles",
+      "Cascade"
+    ],
+    "flavours": [
+      "Citrus",
+      "Bittersweet",
+      "Malty"
+    ]
+  },
+  {
+    "name": "St Austell Hicks",
+    "brewery": "St Austell",
+    "style": "Strong Ale",
+    "abv": 5,
+    "hops": [
+      "Progress",
+      "Goldings"
+    ],
+    "malts": [
+      "Maris Otter",
+      "Crystal",
+      "Black"
+    ],
+    "flavours": [
+      "Toffee",
+      "Dried Fruit",
+      "Malty"
+    ]
+  },
+  {
+    "name": "Ossett Silver King",
+    "brewery": "Ossett",
+    "style": "American Pale Ale",
+    "abv": 4.3,
+    "hops": [
+      "Cascade",
+      "Chinook"
+    ],
+    "flavours": [
+      "Citrus",
+      "Crisp",
+      "Dry"
+    ]
+  },
+  {
+    "name": "Badger Golden Champion",
+    "brewery": "Badger",
+    "style": "Golden Ale",
+    "abv": 4.5,
+    "hops": [
+      "Goldings",
+      "Whitbread Golding"
+    ],
+    "flavours": [
+      "Elderflower",
+      "Floral"
+    ]
+  },
+  {
+    "name": "Harbour Helles",
+    "brewery": "Harbour",
+    "style": "Helles Lager",
+    "abv": 4.3,
+    "hops": [
+      "Saaz"
+    ],
+    "flavours": [
+      "Herbal",
+      "Lemon",
+      "Bready"
+    ]
+  },
+  {
+    "name": "Lumen East Coast IPA",
+    "brewery": "Williams Bros",
+    "style": "East Coast IPA",
+    "abv": 6.5,
+    "hops": [
+      "Columbus",
+      "Citra",
+      "Galaxy"
+    ],
+    "flavours": [
+      "Citrus",
+      "Tropical"
+    ]
+  },
+  {
+    "name": "BRULO Lust for Life",
+    "brewery": "BRULO",
+    "style": "IPA · Alcohol-free",
+    "abv": 0.5,
+    "hops": [
+      "Citra",
+      "Simcoe",
+      "Mosaic"
+    ],
+    "flavours": [
+      "Mango",
+      "Peach",
+      "Pine"
     ]
   }
 ]

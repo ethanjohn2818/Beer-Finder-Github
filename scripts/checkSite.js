@@ -176,6 +176,30 @@ if (c) {
     }
 }
 
+// ---- 5b. Hand-picked favourites (home page slideshow) ----------------
+const fav = data["favourites.json"];
+if (fav) {
+    if (!Array.isArray(fav.picks)) err("favourites.json: \"picks\" must be a list");
+    else {
+        const L = site.loadBeerLogic();
+        const beers = site.buildBeers({ logic: L });
+        let found = 0;
+        fav.picks.forEach((p, i) => {
+            if (!p || typeof p.brewery !== "string" || typeof p.name !== "string") {
+                err(`favourites.json: pick ${i + 1} needs "brewery" and "name"`);
+                return;
+            }
+            if (L.findFavourite(beers, p)) found++;
+            else warn(`favourites.json: "${p.brewery} / ${p.name}" isn't stocked right now (skipped on the site)`);
+        });
+        if (fav.picks.length && !found) err("favourites.json: none of the picks match a stocked beer");
+    }
+    for (const v of [fav.heading, ...(fav.picks || []).flatMap(p => [p && p.brewery, p && p.name])]) {
+        if (typeof v === "string" && /<[a-z!/]/i.test(v)) err("favourites.json: use plain text only (no HTML)");
+        if (typeof v === "string" && v.includes("—")) err("favourites.json: contains an em dash (—)");
+    }
+}
+
 // ---- 6. Hop integrity (CLAUDE.md rule) -------------------------------
 if (data["beers.json"] && data["hops.json"]) {
     const known = new Set(Object.keys(data["hops.json"]).map(k => k.toLowerCase()));

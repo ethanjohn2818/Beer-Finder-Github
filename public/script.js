@@ -308,6 +308,9 @@ async function loadBeerData() {
         buildBreweryList(allBeers);
         renderFlavourChips();
         renderGifts();
+        favourites = await fetch("data/favourites.json")
+            .then(r => r.ok ? r.json() : null)
+            .catch(() => null);
         pickSlideshowBeers();
         renderSlideshowCards();
 
@@ -1391,6 +1394,7 @@ const BEER_TYPES = [
 
 const SLIDESHOW_TOTAL = 30;
 const SLIDESHOW_MAX_PER_BREWERY = 4;
+let favourites = null;   // data/favourites.json (hand-picked, shown first)
 let slideBeers = [];
 let slideIndex = 0;
 
@@ -1435,22 +1439,40 @@ function pickSlideshowBeers() {
         }
     }
 
+    // Hand-picked favourites (data/favourites.json) lead, in the order given.
+    // A pick that's no longer stocked is skipped.
+    const handPicked = [];
+    ((favourites && favourites.picks) || []).forEach(pick => {
+        const beer = findFavourite(allBeers, pick);
+        if (!beer || used.has(beer._id)) return;
+        used.add(beer._id);
+        const key = (beer.brewery || "").toLowerCase();
+        breweryCount[key] = (breweryCount[key] || 0) + 1;
+        handPicked.push(beer);
+    });
+
     styleTypes.forEach(type => {
+        if (handPicked.length + picked.length >= SLIDESHOW_TOTAL) return;
         take(rank(allBeers.filter(b => !used.has(b._id) && type.match(b))), perType);
     });
 
     // Top up to the target with the next-best hopped beers overall.
-    if (picked.length < SLIDESHOW_TOTAL) {
-        take(rank(allBeers.filter(b => !used.has(b._id))), SLIDESHOW_TOTAL - picked.length);
-    }
+    const room = SLIDESHOW_TOTAL - handPicked.length - picked.length;
+    if (room > 0) take(rank(allBeers.filter(b => !used.has(b._id))), room);
 
-    // Shuffle so the same style doesn't always lead, keeping the mix we picked.
+    // Shuffle the automatic picks so the same style doesn't always lead; the
+    // hand-picked ones stay at the front, in their chosen order.
     for (let i = picked.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [picked[i], picked[j]] = [picked[j], picked[i]];
     }
 
-    slideBeers = picked;
+    slideBeers = handPicked.concat(picked).slice(0, Math.max(SLIDESHOW_TOTAL, handPicked.length));
+
+    const heading = document.querySelector(".slideshow-title");
+    if (heading && favourites && typeof favourites.heading === "string" && favourites.heading.trim()) {
+        heading.textContent = favourites.heading;
+    }
 }
 
 // A lightweight promo card, not the full search-result card: image, name,

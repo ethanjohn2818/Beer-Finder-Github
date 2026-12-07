@@ -245,6 +245,8 @@ const NAME_ALIASES = [
     [/\bjungle juice\b/gi, "Jumbo Jungle Juice"],
     // BrewDog x Mackie's Triple Ripple: Morrisons abbreviates "Rasp".
     [/\brasp\b/gi, "Raspberry"],
+    // Tesco says "Oddballs Foundation Hippy Jungle", Morrisons just "Oddballs".
+    [/\boddballs\s+foundation\b/gi, "Oddballs"],
     // Shop taglines on beers the brewery names more plainly (all the same
     // product): Greene King's 5% Abbot Ale is sold as "Abbot Rich & Malty
     // Premium Ale"; Morrisons calls Landlord "Landlord Strong Pale Ale";
@@ -287,8 +289,45 @@ function displayBrewery(name) {
     return /^asda$/i.test(String(name || "").trim()) ? "Asda Exclusive" : name;
 }
 
+// Brands whose first word isn't the brewery, or that a bigger brewery makes
+// under another name. Checked before the breweries.json prefix match, so
+// "Full Circle Oddballs" is Full Circle Brew Co (not "Full") and "Hobgoblin
+// Gold" is Wychwood. Only add a brand here from a real source (the can, the
+// shop's "brewed by" line, or the brewery's own site).
+const BRAND_BREWERY = [
+    ["the garden brewery", "The Garden Brewery"],
+    ["full circle", "Full Circle Brew Co"],
+    ["birra moretti", "Birra Moretti"],
+    ["john smith's", "John Smith's"],
+    ["bud light", "Budweiser"],
+    ["estrella damm", "Estrella Damm"],
+    ["tomos watkin", "Tomos Watkin"],
+    ["hobgoblin", "Wychwood"],
+    ["big hug", "Big Hug"],
+    ["shandy shack", "Shandy Shack"],
+    ["tooth & claw", "Tooth & Claw"],
+    ["tooth and claw", "Tooth & Claw"],
+    ["liquid visions", "BrewDog"],          // BrewDog's Liquid Visions series
+    ["lumen east coast", "Williams Bros"],   // Morrisons: brewed by Williams Bros, Alloa
+    ["impale ipa", "Williams Bros"],        // Morrisons: brewed by Williams Bros, Alloa
+    ["tula ", "Hawkshead"],                 // Hawkshead's Tula infused lagers
+    ["blood of your empire", "Ossett"],     // Morrisons: Ossett's Rat range
+    ["outland ", "Badger"],                 // Badger's Outland range
+    ["neon raptor", "Neon Raptor"],
+    ["seven bro7hers", "Seven Brothers"],
+    ["polly's", "Polly's Brew Co"],
+    ["fullers ", "Fuller's"],
+    ["stewart ", "Stewart Brewing"],
+    ["double maxim", "Double Maxim"],
+    ["la goudale", "La Goudale"],
+    ["fierce ", "Fierce Beer"],
+    ["morland ", "Greene King"]             // Old Crafty Hen etc, a Greene King brand
+];
+
 function deriveBrewery(name, breweries) {
     const lower = name.toLowerCase();
+    const brand = BRAND_BREWERY.find(([prefix]) => lower.startsWith(prefix));
+    if (brand) return brand[1];
     const hit = breweries
         .filter(b => lower.startsWith(b.toLowerCase() + " ") || lower === b.toLowerCase())
         .sort((a, b) => b.length - a.length)[0];
@@ -424,8 +463,12 @@ function buildCatalogBeers(catalog, curated, knownBreweries = []) {
         ...knownBreweries.filter(Boolean)
     ])];
 
+    // An entry may list "exclude" words: a listing containing any of them is a
+    // DIFFERENT beer that merely shares the name words ("Old Golden Hen" must
+    // not claim "Old Crafty Hen"; "Coney" must not claim "Giant Coney DIPA").
     function findCurated(text) {
-        return curated.find(c => matchesBeer(c.name, c.brewery, text)) || null;
+        return curated.find(c => matchesBeer(c.name, c.brewery, text) &&
+            !(c.exclude || []).some(w => hasWord(String(text).toLowerCase(), String(w).toLowerCase()))) || null;
     }
 
     const groups = new Map();
@@ -629,6 +672,24 @@ function campaignIsLive(campaign, today = new Date()) {
     if (campaign.starts && day < campaign.starts) return false;
     if (campaign.ends && day > campaign.ends) return false;
     return true;
+}
+
+
+// ---- Hand-picked favourites (data/favourites.json) ---------------
+//
+// Find the catalogue beer a favourites pick refers to: same brewery (as
+// displayed, case-insensitive) and every word of pick.name in the beer's
+// name. If several match, prefer the one stocked in most shops. Returns null
+// when the beer isn't currently stocked, so the pick is simply skipped.
+function findFavourite(beers, pick) {
+    const brewery = String((pick && pick.brewery) || "").trim().toLowerCase();
+    const words = String((pick && pick.name) || "").toLowerCase().split(/\s+/).filter(Boolean);
+    if (!brewery || !words.length) return null;
+    const hits = beers.filter(b =>
+        String(b.brewery || "").trim().toLowerCase() === brewery &&
+        words.every(w => String(b.name || "").toLowerCase().includes(w)));
+    hits.sort((a, b) => (b.offers || []).length - (a.offers || []).length);
+    return hits[0] || null;
 }
 
 

@@ -41,30 +41,101 @@
   },
   "match": {
     "words": [
-      "\\bchristmas\\b", "\\bxmas\\b", "\\bfestive\\b", "no[eë]l\\b", "\\byule", "\\badvent\\b", "\\bsanta\\b",
-      "reindeer", "mince ?pie", "ginger ?bread", "\\bmulled\\b", "plum pudding", "christmas pudding", "figgy",
-      "egg ?nog", "wassail", "mistletoe", "\\bholly\\b", "\\bjingle\\b", "\\bsleigh\\b", "naughty (&|and) nice",
-      "\\bjule(bryg|øl|ol|bier)?\\b", "weihnacht", "\\bwinter\\b", "winterbock"
+      "\\bchristmas\\b",
+      "\\bxmas\\b",
+      "\\bfestive\\b",
+      "no[eë]l\\b",
+      "\\byule",
+      "\\badvent\\b",
+      "\\bsanta\\b",
+      "reindeer",
+      "mince ?pie",
+      "ginger ?bread",
+      "\\bmulled\\b",
+      "plum pudding",
+      "christmas pudding",
+      "figgy",
+      "egg ?nog",
+      "wassail",
+      "mistletoe",
+      "\\bholly\\b",
+      "\\bjingle\\b",
+      "\\bsleigh\\b",
+      "naughty (&|and) nice",
+      "\\bjule(bryg|øl|ol|bier)?\\b",
+      "weihnacht",
+      "\\bwinter\\b",
+      "winterbock"
     ],
     "classics": [
-      "\\bold tom\\b", "king goblin", "samichlaus", "our special ale", "sierra nevada celebration",
-      "st\\.? ?bernardus (christmas|xmas)", "gouden carolus no[eë]l", "delirium no[eë]l", "bush de no[eë]l",
-      "corsendonk christmas", "affligem no[eë]l", "n[oø]gne ø"
+      "\\bold tom\\b",
+      "king goblin",
+      "samichlaus",
+      "our special ale",
+      "sierra nevada celebration",
+      "st\\.? ?bernardus (christmas|xmas)",
+      "gouden carolus no[eë]l",
+      "delirium no[eë]l",
+      "bush de no[eë]l",
+      "corsendonk christmas",
+      "affligem no[eë]l",
+      "n[oø]gne ø",
+      "old crafty hen",
+      "\\bbeheaded\\b",
+      "old peculier",
+      "plum porter",
+      "death by chocolate",
+      "monk oath|\\boath (opulent )?imperial",
+      "black chocolate stout",
+      "churros",
+      "salted caramel"
     ],
-    "exclude": ["hollyrood", "churros"],
+    "exclude": [
+      "hollyrood"
+    ],
     "alcohol_free": false
   },
   "blog_category": "christmas",
   "blogs": [
-    { "slug": "christmas-beers-around-the-world", "title": "Christmas beers around the world: a festive tour" },
-    { "slug": "what-is-a-winter-warmer", "title": "What is a winter warmer? The big beer of the cold months" },
-    { "slug": "belgian-christmas-ales", "title": "Belgian Christmas ales: the Noël beers explained" },
-    { "slug": "british-christmas-ales", "title": "British Christmas ales and winter warmers" },
-    { "slug": "german-winter-beers", "title": "German winter beers: Winterbock, Doppelbock and Festbier" },
-    { "slug": "scandinavian-julebryg", "title": "Scandinavian julebryg: the Nordic Christmas brew" },
-    { "slug": "american-christmas-beers", "title": "American Christmas beers: Anchor, Celebration and friends" },
-    { "slug": "christmas-stouts-and-pastry-stouts", "title": "Christmas stouts: gingerbread, mince pie and pudding in a glass" },
-    { "slug": "mulled-beer-and-spiced-beer", "title": "Mulled beer and spiced beer: a cosy Christmas how-to" },
-    { "slug": "christmas-beer-and-food-pairing", "title": "Christmas beer and food pairing: what to drink with dinner" }
+    {
+      "slug": "christmas-beers-around-the-world",
+      "title": "Christmas beers around the world: a festive tour"
+    },
+    {
+      "slug": "what-is-a-winter-warmer",
+      "title": "What is a winter warmer? The big beer of the cold months"
+    },
+    {
+      "slug": "belgian-christmas-ales",
+      "title": "Belgian Christmas ales: the Noël beers explained"
+    },
+    {
+      "slug": "british-christmas-ales",
+      "title": "British Christmas ales and winter warmers"
+    },
+    {
+      "slug": "german-winter-beers",
+      "title": "German winter beers: Winterbock, Doppelbock and Festbier"
+    },
+    {
+      "slug": "scandinavian-julebryg",
+      "title": "Scandinavian julebryg: the Nordic Christmas brew"
+    },
+    {
+      "slug": "american-christmas-beers",
+      "title": "American Christmas beers: Anchor, Celebration and friends"
+    },
+    {
+      "slug": "christmas-stouts-and-pastry-stouts",
+      "title": "Christmas stouts: gingerbread, mince pie and pudding in a glass"
+    },
+    {
+      "slug": "mulled-beer-and-spiced-beer",
+      "title": "Mulled beer and spiced beer: a cosy Christmas how-to"
+    },
+    {
+      "slug": "christmas-beer-and-food-pairing",
+      "title": "Christmas beer and food pairing: what to drink with dinner"
+    }
   ]
 }
