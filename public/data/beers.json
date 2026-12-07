@@ -6700,5 +6700,116 @@
       "Peach",
       "Pine"
     ]
+  },
+  {
+    "name": "Beavertown Pillow",
+    "brewery": "Beavertown",
+    "style": "Hazy DIPA",
+    "abv": 8.3,
+    "hops": [],
+    "flavours": [
+      "Orange",
+      "Grapefruit",
+      "Smooth"
+    ]
+  },
+  {
+    "name": "Beavertown Rumble",
+    "brewery": "Beavertown",
+    "style": "West Coast DIPA",
+    "abv": 8,
+    "hops": [],
+    "flavours": [
+      "Pine",
+      "Resin",
+      "Citrus",
+      "Bitter"
+    ]
+  },
+  {
+    "name": "Vocation The Lure",
+    "brewery": "Vocation",
+    "style": "New England IPA",
+    "abv": 6,
+    "hops": [],
+    "flavours": [
+      "Grapefruit",
+      "Lime",
+      "Honey",
+      "Bready"
+    ]
+  },
+  {
+    "name": "Vocation Hop Sundae",
+    "brewery": "Vocation",
+    "style": "Pastry IPA",
+    "abv": null,
+    "hops": [],
+    "flavours": [
+      "Tropical",
+      "Vanilla",
+      "Creamy"
+    ]
+  },
+  {
+    "name": "Buxton Boy From Venus",
+    "brewery": "Buxton",
+    "style": "Session NEIPA",
+    "abv": null,
+    "hops": [],
+    "flavours": [
+      "Nectarine",
+      "Pineapple",
+      "Soft"
+    ]
+  },
+  {
+    "name": "Rooster's Double Hazy Assassin",
+    "brewery": "Rooster's",
+    "style": "Hazy DIPA",
+    "abv": 7.4,
+    "hops": [],
+    "flavours": [
+      "Mango",
+      "Peach",
+      "Tropical"
+    ]
+  },
+  {
+    "name": "Kirkstall Canal Chase",
+    "brewery": "Kirkstall",
+    "style": "West Coast IPA",
+    "abv": 5.5,
+    "hops": [],
+    "flavours": [
+      "Grapefruit",
+      "Lime",
+      "Nectarine"
+    ]
+  },
+  {
+    "name": "Salt Ikat",
+    "brewery": "Salt",
+    "style": "DDH DIPA",
+    "abv": 8,
+    "hops": [],
+    "flavours": [
+      "Guava",
+      "Mango",
+      "Passionfruit",
+      "Lychee"
+    ]
+  },
+  {
+    "name": "Stewart Brewing Edinburgh Gold",
+    "brewery": "Stewart Brewing",
+    "style": "Golden Ale",
+    "abv": 4.8,
+    "hops": [],
+    "flavours": [
+      "Caramel",
+      "Smooth",
+      "Balanced"
+    ]
   }
 ]
