@@ -6589,6 +6589,10 @@
     "flavours": [
       "Citrus",
       "Tropical"
+    ],
+    "exclude": [
+      "keltek",
+      "engine"
     ]
   },
   {
