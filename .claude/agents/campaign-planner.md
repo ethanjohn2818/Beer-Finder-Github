@@ -95,7 +95,7 @@ aren't on this list (World Cup, Euros) are worth a campaign in their years.
 - Switching campaigns also means:
   - `public/sitemap.xml`: replace the old `/seasonal/OLD` URL with
     `/seasonal/NEW` (lastmod today);
-  - `public/_redirects`: add the line `/seasonal/NEW  /index.html  200` next
+  - `public/_redirects`: add the line `/seasonal/NEW  /  200` next
     to the existing `/seasonal/...` lines. Never use a `/seasonal/*` wildcard:
     Cloudflare rejects it and every deploy fails.
 

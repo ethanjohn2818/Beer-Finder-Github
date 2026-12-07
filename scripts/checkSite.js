@@ -170,9 +170,12 @@ if (c) {
     // infinite loop (it broke every deploy from 1 Dec 2026), so each campaign
     // gets its own explicit line instead.
     const redirects = fs.readFileSync(path.join(site.PUBLIC, "_redirects"), "utf8");
-    if (/^\S*\*\S*\s+\/index\.html\s+200/m.test(redirects)) err("_redirects has a wildcard rewrite to /index.html; Cloudflare rejects it as an infinite loop. Use one explicit line per path");
-    if (L.campaignIsLive(c) && !new RegExp(`^/seasonal/${c.slug}\\s+/index\\.html\\s+200`, "m").test(redirects)) {
-        err(`_redirects is missing the line "/seasonal/${c.slug}  /index.html  200" the live campaign page needs`);
+    if (/^\S*\*\S*\s+\/(index\.html)?\s+200/m.test(redirects)) err("_redirects has a wildcard rewrite; Cloudflare rejects it as an infinite loop. Use one explicit line per path");
+    // A rewrite to /index.html is bounced to the home page (307) by Workers, so
+    // deep links like /search landed on home. Rewrite to "/" instead.
+    if (/^\/\S*\s+\/index\.html\s+200/m.test(redirects)) err('_redirects rewrites a page to /index.html; on Cloudflare Workers that bounces to the home page. Use "/" as the destination');
+    if (L.campaignIsLive(c) && !new RegExp(`^/seasonal/${c.slug}\\s+/\\s+200`, "m").test(redirects)) {
+        err(`_redirects is missing the line "/seasonal/${c.slug}  /  200" the live campaign page needs`);
     }
 }
 

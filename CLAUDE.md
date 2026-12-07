@@ -114,7 +114,7 @@ campaign (Christmas → Dry January…) is a JSON edit, never an HTML/JS/CSS one
   site and the Node scripts agree. `npm run campaign` prints exactly the beers
   the page will show (`npm run campaign -- draft.json` tests a draft).
 - Text fields are inserted as plain text (no HTML). Each campaign needs its
-  own `_redirects` line (`/seasonal/<slug>  /index.html  200`); **never a
+  own `_redirects` line (`/seasonal/<slug>  /  200`; rewrite to `/`, never `/index.html`, which Workers bounces to the home page); **never a
   `/seasonal/*` wildcard**, which Cloudflare rejects as an infinite loop and
   which failed every deploy from 1 to 7 Dec 2026. An ended campaign's URL shows
   a polite "finished" page. The live campaign's URL belongs in `sitemap.xml`.
