@@ -200,6 +200,7 @@ function navigate(name) {
 // campaign has ended).
 function routeFromUrl() {
     if (location.pathname.startsWith("/seasonal/")) return showView("campaign");
+    if (location.pathname.startsWith("/beer/")) return openBeerFromSlug(location.pathname.slice(6).replace(/\/+$/, ""));
     showView(PATH_VIEWS[location.pathname] || "welcome");
 }
 window.addEventListener("popstate", routeFromUrl);
@@ -258,6 +259,7 @@ document.querySelectorAll("[data-view]").forEach(el => {
 // ---------------------------------------------------------------
 
 let allBeers = [];
+let siteMeta = null;    // data/meta.json (when prices were last checked)
 let hopData = {};       // hop name -> { flavours:[], notes:"" }
 let breweryData = {};   // lowercased brewery name -> "Town, Country"
 
@@ -289,6 +291,7 @@ async function loadBeerData() {
             .then(r => r.ok ? r.json() : null)
             .catch(() => null);
         renderLastUpdated(meta);
+        siteMeta = meta;
 
         let catalog = await fetch("data/catalog.json")
             .then(r => r.ok ? r.json() : [])
@@ -390,8 +393,94 @@ function searchBeers() {
         return;
     }
     currentResults = allBeers.filter(beer => beerMatchesQuery(beer, query));
+    searchNote = "";
+    if (!currentResults.length) {
+        // Nothing exact: try close spellings ("jaipor" -> Jaipur).
+        currentResults = allBeers.filter(beer => beerMatchesFuzzy(beer, query));
+        if (currentResults.length) searchNote = `No exact matches for “${escapeHtml(query)}”, showing close spellings.`;
+    }
     setActiveQuickAction(null);   // a typed search isn't one of the "modes"
     applyFiltersAndRender();
+    scrollToResults();
+}
+
+let searchNote = "";
+
+// On phones the filters fold away behind a "Filters & sort" button.
+function toggleToolbar() {
+    const bar = document.getElementById("toolbar");
+    if (!bar) return;
+    const open = bar.classList.toggle("open");
+    const btn = document.getElementById("toolbarToggle");
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+// How many filters differ from the defaults (shown on the phone button).
+function updateFilterCount() {
+    const el = document.getElementById("filterCount");
+    if (!el) return;
+    let n = 0;
+    if ((document.getElementById("sortBy") || {}).value && document.getElementById("sortBy").value !== "relevance") n++;
+    if ((document.getElementById("abvFilter") || {}).value) n++;
+    if ((document.getElementById("maxPrice") || {}).value) n++;
+    if ((document.getElementById("dealsOnly") || {}).checked) n++;
+    n += document.querySelectorAll("#typeFilters input:checked").length;
+    n += document.querySelectorAll("#storeFilters input:not(:checked)").length ? 1 : 0;
+    el.textContent = n ? `(${n} on)` : "";
+}
+
+// On phones the search box and buttons fill the screen, so after a search or
+// quick action, glide down to the results.
+function scrollToResults() {
+    if (window.innerWidth > 800) return;
+    const el = document.getElementById("results-count") || document.getElementById("results");
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+}
+
+function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// ---- Deals, value and freshness helpers ----
+function hasPriceCut(beer) {
+    return (beer.offers || []).some(o => (o.options || []).some(x => isPriceCut(x.promo, x.price)));
+}
+function bestPerLitre(beer) {
+    let best = Infinity;
+    (beer.offers || []).forEach(o => (o.options || []).forEach(x => {
+        const l = packLitres(x.label), p = priceValue(x.price);
+        if (l && p) best = Math.min(best, p / l);
+    }));
+    return best;
+}
+function dealHtml(opt) {
+    const p = opt && opt.promo;
+    if (!p) return "";
+    const cut = isPriceCut(p, opt.price);
+    return `<span class="deal${cut ? " deal-cut" : ""}">🏷️ ${escapeHtml(p.label)}${cut ? `, was <s>${p.was}</s>` : ""}</span>`;
+}
+function pplHtml(opt) {
+    const v = opt ? pricePerLitre(opt.price, opt.label) : "";
+    return v ? `<span class="ppl">${v}</span>` : "";
+}
+function pricesCheckedText() {
+    if (!siteMeta || !siteMeta.lastUpdated) return "";
+    const when = new Date(siteMeta.lastUpdated);
+    if (isNaN(when)) return "";
+    const day = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const days = Math.round((day(new Date()) - day(when)) / 86400000);
+    const date = when.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    const ago = days <= 0 ? "today" : days === 1 ? "yesterday" : `${days} days ago`;
+    return `Prices checked ${ago} (${date})`;
+}
+
+function showPriceCuts() {
+    document.getElementById("hopInput").value = "";
+    searchNote = "";
+    currentResults = allBeers.filter(hasPriceCut);
+    setActiveQuickAction("qa-deals");
+    applyFiltersAndRender();
+    scrollToResults();
 }
 
 // Highlight whichever quick-action "mode" is currently showing (or none), and
@@ -410,9 +499,11 @@ function setActiveQuickAction(id) {
 // has its own button.
 function showAllBeers() {
     document.getElementById("hopInput").value = "";
+    searchNote = "";
     currentResults = allBeers.filter(b => !isAlcoholFree(b));
     setActiveQuickAction("qa-all");
     applyFiltersAndRender();
+    scrollToResults();
 }
 
 // Independent / partner breweries. PARTNER_BREWERIES is empty for now, when a
@@ -464,9 +555,11 @@ function isAlcoholFree(beer) {
 
 function showAlcoholFree() {
     document.getElementById("hopInput").value = "";
+    searchNote = "";
     currentResults = allBeers.filter(isAlcoholFree);
     setActiveQuickAction("qa-af");
     applyFiltersAndRender();
+    scrollToResults();
 }
 
 // A beer counts as gluten-free only if it's actually labelled so, we never
@@ -478,6 +571,7 @@ function isGlutenFree(beer) {
 
 function showGlutenFree() {
     document.getElementById("hopInput").value = "";
+    searchNote = "";
     setActiveQuickAction("qa-gf");
     currentResults = allBeers.filter(isGlutenFree);
     if (!currentResults.length) {
@@ -485,9 +579,11 @@ function showGlutenFree() {
             "<p class='searching'>No gluten-free beers in the listings right now, " +
             "we only show ones the shop labels gluten-free. Check back as the catalogue grows.</p>";
         document.getElementById("results-count").textContent = "";
+        scrollToResults();
         return;
     }
     applyFiltersAndRender();
+    scrollToResults();
 }
 
 // ---------------------------------------------------------------
@@ -639,6 +735,9 @@ function renderCampaignPage() {
 
 function clearSearch() {
     document.getElementById("hopInput").value = "";
+    searchNote = "";
+    ["abvFilter", "maxPrice"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+    const deals = document.getElementById("dealsOnly"); if (deals) deals.checked = false;
     currentResults = [];
     setActiveQuickAction(null);
     document.getElementById("results").innerHTML = promptEmptyState();
@@ -658,6 +757,7 @@ function applyFiltersAndRender() {
     const resultsDiv = document.getElementById("results");
     const countEl = document.getElementById("results-count");
     const stores = checkedStores();
+    updateFilterCount();
 
     // Keep only offers at the checked stores; drop beers left with none.
     let beers = currentResults
@@ -674,23 +774,41 @@ function applyFiltersAndRender() {
         beers = beers.filter(b => types.some(i => BEER_TYPES[i].match(b)));
     }
 
+    const cheapest = b => Math.min(...b.offers.map(o => priceValue(o.price)));
+
+    // Price cuts only (Clubcard / Nectar prices and "was £X" reductions).
+    if ((document.getElementById("dealsOnly") || {}).checked) beers = beers.filter(hasPriceCut);
+
+    // Strength band, e.g. "4-6" keeps 4% up to (not including) 6%.
+    const band = (document.getElementById("abvFilter") || {}).value || "";
+    if (band) {
+        const [lo, hi] = band.split("-").map(Number);
+        beers = beers.filter(b => b.abv != null && b.abv >= lo && b.abv < hi);
+    }
+
+    // Price cap, on the cheapest way to buy the beer.
+    const maxPrice = Number((document.getElementById("maxPrice") || {}).value || 0);
+    if (maxPrice) beers = beers.filter(b => cheapest(b) <= maxPrice);
+
     // Sort
     const sort = (document.getElementById("sortBy") || {}).value || "relevance";
-    const cheapest = b => Math.min(...b.offers.map(o => priceValue(o.price)));
     if (sort === "brewery") beers.sort((a, b) =>
         (a.brewery || "").localeCompare(b.brewery || "") || a.name.localeCompare(b.name));
     else if (sort === "price") beers.sort((a, b) => cheapest(a) - cheapest(b));
     else if (sort === "price-desc") beers.sort((a, b) => cheapest(b) - cheapest(a));
     else if (sort === "abv") beers.sort((a, b) => (b.abv || 0) - (a.abv || 0));
     else if (sort === "abv-asc") beers.sort((a, b) => (a.abv || 0) - (b.abv || 0));
+    else if (sort === "value") beers.sort((a, b) => bestPerLitre(a) - bestPerLitre(b));
 
     if (beers.length === 0) {
-        resultsDiv.innerHTML = "<p class='searching'>No beers match 😔</p>";
+        resultsDiv.innerHTML = "<p class='searching'>No beers match 😔 Try removing a filter.</p>";
         countEl.textContent = "";
         return;
     }
 
-    countEl.textContent = `${beers.length} beer${beers.length === 1 ? "" : "s"}`;
+    const checked = pricesCheckedText();
+    countEl.innerHTML = `${beers.length} beer${beers.length === 1 ? "" : "s"}${checked ? ` · <span class="muted">${checked}</span>` : ""}` +
+        (searchNote ? `<span class="search-note">${searchNote}</span>` : "");
     renderBeerCards(beers, resultsDiv);
 }
 
@@ -778,6 +896,7 @@ function renderCard(result, index) {
                 💷 <span id="store-${index}">${store.supermarket}</span>:
                 <span id="price-${index}">${cleanPrice(opt.price)}</span>
             </p>
+            <p class="deal-row" id="deal-${index}">${dealHtml(opt)}${pplHtml(opt)}</p>
             <a id="buy-${index}" class="buy-btn" href="${opt.link || "#"}" target="_blank">
                 Buy at <span id="buylabel-${index}">${store.supermarket}</span>
             </a>
@@ -809,6 +928,8 @@ function refreshCard(index) {
     if (buy) buy.href = opt.link || "#";
     const buyLabel = document.getElementById("buylabel-" + index);
     if (buyLabel) buyLabel.textContent = store.supermarket;
+    const deal = document.getElementById("deal-" + index);
+    if (deal) deal.innerHTML = dealHtml(opt) + pplHtml(opt);
 }
 
 function setStore(index, storeIndex) {
@@ -1095,11 +1216,143 @@ function allergenSectionHtml(beer) {
         </details>`;
 }
 
-function openBeerDetail(id) {
+// ---- Beer pages: /beer/<slug> ----
+let detailPushed = false;   // did WE add the /beer/ history entry (so Back can pop it)?
+
+function openBeerFromSlug(slug) {
+    let beer = allBeers.find(b => b.slug === slug);
+    if (!beer && slug) {
+        // The shop may have renamed the beer since the link was made: try the
+        // words in the address as a search and take the best match.
+        const words = slug.replace(/-\d+$/, "").replace(/-/g, " ");
+        beer = allBeers.find(b => beerMatchesQuery(b, words));
+    }
+    if (beer) return openBeerDetail(beer._id, { fromRoute: true });
+    detailReturnView = "search";
+    document.title = "Beer not found | MyBeerFinder";
+    document.getElementById("detail-view").innerHTML = `
+        <button class="back-btn" onclick="navigate('search')">← Search beers</button>
+        <div class="detail"><div class="detail-body">
+            <h1>We can't find that beer right now</h1>
+            <p class="detail-desc">It may have sold out or been taken off the shelves since this link was shared.
+            Try a search, or browse what's in stock today.</p>
+            <p><button class="qa-btn" onclick="navigate('search'); showAllBeers()">Show all beers</button></p>
+        </div></div>`;
+    showView("detail");
+}
+
+function setBeerMeta(beer) {
+    const where = [...new Set(beer.offers.map(o => o.supermarket))];
+    const price = Math.min(...beer.offers.map(o => priceValue(o.price)));
+    document.title = `${beer.name}: price, hops & where to buy | MyBeerFinder`;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content",
+        `${beer.name}${beer.brewery ? " from " + beer.brewery : ""}: ${beer.style || "craft beer"}${beer.abv ? ", " + beer.abv + "%" : ""}. ` +
+        `From £${price.toFixed(2)} at ${listWords(where)}. Hops, flavours and where it's cheapest.`);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute("href", `https://mybeerfinder.co.uk/beer/${beer.slug}`);
+}
+
+function goBackFromDetail() {
+    if (detailPushed && history.state && history.state.beer) { history.back(); return; }
+    if (viewPath(detailReturnView)) navigate(detailReturnView);
+    else showView(detailReturnView || "search");
+}
+
+async function shareBeer(id) {
+    const beer = allBeers[id];
+    if (!beer) return;
+    const url = `https://mybeerfinder.co.uk/beer/${beer.slug}`;
+    try {
+        if (navigator.share) { await navigator.share({ title: beer.name, url }); return; }
+        await navigator.clipboard.writeText(url);
+        const btn = document.getElementById("share-btn");
+        if (btn) { btn.textContent = "✅ Link copied"; setTimeout(() => { btn.textContent = "🔗 Share"; }, 2000); }
+    } catch (e) { /* share sheet closed */ }
+}
+
+// ---- "If you like this, try..." ----
+function similarBeers(beer, limit = 4) {
+    const tags = new Set(beerTasteTags(beer).map(t => t.toLowerCase()));
+    const hops = new Set((beer.hops || []).map(h => h.toLowerCase()));
+    if (!tags.size && !hops.size) return [];
+    const af = isAlcoholFree(beer);
+    const scored = [];
+    for (const b of allBeers) {
+        if (b._id === beer._id || isAlcoholFree(b) !== af) continue;
+        let score = 0;
+        (b.hops || []).forEach(h => { if (hops.has(h.toLowerCase())) score += 2; });
+        beerTasteTags(b).forEach(t => { if (tags.has(t.toLowerCase())) score += 1; });
+        if (score >= 2) scored.push({ b, score });
+    }
+    scored.sort((x, y) => y.score - x.score || priceValue(x.b.offers[0].price) - priceValue(y.b.offers[0].price));
+    const out = [], seen = new Set([beer.brewery || ""]);
+    for (const { b } of scored) {
+        const k = b.brewery || "";
+        if (seen.has(k)) continue;   // a spread of other breweries
+        seen.add(k);
+        out.push(b);
+        if (out.length >= limit) break;
+    }
+    return out;
+}
+
+function miniCardHtml(b) {
+    const store = b.offers[0], opt = store.options[0];
+    return `<div class="beer-card clickable mini-card" data-beer="${b._id}">
+        <img src="${opt.image || NO_IMG}" alt="${escapeHtml(b.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=NO_IMG">
+        <h3>${b.name}</h3>
+        <p class="beer-style">${b.style || "Craft beer"}${b.abv ? " • " + b.abv + "%" : ""}</p>
+        <p class="mini-price">${cleanPrice(opt.price)} at ${store.supermarket}</p>
+    </div>`;
+}
+
+// ---- Want to try (saved on this device) ----
+const WANT_KEY = "bf_want";
+function wantList() {
+    try { return JSON.parse(localStorage.getItem(WANT_KEY) || "[]"); } catch (e) { return []; }
+}
+function isWanted(beer) { return wantList().includes(beer.slug); }
+function toggleWant(id) {
+    const beer = allBeers[id];
+    if (!beer) return;
+    let list = wantList();
+    list = list.includes(beer.slug) ? list.filter(s => s !== beer.slug) : list.concat(beer.slug);
+    try { localStorage.setItem(WANT_KEY, JSON.stringify(list)); } catch (e) { /* storage blocked */ }
+    const btn = document.getElementById("want-btn");
+    if (btn) { btn.classList.toggle("on", isWanted(beer)); btn.textContent = isWanted(beer) ? "⭐ On your list" : "☆ Want to try"; }
+}
+function wantButtonHtml(beer) {
+    const on = isWanted(beer);
+    return `<button id="want-btn" class="had-btn want-btn${on ? " on" : ""}" onclick="toggleWant(${beer._id})">${on ? "⭐ On your list" : "☆ Want to try"}</button>`;
+}
+function wantListHtml() {
+    const beers = wantList().map(slug => allBeers.find(b => b.slug === slug)).filter(Boolean);
+    return `<h3>⭐ Want to try</h3>
+        ${beers.length
+            ? `<div class="mini-grid">${beers.map(miniCardHtml).join("")}</div>
+               <p class="muted small">Saved on this device. Tap a beer to see where it's cheapest today.</p>`
+            : `<p class="muted">Tap <strong>☆ Want to try</strong> on any beer to save it here for your next shop. Your list is saved on this device.</p>`}`;
+}
+
+// ---- "Know the hops?" ----
+function hopTipLink(beer, missing) {
+    const subject = `${missing ? "Hops for" : "Hop correction for"} ${beer.name}`;
+    const body = `Beer: ${beer.name}${beer.brewery ? " (" + beer.brewery + ")" : ""}\nPage: https://mybeerfinder.co.uk/beer/${beer.slug}\n\nHops: \n\nWhere I found them (can, brewery website...): \n\nA photo of the can is brilliant if you have one.`;
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function openBeerDetail(id, opts = {}) {
 
     const beer = allBeers[id];
     if (!beer) return;
-    detailReturnView = currentView();
+    if (currentView() !== "detail") detailReturnView = currentView();
+    if (!opts.fromRoute && beer.slug) {
+        history.pushState({ beer: beer.slug }, "", `/beer/${beer.slug}`);
+        detailPushed = true;
+    } else if (opts.fromRoute) {
+        detailPushed = !!(history.state && history.state.beer);
+    }
 
     const img = (beer.offers[0] && beer.offers[0].image) || "";
 
@@ -1113,19 +1366,24 @@ function openBeerDetail(id) {
             </div>`;
         }).join("")
         : `<p class="muted">We don't have the hop details for this beer yet.</p>`;
+    const hopTip = (beer.hops || []).length
+        ? `<p class="hop-tip muted small">Spotted a mistake? <a href="${hopTipLink(beer, false)}">Let us know</a>.</p>`
+        : `<p class="hop-tip">🌿 <strong>Know the hops in this beer?</strong> They're usually printed on the can. <a href="${hopTipLink(beer, true)}">Tell us</a> and we'll add them.</p>`;
+
+    const similar = similarBeers(beer);
 
     const buyHtml = beer.offers.map(offer => `
         <div class="detail-shop">
             <span class="detail-shop-name">${offer.supermarket}</span>
             <div class="detail-shop-opts">
                 ${(offer.options || []).map(o =>
-                    `<a class="opt-buy" href="${o.link || "#"}" target="_blank" rel="noopener">${o.label}, ${cleanPrice(o.price)}</a>`
+                    `<a class="opt-buy" href="${o.link || "#"}" target="_blank" rel="noopener">${o.label}, <strong>${cleanPrice(o.price)}</strong>${pplHtml(o)}${dealHtml(o)}</a>`
                 ).join("")}
             </div>
         </div>`).join("");
 
     document.getElementById("detail-view").innerHTML = `
-        <button class="back-btn" onclick="showView('${detailReturnView}')">← Back</button>
+        <button class="back-btn" onclick="goBackFromDetail()">← Back</button>
         <div class="detail">
             <div class="detail-media">
                 ${img ? `<img src="${img}" alt="${beer.name}" onerror="this.onerror=null;this.src=NO_IMG">` : `<div class="detail-noimg">🍺</div>`}
@@ -1140,6 +1398,8 @@ function openBeerDetail(id) {
 
                 <div class="detail-actions">
                     ${typeof hadButtonHtml === "function" ? hadButtonHtml(beer) : ""}
+                    ${wantButtonHtml(beer)}
+                    <button id="share-btn" class="had-btn share-btn" onclick="shareBeer(${beer._id})">🔗 Share</button>
                     <label class="compare-check detail-compare">
                         <input type="checkbox" data-cmp="${beer._id}"
                             ${compareIds.includes(beer._id) ? "checked" : ""}
@@ -1156,6 +1416,7 @@ function openBeerDetail(id) {
                 <div class="detail-section">
                     <h2>Hops <span class="muted">and what each brings</span></h2>
                     <div class="hop-profiles">${hopsHtml}</div>
+                    ${hopTip}
                 </div>
 
                 ${allergenSectionHtml(beer)}
@@ -1163,11 +1424,18 @@ function openBeerDetail(id) {
                 <div class="detail-section">
                     <h2>Where to buy</h2>
                     ${buyHtml}
+                    ${pricesCheckedText() ? `<p class="muted small">${pricesCheckedText()}. Prices and deals can change, so check the shop's page before you buy.</p>` : ""}
                 </div>
             </div>
-        </div>`;
+        </div>
+        ${similar.length ? `
+        <div class="detail-section similar">
+            <h2>If you like this, try…</h2>
+            <div class="mini-grid">${similar.map(miniCardHtml).join("")}</div>
+        </div>` : ""}`;
 
     showView("detail");
+    setBeerMeta(beer);
 }
 
 

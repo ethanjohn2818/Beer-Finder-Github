@@ -17,3 +17,7 @@
 /contact   /             200
 /account       /             200
 /leaderboard   /             200
+# Every beer has its own page (/beer/<slug>), rendered by the app. A wildcard
+# rewrite to "/" is fine; it's a wildcard to /index.html that Cloudflare
+# rejects as an infinite loop.
+/beer/*        /             200

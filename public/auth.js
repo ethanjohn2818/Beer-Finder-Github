@@ -283,7 +283,8 @@ function renderAccount() {
                 <button class="google-btn" onclick="signInWithGoogle()">Continue with Google</button>
                 <p id="auth-msg" class="auth-msg"></p>
                 <p class="muted small">No password needed. We only use your email to log you in and (if you opt in later) to send occasional updates.</p>
-            </div>`;
+            </div>
+            ${typeof wantListHtml === "function" ? `<div class="want-section">${wantListHtml()}</div>` : ""}`;
         return;
     }
 
@@ -300,6 +301,8 @@ function renderAccount() {
             </div>
             <button class="ghost-btn" onclick="signOut()">Sign out</button>
         </div>
+
+        ${typeof wantListHtml === "function" ? wantListHtml() : ""}
 
         <h3>Recommended for you</h3>
         ${recs.length

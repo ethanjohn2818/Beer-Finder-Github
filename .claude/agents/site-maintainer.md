@@ -65,3 +65,7 @@ own branch and tell the orchestrator, which opens the PR.
 
 Report back: each change you made (one line each, with why), anything you
 moved to a review branch, the data-freshness status, and your ideas.
+
+## Beer pages and the sitemap
+
+Every beer has a page at `/beer/<slug>`, listed in `public/sitemap.xml`. If you change `beers.json`, `breweries.json` or the grouping rules in `beerlogic.js`, run `npm run sitemap` so the sitemap matches (`npm run check` warns when it doesn't). Blog posts may link to beer pages, so check any `/beer/` links still resolve after a rename.

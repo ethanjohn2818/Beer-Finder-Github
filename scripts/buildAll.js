@@ -150,6 +150,14 @@ const { writeHopGaps } = require("../scrapers/hopGaps");
         console.log(`Could not write hop-gaps.txt (${error.message}).`);
     }
 
+    // Every beer has a page (/beer/<slug>); keep the sitemap's list current.
+    try {
+        const { writeBeerSitemap } = require("./beerSitemap");
+        console.log(`Sitemap: ${writeBeerSitemap()} beer pages listed.`);
+    } catch (error) {
+        console.log(`Could not update the sitemap (${error.message}).`);
+    }
+
     // ---- 6. Push once ---------------------------------------------
     console.log(`\n########## PUBLISH ##########`);
     if (tescoCount > 0 || morrisonsCount > 0 || sainsburysCount > 0 || asdaCount > 0) {

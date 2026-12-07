@@ -29,9 +29,9 @@
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261207b">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261207b">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261207b">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261207c">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261207c">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261207c">
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website">
@@ -50,7 +50,7 @@
     <meta name="twitter:image" content="https://mybeerfinder.co.uk/logo.png">
     <meta name="twitter:image:alt" content="MyBeerFinder logo">
 
-    <link rel="stylesheet" href="style.css?v=20261207b">
+    <link rel="stylesheet" href="style.css?v=20261207c">
 
     <!-- Structured data (helps Google understand the site) -->
     <script type="application/ld+json">
@@ -111,8 +111,8 @@
 
         <div class="nav-left">
             <a class="nav-brand" href="/" data-view="welcome">
-                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261207b" alt="" width="36" height="36" aria-hidden="true">
-                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261207b" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261207c" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261207c" alt="" width="36" height="36" aria-hidden="true">
                 <span class="brand-word">My<span class="brand-word-accent">Beer</span>Finder</span>
             </a>
             <a class="nav-btn nav-search-btn" href="/search" data-view="search">🔎 Search Beer</a>
@@ -267,7 +267,7 @@
                 <div class="search-bar">
                     <input
                         id="hopInput"
-                        placeholder="Try Citra, BrewDog, Neck Oil..."
+                        placeholder="Try Citra, BrewDog, mango..."
                     >
                     <button id="searchBtn" onclick="searchBeers()">
                         Find Beers
@@ -278,6 +278,7 @@
                     <button class="qa-btn" id="qa-all" data-label-off="Show All Beers" data-label-on="Showing All Beers" onclick="showAllBeers()">Show All Beers</button>
                     <button class="qa-btn" id="qa-af" data-label-off="Show All Alcohol-Free" data-label-on="Showing All Alcohol-Free" onclick="showAlcoholFree()">Show All Alcohol-Free</button>
                     <button class="qa-btn" id="qa-gf" data-label-off="Show All Gluten-Free" data-label-on="Showing All Gluten-Free" onclick="showGlutenFree()">Show All Gluten-Free</button>
+                    <button class="qa-btn qa-deals" id="qa-deals" data-label-off="💸 Price Cuts" data-label-on="💸 Showing Price Cuts" onclick="showPriceCuts()">💸 Price Cuts</button>
                     <button class="qa-btn qa-clear" onclick="clearSearch()">Clear</button>
                 </div>
 
@@ -286,6 +287,8 @@
 
             <!-- Sort + type + store + near-you filter toolbar -->
             <div class="toolbar" id="toolbar">
+                <button type="button" class="toolbar-toggle" id="toolbarToggle" aria-expanded="false"
+                    onclick="toggleToolbar()">⚙️ Filters &amp; sort <span id="filterCount"></span></button>
                 <label class="toolbar-sort">
                     <span>Sort</span>
                     <select id="sortBy" onchange="applyFiltersAndRender()">
@@ -295,7 +298,38 @@
                         <option value="price-desc">Price (high → low)</option>
                         <option value="abv">ABV (high → low)</option>
                         <option value="abv-asc">ABV (low → high)</option>
+                        <option value="value">Best value (£ per litre)</option>
                     </select>
+                </label>
+
+                <label class="toolbar-sort">
+                    <span>Strength</span>
+                    <select id="abvFilter" onchange="applyFiltersAndRender()">
+                        <option value="">Any</option>
+                        <option value="0-1.3">Alcohol-free / low</option>
+                        <option value="1.3-4">Under 4%</option>
+                        <option value="4-6">4% to 6%</option>
+                        <option value="6-8">6% to 8%</option>
+                        <option value="8-99">8% and over</option>
+                    </select>
+                </label>
+
+                <label class="toolbar-sort">
+                    <span>Max price</span>
+                    <select id="maxPrice" onchange="applyFiltersAndRender()">
+                        <option value="">Any</option>
+                        <option value="2.5">£2.50</option>
+                        <option value="3">£3</option>
+                        <option value="5">£5</option>
+                        <option value="7.5">£7.50</option>
+                        <option value="10">£10</option>
+                        <option value="15">£15</option>
+                    </select>
+                </label>
+
+                <label class="toolbar-deal">
+                    <input type="checkbox" id="dealsOnly" onchange="applyFiltersAndRender()">
+                    <span>💸 Price cuts only</span>
                 </label>
 
                 <div class="toolbar-types" id="typeFilters">
@@ -685,8 +719,8 @@
 
     <footer class="footer">
         <div class="footer-brand">
-            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261207b" alt="" width="44" height="44" aria-hidden="true">
-            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261207b" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261207c" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261207c" alt="" width="44" height="44" aria-hidden="true">
             <span class="footer-brand-text">
                 <span class="footer-word">My<span class="brand-word-accent">Beer</span>Finder</span>
                 <span class="footer-tagline">Craft beer, decoded by its hops.</span>
@@ -743,12 +777,12 @@
 
     <!-- ?v= is a cache-buster: bump it whenever these files change so
          returning visitors never get a stale JS/CSS mix. -->
-    <script src="beerlogic.js?v=20261207b"></script>
-    <script src="script.js?v=20261207b"></script>
-    <script src="ads.js?v=20261207b"></script>
+    <script src="beerlogic.js?v=20261207c"></script>
+    <script src="script.js?v=20261207c"></script>
+    <script src="ads.js?v=20261207c"></script>
     <!-- User accounts (Supabase) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="auth.js?v=20261207b"></script>
+    <script src="auth.js?v=20261207c"></script>
 
 </body>
 </html>

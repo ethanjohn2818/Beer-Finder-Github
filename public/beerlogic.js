@@ -87,6 +87,69 @@ function extractPrice(text) {
     return match ? match[0].replace(/\s/g, "") : null;
 }
 
+// ---- Supermarket deals + value --------------------------------
+// The scrapers capture each listing's tile text, which includes the shop's
+// promotion wording. Turn it into a short, plain label ("Any 4 for 3",
+// "Clubcard price", "Was £6.25") so cards can show an "On offer" badge.
+// Returns null when there's no deal. Loyalty prices say which card is needed.
+function parseOffer(store, text) {
+    const t = String(text || "").replace(/\s+/g, " ");
+    const money = s => "£" + Number(s).toFixed(2).replace(/\.00$/, "");
+    let label = null, was = null;
+    const multi = t.match(/\b(?:buy\s+)?any\s+(\d+)\s+for\s+(£?\d+(?:\.\d{1,2})?)/i)
+        || t.match(/\b(?:buy\s+)?(\d+)\s+for\s+(£\d+(?:\.\d{1,2})?)/i)
+        || t.match(/\bbuy\s+(\d+)\s+for\s+the\s+price\s+of\s+(\d+)/i);
+    if (multi) {
+        const second = multi[2].startsWith("£") ? money(multi[2].slice(1)) : multi[2];
+        label = `Any ${multi[1]} for ${second}`;
+    }
+    if (store === "Tesco") {
+        const cc = t.match(/£(\d+(?:\.\d{1,2})?) (?:Save \d+% )?Clubcard Price \(£[\d.]+\/litre\).*?until \d\d\/\d\d\/\d{4} £(\d+(?:\.\d{1,2})?)/i);
+        if (cc) { label = label || "Clubcard price"; was = money(cc[2]); }
+        else if (label && /Clubcard Price/i.test(t)) label += " (Clubcard)";
+    } else if (store === "Sainsbury's") {
+        if (/^\s*Nectar price/i.test(t)) {
+            const prices = [...t.matchAll(/£(\d+(?:\.\d{1,2})?)£[\d.]+ \/ ltr/g)].map(m => m[1]);
+            label = label ? label + " (Nectar)" : "Nectar price";
+            if (prices.length >= 2) was = money(prices[1]);
+        } else if (label && /with Nectar/i.test(t)) label += " (Nectar)";
+    } else if (store === "Asda") {
+        const w = t.match(/\bwas £(\d+(?:\.\d{1,2})?)\s+actual price/i);
+        if (w) { was = money(w[1]); label = label || "Price drop"; }
+    } else if (store === "Morrisons") {
+        const w = t.match(/\bNow £(\d+(?:\.\d{1,2})?), Was £(\d+(?:\.\d{1,2})?)/i);
+        if (w) { was = money(w[2]); label = label || "Price drop"; }
+    }
+    if (!label) return null;
+    return { label, was };
+}
+
+// A real price cut (loyalty price or "was £X"), as opposed to a multibuy.
+function isPriceCut(promo, price) {
+    return !!(promo && promo.was && priceValue(promo.was) > priceValue(price));
+}
+
+// Litres in a pack label ("4 × 330ml", "Single (440ml)"), or 0 if unknown.
+// Ignores implausible can sizes (a typo like "15 × 40ml") so value maths
+// never shows nonsense.
+function packLitres(label) {
+    const s = String(label || "");
+    const m = s.match(/(\d+)\s*[×x]\s*(\d+)\s*ml/i) || s.match(/\((\d+)\s*ml\)/i);
+    if (!m) return 0;
+    const count = m.length === 3 ? Number(m[1]) : 1;
+    const ml = Number(m.length === 3 ? m[2] : m[1]);
+    if (!(ml >= 150 && ml <= 1000) || !(count >= 1 && count <= 48)) return 0;
+    return count * ml / 1000;
+}
+
+// "£4.17/litre" for a price + pack label, or "" when we can't tell.
+function pricePerLitre(price, label) {
+    const litres = packLitres(label);
+    const p = priceValue(price);
+    if (!litres || !p) return "";
+    return "£" + (p / litres).toFixed(2) + "/litre";
+}
+
 function priceValue(price) {
     if (!price) return 0;
     const n = Number(String(price).replace(/[£,\s]/g, ""));
@@ -515,7 +578,8 @@ function buildCatalogBeers(catalog, curated, knownBreweries = []) {
 
         const label = product.pack || "Buy";
         if (!options.some(o => o.label === label)) {
-            options.push({ label, price: product.price, image: product.image, link: product.link });
+            options.push({ label, price: product.price, image: product.image, link: product.link,
+                promo: parseOffer(store, product.text) });
         }
     }
 
@@ -543,6 +607,11 @@ function buildCatalogBeers(catalog, curated, knownBreweries = []) {
         // Alcohol-free beers must never inherit a full-strength ABV from a
         // matched regular beer (e.g. Punk AF matching Punk IPA at 5.4%).
         let abv = match ? match.abv : null;
+        // No hop-DB match: read the ABV off a shop title ("... 5.6% Abv").
+        if (abv == null) {
+            const m = g.names.join(" ").match(/\b(\d{1,2}(?:\.\d)?)\s*%/);
+            if (m && Number(m[1]) > 0 && Number(m[1]) < 20) abv = Number(m[1]);
+        }
         let style = match ? match.style : "";
         if (looksAlcoholFree(name)) {
             abv = 0.5;
@@ -573,11 +642,21 @@ function buildCatalogBeers(catalog, curated, knownBreweries = []) {
             abv,
             hops: match ? (match.hops || []) : [],
             flavours,
-            offers
+            offers,
+            onOffer: offers.some(o => (o.options || []).some(x => x.promo))
         });
     }
 
     beers.sort((a, b) => a.name.localeCompare(b.name));
+
+    // A web address for each beer: /beer/<slug>. Duplicates get -2, -3...
+    const usedSlugs = new Set();
+    for (const b of beers) {
+        let slug = beerSlug(b), n = 2;
+        while (usedSlugs.has(slug)) slug = `${beerSlug(b)}-${n++}`;
+        usedSlugs.add(slug);
+        b.slug = slug;
+    }
 
     return beers;
 }
@@ -705,12 +784,58 @@ function findFavourite(beers, pick) {
 
 
 // Free-text search across name, brewery, style, hop and flavour.
+// "beavertown-neck-oil-session-ipa": brewery + name, without repeating the
+// brewery when the shop's name already starts with it.
+function beerSlug(beer) {
+    const brewery = String(beer.brewery || "").trim();
+    const name = String(beer.name || "").trim();
+    let text = name.toLowerCase().startsWith(brewery.toLowerCase()) ? name : `${brewery} ${name}`;
+    // Strength and pack noise doesn't belong in an address ("... 4.3% Abv").
+    const af = looksAlcoholFree(text) || /low[\s-]?alcohol/i.test(text);
+    text = text.replace(/\(?\s*(?:abv\s*)?\d+(?:\.\d+)?\s*%\s*(?:abv|vol)?\s*\)?/gi, " ")
+        .replace(/\b(?:abv|vol)\b/gi, " ");
+    if (af && !/alcohol[\s-]?free|low[\s-]?alcohol|\baf\b/i.test(text)) text += " alcohol free";
+    return text.toLowerCase().replace(/&/g, " and ").replace(/['’]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 90).replace(/-+$/, "") || "beer";
+}
+
+function beerSearchText(beer) {
+    return [beer.name, beer.brewery, beer.style, ...(beer.hops || []), ...(beer.flavours || [])]
+        .filter(Boolean).join(" ").toLowerCase();
+}
+
 function beerMatchesQuery(beer, query) {
-    const q = query.toLowerCase();
-    if ((beer.name || "").toLowerCase().includes(q)) return true;
-    if ((beer.brewery || "").toLowerCase().includes(q)) return true;
-    if ((beer.style || "").toLowerCase().includes(q)) return true;
-    if ((beer.hops || []).some(h => h.toLowerCase().includes(q))) return true;
-    if ((beer.flavours || []).some(f => f.toLowerCase().includes(q))) return true;
-    return false;
+    const q = query.toLowerCase().trim();
+    if (!q) return false;
+    const text = beerSearchText(beer);
+    if (text.includes(q)) return true;
+    // Several words ("beavertown neck oil", "citra stout"): every word must
+    // appear somewhere in the beer's name, brewery, style, hops or flavours.
+    const words = q.split(/\s+/).filter(w => w.length >= 2);
+    return words.length > 1 && words.every(w => text.includes(w));
+}
+
+function editDistance(a, b) {
+    const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1,
+                dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+    }
+    return dp[a.length][b.length];
+}
+
+// Typo-tolerant fallback ("jaipor" -> Jaipur, "bewdog" -> BrewDog), used only
+// when an exact search finds nothing. Words of 4+ letters may be 1 letter out
+// (2 for 7+ letters).
+function beerMatchesFuzzy(beer, query) {
+    const tokens = query.toLowerCase().split(/[^a-z0-9]+/).filter(t => t.length >= 3);
+    if (!tokens.length) return false;
+    const words = beerSearchText(beer).split(/[^a-z0-9]+/).filter(Boolean);
+    return tokens.every(t => words.some(w =>
+        w.includes(t) ||
+        (t.length >= 4 && Math.abs(w.length - t.length) <= 2 &&
+         editDistance(w, t) <= (t.length >= 7 ? 2 : 1))));
 }

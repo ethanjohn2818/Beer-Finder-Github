@@ -467,12 +467,14 @@ function pushCatalog(message) {
     }
 
     try {
-        execSync(`git add "${CATALOG_FILE}" "${META_FILE}"`, { cwd });
+        // The combined build also refreshes the sitemap's beer pages.
+        const SITEMAP_FILE = path.join(cwd, "public", "sitemap.xml");
+        execSync(`git add "${CATALOG_FILE}" "${META_FILE}" "${SITEMAP_FILE}"`, { cwd });
 
-        // Commit if the catalogue or the "last updated" stamp changed.
+        // Commit if the catalogue, sitemap or the "last updated" stamp changed.
         let changed = true;
         try {
-            execSync(`git diff --cached --quiet -- "${CATALOG_FILE}" "${META_FILE}"`, { cwd });
+            execSync(`git diff --cached --quiet -- "${CATALOG_FILE}" "${META_FILE}" "${SITEMAP_FILE}"`, { cwd });
             changed = false;
         } catch { changed = true; }
 

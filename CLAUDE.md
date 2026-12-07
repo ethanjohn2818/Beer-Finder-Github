@@ -153,7 +153,24 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
   cheapest highlight), the **compare** feature (up to 4 beers), History-API
   routing (`VIEW_PATHS`/`PATH_VIEWS`; `_redirects` rewrites the real URLs
   `/find`, `/hops`, etc. to `index.html`), the 18+ age gate.
-- `beerlogic.js` — grouping + hop matching (above).
+- `beerlogic.js` — grouping + hop matching (above), plus deals (`parseOffer`
+  reads Clubcard/Nectar/multibuy/"was £X" wording from the scraped tile text;
+  `isPriceCut` = a real reduction), value (`packLitres`, `pricePerLitre`), beer
+  web addresses (`beerSlug`, every beer gets `slug`), and search
+  (`beerMatchesQuery`, typo-tolerant `beerMatchesFuzzy`).
+- **Beer pages:** every beer has its own address, `/beer/<slug>` (one
+  `_redirects` wildcard `/beer/*  /  200`; a wildcard to `/` is fine, to
+  `/index.html` is the infinite loop). The detail view sets title/meta/
+  canonical and has Share, "☆ Want to try" (saved in the visitor's browser,
+  key `bf_want`, listed on the Account page), "If you like this, try…", and a
+  "Know the hops?" mailto link. Blog posts can link straight to
+  `/beer/<slug>` (find slugs with `npm run sitemap` output or the sitemap).
+  `sitemap.xml` lists every beer page between the BEER PAGES markers; `npm run
+  build` regenerates it after scraping, or run `npm run sitemap` by hand
+  (`npm run check` warns when it's stale).
+- Search page extras: "💸 Price Cuts" quick button, Strength / Max price /
+  "Price cuts only" filters, "Best value (£ per litre)" sort, "Prices checked
+  …" from `meta.json`. On phones the filters fold behind "Filters & sort".
 - `style.css` — all styling; theme-aware (light/dark via `data-theme`).
 - Real static pages (NOT SPA views): `privacy/`, `terms/`, and the **blog**
   (`blog/index.html`, one folder per post, `blog/_TEMPLATE/` to copy). SPA

@@ -36,6 +36,19 @@ for (const f of fs.readdirSync(site.PUBLIC).filter(f => f.endsWith(".js"))) {
     catch (e) { err(`public/${f} has a syntax error:\n${String(e.stderr || e.message).trim()}`); }
 }
 
+// ---- 2b. Beer pages in the sitemap (/beer/<slug>) -----------------------
+// The scraper build regenerates these; after hand-editing beers.json or the
+// grouping rules, run `npm run sitemap` so Google sees the current addresses.
+{
+    const xml = fs.readFileSync(path.join(site.PUBLIC, "sitemap.xml"), "utf8");
+    const listed = new Set([...xml.matchAll(/\/beer\/([a-z0-9-]+)<\/loc>/g)].map(m => m[1]));
+    const live = new Set(site.buildBeers().map(b => b.slug));
+    const missing = [...live].filter(x => !listed.has(x)).length;
+    const stale = [...listed].filter(x => !live.has(x)).length;
+    if (!listed.size) warn("sitemap.xml lists no beer pages; run `npm run sitemap`");
+    else if (missing || stale) warn(`sitemap.xml beer pages are out of date (${missing} missing, ${stale} gone); run \`npm run sitemap\``);
+}
+
 // ---- 3. Blog posts: index cards, sitemap, SEO tags -------------------
 const slugs = site.blogSlugs();
 const slugSet = new Set(slugs);
@@ -170,7 +183,8 @@ if (c) {
     // infinite loop (it broke every deploy from 1 Dec 2026), so each campaign
     // gets its own explicit line instead.
     const redirects = fs.readFileSync(path.join(site.PUBLIC, "_redirects"), "utf8");
-    if (/^\S*\*\S*\s+\/(index\.html)?\s+200/m.test(redirects)) err("_redirects has a wildcard rewrite; Cloudflare rejects it as an infinite loop. Use one explicit line per path");
+    if (/^\S*\*\S*\s+\/index\.html\s+200/m.test(redirects)) err("_redirects has a wildcard rewrite to /index.html; Cloudflare rejects it as an infinite loop. Rewrite to \"/\" or use one explicit line per path");
+    if (!/^\/beer\/\*\s+\/\s+200/m.test(redirects)) err('_redirects is missing "/beer/*  /  200", so beer pages (/beer/<slug>) would 404');
     // A rewrite to /index.html is bounced to the home page (307) by Workers, so
     // deep links like /search landed on home. Rewrite to "/" instead.
     if (/^\/\S*\s+\/index\.html\s+200/m.test(redirects)) err('_redirects rewrites a page to /index.html; on Cloudflare Workers that bounces to the home page. Use "/" as the destination');

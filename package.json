@@ -19,6 +19,7 @@
     "campaign": "node scripts/campaignBeers.js",
     "dupes": "node scripts/findDupes.js",
     "regroup-diff": "node scripts/regroupDiff.js",
+    "sitemap": "node scripts/beerSitemap.js",
     "test": "node scripts/checkSite.js"
   },
   "keywords": [],
