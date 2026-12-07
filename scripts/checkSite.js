@@ -166,8 +166,14 @@ if (c) {
         if (!(L.campaignIsLive(c) && s === c.slug)) warn(`sitemap.xml lists /seasonal/${s}, which isn't the live campaign; replace or remove it`);
     }
 
+    // Cloudflare Workers rejects a wildcard rewrite to /index.html as an
+    // infinite loop (it broke every deploy from 1 Dec 2026), so each campaign
+    // gets its own explicit line instead.
     const redirects = fs.readFileSync(path.join(site.PUBLIC, "_redirects"), "utf8");
-    if (!/^\/seasonal\/\*\s+\/index\.html\s+200/m.test(redirects)) err("_redirects is missing the /seasonal/* rule the campaign page needs");
+    if (/^\S*\*\S*\s+\/index\.html\s+200/m.test(redirects)) err("_redirects has a wildcard rewrite to /index.html; Cloudflare rejects it as an infinite loop. Use one explicit line per path");
+    if (L.campaignIsLive(c) && !new RegExp(`^/seasonal/${c.slug}\\s+/index\\.html\\s+200`, "m").test(redirects)) {
+        err(`_redirects is missing the line "/seasonal/${c.slug}  /index.html  200" the live campaign page needs`);
+    }
 }
 
 // ---- 6. Hop integrity (CLAUDE.md rule) -------------------------------

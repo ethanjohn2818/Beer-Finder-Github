@@ -86,7 +86,11 @@ aren't on this list (World Cup, Euros) are worth a campaign in their years.
   `kicker_text` on `kicker_bg`, and white on `button`/`button_hover` must all
   reach 4.5:1 contrast (`npm run check` enforces this). Dark gradient +
   white text + a bright kicker is the safe pattern.
-- Switching campaigns also means updating `public/sitemap.xml`: replace the
-  old `/seasonal/OLD` URL with `/seasonal/NEW` (lastmod today).
+- Switching campaigns also means:
+  - `public/sitemap.xml`: replace the old `/seasonal/OLD` URL with
+    `/seasonal/NEW` (lastmod today);
+  - `public/_redirects`: add the line `/seasonal/NEW  /index.html  200` next
+    to the existing `/seasonal/...` lines. Never use a `/seasonal/*` wildcard:
+    Cloudflare rejects it and every deploy fails.
 
 Finish by running `npm run check` and fixing anything it reports in your area.

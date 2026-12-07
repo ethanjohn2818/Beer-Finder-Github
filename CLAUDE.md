@@ -1,8 +1,13 @@
 # Beer Finder — notes for Claude
 
-Static site (mybeerfinder.co.uk) hosted on **Cloudflare Pages** — publish dir
-`public/`, no build step. All logic is client-side. Cloudflare auto-deploys
-from `main`.
+Static site (mybeerfinder.co.uk) hosted on **Cloudflare** (deployed by
+"Workers Builds", project `beer-finder-github`; build settings live in the
+Cloudflare dashboard, not the repo) — publish dir `public/`, no build step.
+All logic is client-side. Cloudflare auto-deploys from `main`; each commit gets
+a "Workers Builds" pass/fail check on GitHub
+(`gh api repos/ethanjohn2818/Beer-Finder-Github/commits/<sha>/check-runs`).
+Test `_redirects`/`_headers` with `npx wrangler dev --assets public` before
+pushing: it reports rules Cloudflare will reject.
 
 ## The scrapers (run on Katie's laptop only)
 
@@ -96,9 +101,11 @@ campaign (Christmas → Dry January…) is a JSON edit, never an HTML/JS/CSS one
 - Matching lives in `beerlogic.js` (`campaignMatcher`, `campaignIsLive`) so the
   site and the Node scripts agree. `npm run campaign` prints exactly the beers
   the page will show (`npm run campaign -- draft.json` tests a draft).
-- Text fields are inserted as plain text (no HTML). `_redirects` sends
-  `/seasonal/*` to the app; an ended campaign's URL shows a polite "finished"
-  page. The live campaign's URL belongs in `sitemap.xml`.
+- Text fields are inserted as plain text (no HTML). Each campaign needs its
+  own `_redirects` line (`/seasonal/<slug>  /index.html  200`); **never a
+  `/seasonal/*` wildcard**, which Cloudflare rejects as an infinite loop and
+  which failed every deploy from 1 to 7 Dec 2026. An ended campaign's URL shows
+  a polite "finished" page. The live campaign's URL belongs in `sitemap.xml`.
 
 ## Checks before publishing
 

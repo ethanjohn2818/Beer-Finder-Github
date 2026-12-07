@@ -5,7 +5,7 @@
 /find      /index.html   200
 /hops      /index.html   200
 /brewery   /index.html   200
-/seasonal/*  /index.html  200
+/seasonal/christmas  /index.html  200
 /christmas  /seasonal/christmas  301
 /partners  /index.html   200
 /gifting   /index.html   200
