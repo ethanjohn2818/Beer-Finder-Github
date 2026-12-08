@@ -40,8 +40,9 @@ static pages: `public/blog/SLUG/index.html`, one folder per post.
   today's fast-paced world", "it's worth noting", "game-changer", "whether
   you're a … or a …", "look no further". Don't open with a question or end
   with a rhetorical summary.
-- Byline and date: `Published D Month YYYY · by Katie` (the site's
-  convention), today's date.
+- Date line: `Published D Month YYYY` (today's date), with NO author byline.
+  The site owner does not want her name anywhere on the site; never add it
+  (`npm run check` fails if it appears).
 - Link to: the campaign page `/seasonal/SLUG` (campaign posts), 1 to 3
   related existing posts (`/blog/SLUG`, must exist), and `/find` or
   `/search` where it helps the reader act.

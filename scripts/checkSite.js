@@ -84,6 +84,8 @@ for (const f of site.htmlFiles()) {
         if (!slugSet.has(m[1])) err(`${f} links to /blog/${m[1]}, which doesn't exist`);
     }
     if (html.includes("—")) err(`${f} contains an em dash (—); house style is commas or full stops`);
+    // The owner doesn't want her name on the site (no bylines, no credits).
+    if (/\bkatie\b/i.test(html)) err(`${f} mentions the owner's name; it must not appear anywhere on the site`);
     for (const m of html.matchAll(/\?v=([0-9a-z]+)/g)) {
         if (!versions.has(m[1])) versions.set(m[1], f);
     }
