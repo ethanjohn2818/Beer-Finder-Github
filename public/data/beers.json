@@ -2570,7 +2570,9 @@
     "style": "Hazy Pale Ale",
     "abv": 5.5,
     "hops": [
-      "Citra"
+      "Citra",
+      "Galaxy",
+      "Mosaic"
     ],
     "malts": [
       "Pale",
