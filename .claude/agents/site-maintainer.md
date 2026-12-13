@@ -36,7 +36,17 @@ grouping rules and the house rules. You work in small, verified steps.
 5. **Freshness of the site itself.** Broken internal links, outdated copy that
    mentions features that changed, a dated "how to use" post, a footer or
    page that's fallen behind what the site does. Small, factual fixes.
-6. **Ideas.** Note up to 3 worthwhile improvements you noticed (a feature,
+6. **Expand two thin blog posts.** `npm run thin-posts` lists posts under
+   700 words, shortest first (Katie may name priorities from Search Console
+   instead; those come first). Rewrite each to 700 to 1,100 words following
+   `blog-writer.md` (answer-first opening, taste, history, how to drink it,
+   food, beers to try linked to `/beer/<slug>`, FAQs where useful), keep its
+   URL, `<h1>` topic and original Published date, add ` · Updated D Month
+   YYYY` to the date line, check its title/description still match, set its
+   sitemap `<lastmod>` to today, and run `npm run blog-seo`. Facts must be
+   verified (blog-writer truthfulness rules). This steady curation also
+   matters for Google ad approval.
+7. **Ideas.** Note up to 3 worthwhile improvements you noticed (a feature,
    a UX fix, an SEO gap). Describe them; don't build them unless they're in
    the "may publish" list below.
 

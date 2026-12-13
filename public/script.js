@@ -106,26 +106,26 @@ const PATH_VIEWS = Object.fromEntries(
 // Per-view <title> + meta description, so each URL reads as its own page to
 // Google (the main SEO payoff of having separate URLs).
 const VIEW_META = {
-    welcome: ["MyBeerFinder: Find craft beer by hop, brewery & flavour | UK supermarkets",
-              "Find craft beer by hop, brewery or flavour and see where to buy it at UK supermarkets. Discover what every beer tastes like from its hops."],
-    search:  ["Find a beer | MyBeerFinder",
-              "Search craft beer by name, brewery or hop, and see which UK supermarket has it cheapest."],
-    find:    ["Find Your Flavour | MyBeerFinder",
-              "Pick the flavours you like and discover craft beers that match, with where to buy them."],
-    hops:    ["Hop flavour profiles | MyBeerFinder",
-              "Explore the hops behind UK craft beer and what each one tastes like, citrus, pine, tropical and more."],
-    brewery: ["Breweries & where they're based | MyBeerFinder",
-              "Browse craft breweries stocked at UK supermarkets, where each is based, and the beers we found."],
+    welcome: ["MyBeerFinder: compare craft beer prices and hops (UK)",
+              "Compare craft beer prices at Tesco, Sainsbury's, Asda and Morrisons, find this week's price cuts, and see what every beer tastes like from its hops."],
+    search:  ["Search craft beer prices at UK supermarkets | MyBeerFinder",
+              "Search hundreds of craft beers by name, brewery, hop or flavour and see which UK supermarket sells each one cheapest, including current price cuts."],
+    find:    ["Find a beer by flavour: fruity, hoppy, dark | MyBeerFinder",
+              "Pick the flavours you like, citrus, tropical, pine or chocolate, and get matched with craft beers from UK supermarkets, with the cheapest shop for each."],
+    hops:    ["Hop flavour guide: what each hop tastes like | MyBeerFinder",
+              "What Citra, Mosaic, Cascade and dozens more hops taste like, in plain English, and which UK supermarket beers are brewed with each one."],
+    brewery: ["Craft breweries and where they're based | MyBeerFinder",
+              "Browse the craft breweries stocked at UK supermarkets, where each one is based, and every beer of theirs we found in our latest supermarket check."],
     partners: ["Partner breweries | MyBeerFinder",
               "The independent breweries we partner with, coming soon to MyBeerFinder."],
     gifts:   ["Gifting: craft beer gifts & glassware | MyBeerFinder",
               "Craft beer gift ideas, glassware, merch and gift sets for beer lovers."],
     giftshop: ["Gift shop (coming soon) | MyBeerFinder",
               "Our beer gift shop, glassware, gift sets and merch, is coming soon."],
-    about:   ["About MyBeerFinder: how it works",
-              "How MyBeerFinder helps you discover craft beer and what it tastes like, right down to the hops."],
-    contact: ["Contact | MyBeerFinder",
-              "Get in touch with MyBeerFinder."],
+    about:   ["About MyBeerFinder: how we find and check our beers",
+              "How MyBeerFinder works: where our prices come from, how often they're checked, how hop information is added, and how our guides are researched."],
+    contact: ["Contact MyBeerFinder",
+              "Questions, corrections or a beer we should add? Get in touch with MyBeerFinder by email or on Instagram."],
     account: ["Your account | MyBeerFinder",
               "Track the beers you like, get recommendations and climb the leaderboard."],
     leaderboard: ["Leaderboard | MyBeerFinder",
@@ -145,6 +145,9 @@ function viewPath(name) {
     return name === "campaign" ? campaignPath() : VIEW_PATHS[name];
 }
 
+// Views that exist but aren't ready (no links to them); kept out of Google.
+const NOINDEX_VIEWS = new Set(["partners", "gifts", "giftshop"]);
+
 function applyViewMeta(name) {
     let m = VIEW_META[name];
     if (name === "campaign" && campaign && campaign.page) {
@@ -152,6 +155,9 @@ function applyViewMeta(name) {
              campaign.page.meta_description || ""];
     }
     if (!m) return;
+    // Unfinished sections (kept for later, not linked) stay out of search.
+    const robots = document.querySelector('meta[name="robots"]');
+    if (robots) robots.setAttribute("content", NOINDEX_VIEWS.has(name) ? "noindex, follow" : "index, follow");
     document.title = m[0];
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", m[1]);
@@ -707,11 +713,13 @@ function renderCampaignPage() {
     });
     if (page.gifting_cta) {
         const p = addEl("p", page.gifting_cta + " ");
-        const btn = document.createElement("button");
-        btn.className = "link-btn";
-        btn.textContent = "Visit Gifting ›";
-        btn.addEventListener("click", () => navigate("gifts"));
-        p.appendChild(btn);
+        // Optional link to a gift-guide blog post (slug validated).
+        if (/^[a-z0-9-]+$/.test(String(page.gifting_link || ""))) {
+            const a = document.createElement("a");
+            a.href = `/blog/${page.gifting_link}`;
+            a.textContent = "Read the gift guide ›";
+            p.appendChild(a);
+        }
     }
 
     // Links to this campaign's blog posts (slugs validated: a-z, 0-9, hyphens).
@@ -1230,6 +1238,8 @@ function openBeerFromSlug(slug) {
     if (beer) return openBeerDetail(beer._id, { fromRoute: true });
     detailReturnView = "search";
     document.title = "Beer not found | MyBeerFinder";
+    const robots = document.querySelector('meta[name="robots"]');
+    if (robots) robots.setAttribute("content", "noindex, follow");
     document.getElementById("detail-view").innerHTML = `
         <button class="back-btn" onclick="navigate('search')">← Search beers</button>
         <div class="detail"><div class="detail-body">
@@ -1251,6 +1261,8 @@ function setBeerMeta(beer) {
         `From £${price.toFixed(2)} at ${listWords(where)}. Hops, flavours and where it's cheapest.`);
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute("href", `https://mybeerfinder.co.uk/beer/${beer.slug}`);
+    const robots = document.querySelector('meta[name="robots"]');
+    if (robots) robots.setAttribute("content", beerIsIndexable(beer) ? "index, follow" : "noindex, follow");
 }
 
 function goBackFromDetail() {

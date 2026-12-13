@@ -20,6 +20,8 @@
     "dupes": "node scripts/findDupes.js",
     "regroup-diff": "node scripts/regroupDiff.js",
     "sitemap": "node scripts/beerSitemap.js",
+    "blog-seo": "node scripts/blogSeo.js",
+    "thin-posts": "node scripts/thinPosts.js",
     "test": "node scripts/checkSite.js"
   },
   "keywords": [],

@@ -17,7 +17,8 @@ function beerSitemapBlock(beers, date) {
 function writeBeerSitemap() {
     const file = path.join(site.PUBLIC, "sitemap.xml");
     let xml = fs.readFileSync(file, "utf8");
-    const beers = site.buildBeers();
+    const L = site.loadBeerLogic();
+    const beers = site.buildBeers({ logic: L }).filter(L.beerIsIndexable);
     const date = new Date().toISOString().slice(0, 10);
     xml = xml.replace(/^\s*<!-- BEER PAGES[\s\S]*?<!-- END BEER PAGES -->\n?/m, "");
     xml = xml.replace("</urlset>", beerSitemapBlock(beers, date) + "\n</urlset>");

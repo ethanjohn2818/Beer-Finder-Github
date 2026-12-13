@@ -33,8 +33,20 @@ static pages: `public/blog/SLUG/index.html`, one folder per post.
 ## House style
 
 - UK English ("flavour", "colour", "favourite"). Warm, plain, friendly, like
-  a knowledgeable friend. Short paragraphs, 450 to 800 words, 3 to 6 `<h2>`
-  sections, bullet lists where they help.
+  a knowledgeable friend. Short paragraphs, 700 to 1,100 words, 4 to 8 `<h2>`
+  sections, bullet lists where they help. Thin posts (under ~500 words) hurt
+  both search rankings and ad approval, so give each topic real depth:
+  what it tastes like, where it comes from, how to serve/drink it, food, and
+  beers to try (catalogue beers, linked to `/beer/<slug>` pages).
+- **Answer first.** The first paragraph answers the title's question in one
+  or two plain sentences (Google lifts these into answer boxes), in bold.
+- **Search snippet rules** (`npm run check` warns otherwise): `<title>` is the
+  search phrase first, 60 characters or fewer, and does NOT end in
+  " | MyBeerFinder" (Google shows the site name separately). The meta
+  description is 120 to 160 characters, says exactly what the post covers
+  (never promise something the post doesn't contain), and uses UK spelling.
+- Where it fits, end with a short "FAQs" section (`<h2>` then `<h3>` questions)
+  answering 3 to 5 real questions people search for.
 - **No em dashes** (—). Use commas or full stops. `npm run check` fails on them.
 - Avoid AI-sounding phrases: "delve", "tapestry", "elevate", "unlock", "in
   today's fast-paced world", "it's worth noting", "game-changer", "whether
@@ -57,6 +69,8 @@ static pages: `public/blog/SLUG/index.html`, one folder per post.
    (`https://mybeerfinder.co.uk/blog/SLUG`), og:title/og:description, and
    change robots to `index, follow`. Remove every template placeholder.
 3. Use the same `?v=` cache version as `public/index.html` in every asset URL.
+   When the post is written, run `npm run blog-seo` (adds its article and
+   breadcrumb structured data; `npm run check` fails without it).
 4. Add a card at the TOP of the list in `public/blog/index.html`:
    ```html
    <a class="blog-card" href="/blog/SLUG" data-cat="CATEGORY" data-terms="search keywords">

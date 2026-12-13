@@ -9,8 +9,8 @@
     <base href="/">
 
     <!-- SEO -->
-    <title>MyBeerFinder: Find craft beer by hop, brewery &amp; flavour | UK supermarkets</title>
-    <meta name="description" content="Find craft beer by hop, brewery or flavour and see where to buy it cheapest at Tesco, Morrisons, Sainsbury's and Asda. Discover what every beer tastes like from its hops.">
+    <title>MyBeerFinder: compare craft beer prices and hops (UK)</title>
+    <meta name="description" content="Compare craft beer prices at Tesco, Sainsbury&#x27;s, Asda and Morrisons, find this week&#x27;s price cuts, and see what every beer tastes like from its hops.">
     <link rel="canonical" href="https://mybeerfinder.co.uk/">
     <meta name="robots" content="index, follow">
     <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -29,15 +29,15 @@
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261207c">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261207c">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261207c">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213a">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213a">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213a">
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MyBeerFinder">
-    <meta property="og:title" content="MyBeerFinder: craft beer by hop, brewery &amp; flavour">
-    <meta property="og:description" content="Find craft beer by hop, brewery or flavour and see where to buy it at UK supermarkets. Discover what every beer tastes like from its hops.">
+    <meta property="og:title" content="MyBeerFinder: compare craft beer prices and hops (UK)">
+    <meta property="og:description" content="Compare craft beer prices at Tesco, Sainsbury&#x27;s, Asda and Morrisons, find this week&#x27;s price cuts, and see what every beer tastes like from its hops.">
     <meta property="og:url" content="https://mybeerfinder.co.uk/">
     <meta property="og:locale" content="en_GB">
     <meta property="og:image" content="https://mybeerfinder.co.uk/logo.png">
@@ -50,7 +50,7 @@
     <meta name="twitter:image" content="https://mybeerfinder.co.uk/logo.png">
     <meta name="twitter:image:alt" content="MyBeerFinder logo">
 
-    <link rel="stylesheet" href="style.css?v=20261207c">
+    <link rel="stylesheet" href="style.css?v=20261213a">
 
     <!-- Structured data (helps Google understand the site) -->
     <script type="application/ld+json">
@@ -111,8 +111,8 @@
 
         <div class="nav-left">
             <a class="nav-brand" href="/" data-view="welcome">
-                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261207c" alt="" width="36" height="36" aria-hidden="true">
-                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261207c" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261213a" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261213a" alt="" width="36" height="36" aria-hidden="true">
                 <span class="brand-word">My<span class="brand-word-accent">Beer</span>Finder</span>
             </a>
             <a class="nav-btn nav-search-btn" href="/search" data-view="search">🔎 Search Beer</a>
@@ -141,13 +141,6 @@
                 <div class="nav-grid">
                     <a class="nav-btn" href="/account" data-view="account"><span id="account-label">Account</span></a>
                     <a class="nav-btn" href="/leaderboard" data-view="leaderboard">Leaderboard</a>
-                </div>
-            </div>
-            <div class="nav-group">
-                <span class="nav-group-title">Gifting &amp; partners</span>
-                <div class="nav-grid">
-                    <a class="nav-btn" href="/gifting" data-view="gifts">Gifting</a>
-                    <a class="nav-btn" href="/partners" data-view="partners">Partners</a>
                 </div>
             </div>
             <div class="nav-group">
@@ -340,18 +333,6 @@
                 <div class="toolbar-stores" id="storeFilters">
                     <span class="toolbar-label">Stores</span>
                     <!-- store checkboxes injected by JS -->
-                </div>
-
-                <div class="toolbar-nearby">
-                    <span class="toolbar-label">📍 Near You</span>
-                    <input id="nearbyCity" type="text" class="nearby-input" placeholder="City or town">
-                    <select id="nearbyRadius" onchange="setNearbyRadius(this.value)">
-                        <option value="5" selected>5 miles</option>
-                        <option value="15">15 miles</option>
-                        <option value="25">25 miles</option>
-                        <option value="50">50 miles</option>
-                    </select>
-                    <button type="button" class="qa-btn" onclick="showIndependent()">Find Independents</button>
                 </div>
             </div>
 
@@ -547,7 +528,7 @@
                 <div class="about-card">
                     <h2>What we're aiming for</h2>
                     <p>Every week we scan the shelves and grow the hop database a little further. The goal is to eventually decode every craft beer sold in UK supermarkets, not just the popular ones, and to keep making it easier for a curious newcomer to shop with confidence.</p>
-                    <p>We're also building out <button class="link-btn" data-view="gifts">Gifting</button> and working directly with independent breweries through <button class="link-btn" data-view="partners">Partners</button>, so the site can point you well beyond the big names too. MyBeerFinder is free and independent, we're not owned by a supermarket or a brewery, we just want more people drinking beer they actually love.</p>
+                    <p>Next, we want to work directly with independent breweries, so the site can point you well beyond the big names too. MyBeerFinder is free and independent, we're not owned by a supermarket or a brewery, we just want more people drinking beer they actually love.</p>
                 </div>
 
                 <div class="about-card">
@@ -559,6 +540,15 @@
                         <li><strong>Tap any beer</strong>, to open its page and see its full taste profile, the hops it uses and what each one brings, and where to buy it.</li>
                         <li><strong>Sign in</strong>, to save the beers you've tried, get personal recommendations, and climb the <button class="link-btn" data-view="leaderboard">Leaderboard</button>.</li>
                     </ol>
+                </div>
+
+                <div class="about-card">
+                    <h2>Our standards</h2>
+                    <p><strong>Prices:</strong> every price, deal and pack size comes straight from the supermarkets' own websites, and we refresh the whole list regularly. Each beer page shows when its prices were last checked.</p>
+                    <p><strong>Hops and flavours:</strong> we only list a beer's hops when they're printed on the can or published by the brewery. We never guess, because a wrong hop list would point you to the wrong beer. If we don't know, we say so.</p>
+                    <p><strong>Our guides:</strong> every guide is researched before it's published. Dates, strengths and histories are checked against brewery websites and established beer references, and where sources disagree we say so or leave the detail out. We update guides when we learn more.</p>
+                    <p><strong>Independence:</strong> no supermarket or brewery pays to appear here or chooses what you see. Any advertising on the site never affects which beers we list or how they're described.</p>
+                    <p><strong>Corrections:</strong> spotted a mistake? Every beer page has a "let us know" link, or email <a href="mailto:hello@mybeerfinder.co.uk">hello@mybeerfinder.co.uk</a>, and we'll put it right.</p>
                 </div>
 
                 <div class="about-card">
@@ -719,8 +709,8 @@
 
     <footer class="footer">
         <div class="footer-brand">
-            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261207c" alt="" width="44" height="44" aria-hidden="true">
-            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261207c" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261213a" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261213a" alt="" width="44" height="44" aria-hidden="true">
             <span class="footer-brand-text">
                 <span class="footer-word">My<span class="brand-word-accent">Beer</span>Finder</span>
                 <span class="footer-tagline">Craft beer, decoded by its hops.</span>
@@ -777,12 +767,12 @@
 
     <!-- ?v= is a cache-buster: bump it whenever these files change so
          returning visitors never get a stale JS/CSS mix. -->
-    <script src="beerlogic.js?v=20261207c"></script>
-    <script src="script.js?v=20261207c"></script>
-    <script src="ads.js?v=20261207c"></script>
+    <script src="beerlogic.js?v=20261213a"></script>
+    <script src="script.js?v=20261213a"></script>
+    <script src="ads.js?v=20261213a"></script>
     <!-- User accounts (Supabase) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="auth.js?v=20261207c"></script>
+    <script src="auth.js?v=20261213a"></script>
 
 </body>
 </html>

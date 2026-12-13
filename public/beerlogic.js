@@ -607,11 +607,11 @@ function buildCatalogBeers(catalog, curated, knownBreweries = []) {
         // Alcohol-free beers must never inherit a full-strength ABV from a
         // matched regular beer (e.g. Punk AF matching Punk IPA at 5.4%).
         let abv = match ? match.abv : null;
-        // No hop-DB match: read the ABV off a shop title ("... 5.6% Abv").
-        if (abv == null) {
-            const m = g.names.join(" ").match(/\b(\d{1,2}(?:\.\d)?)\s*%/);
-            if (m && Number(m[1]) > 0 && Number(m[1]) < 20) abv = Number(m[1]);
-        }
+        // A shop title that states the ABV ("... 5.6% Abv") wins: the hop DB
+        // may hold another format's strength (Broadside is 4.7% on cask, 6.0%
+        // in the bottle the shop sells).
+        const nameAbv = g.names.join(" ").match(/\b(\d{1,2}(?:\.\d)?)\s*%/);
+        if (nameAbv && Number(nameAbv[1]) > 0 && Number(nameAbv[1]) < 20) abv = Number(nameAbv[1]);
         let style = match ? match.style : "";
         if (looksAlcoholFree(name)) {
             abv = 0.5;
@@ -797,6 +797,13 @@ function beerSlug(beer) {
     if (af && !/alcohol[\s-]?free|low[\s-]?alcohol|\baf\b/i.test(text)) text += " alcohol free";
     return text.toLowerCase().replace(/&/g, " and ").replace(/['’]/g, "")
         .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 90).replace(/-+$/, "") || "beer";
+}
+
+// Beer pages Google should index: ones with our own curated hop data, which
+// adds something beyond the shops' listings. The rest still work for visitors
+// but are "noindex" and left out of the sitemap (thin/duplicate otherwise).
+function beerIsIndexable(beer) {
+    return (beer.hops || []).length > 0;
 }
 
 function beerSearchText(beer) {

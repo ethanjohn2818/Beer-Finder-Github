@@ -26,9 +26,10 @@
         ]
       }
     ],
-    "gifting_cta": "Shopping for someone else? A good bottle of winter ale or a rich pastry stout makes a lovely stocking filler, and our Gifting page has glassware and gift sets to go with it.",
+    "gifting_cta": "Shopping for someone else? A good bottle of winter ale or a rich pastry stout makes a lovely stocking filler, and our gift guide has ideas for every kind of beer lover.",
     "blogs_heading": "Christmas beers around the world",
-    "blogs_intro": "Guides to the festive beers of the season, and the traditions behind them:"
+    "blogs_intro": "Guides to the festive beers of the season, and the traditions behind them:",
+    "gifting_link": "christmas-beer-gift-ideas"
   },
   "theme": {
     "from": "#1e6b4f",

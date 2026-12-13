@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Internal template pages, not for search engines or ad review.
+Disallow: /demo/
 
 Sitemap: https://mybeerfinder.co.uk/sitemap.xml

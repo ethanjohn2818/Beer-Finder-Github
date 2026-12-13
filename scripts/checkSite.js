@@ -42,7 +42,8 @@ for (const f of fs.readdirSync(site.PUBLIC).filter(f => f.endsWith(".js"))) {
 {
     const xml = fs.readFileSync(path.join(site.PUBLIC, "sitemap.xml"), "utf8");
     const listed = new Set([...xml.matchAll(/\/beer\/([a-z0-9-]+)<\/loc>/g)].map(m => m[1]));
-    const live = new Set(site.buildBeers().map(b => b.slug));
+    const LB = site.loadBeerLogic();
+    const live = new Set(site.buildBeers({ logic: LB }).filter(LB.beerIsIndexable).map(b => b.slug));
     const missing = [...live].filter(x => !listed.has(x)).length;
     const stale = [...listed].filter(x => !live.has(x)).length;
     if (!listed.size) warn("sitemap.xml lists no beer pages; run `npm run sitemap`");
@@ -66,6 +67,13 @@ for (const s of slugs) {
     if (!html.includes(`<link rel="canonical" href="https://mybeerfinder.co.uk/blog/${s}">`)) err(`blog/${s}: canonical URL doesn't match its folder`);
     if (/noindex/.test(html)) err(`blog/${s}: has noindex (copied from _TEMPLATE without changing it?)`);
     if (/POST TITLE HERE|YOUR-SLUG-HERE|DD Month/.test(html)) err(`blog/${s}: still contains _TEMPLATE placeholder text`);
+    // Search snippets: Google cuts titles at about 60 characters and
+    // descriptions at about 160, and shows the site name separately.
+    const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+    const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+    if (title.length > 62) warn(`blog/${s}: <title> is ${title.length} characters, Google will cut it off (aim for 60 or under, no " | MyBeerFinder")`);
+    if (desc.length && (desc.length < 110 || desc.length > 165)) warn(`blog/${s}: meta description is ${desc.length} characters (aim for 120 to 160)`);
+    if (!html.includes("BLOG STRUCTURED DATA (scripts/blogSeo.js)")) err(`blog/${s}: no structured data; run \`npm run blog-seo\``);
 }
 for (const c of cards) if (!slugSet.has(c)) err(`blog index card links to /blog/${c}, which doesn't exist`);
 for (const s of sitemapBlogs) if (!slugSet.has(s)) err(`sitemap lists /blog/${s}, which doesn't exist`);
