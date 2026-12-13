@@ -615,7 +615,8 @@ function buildCatalogBeers(catalog, curated, knownBreweries = []) {
         if (nameAbv && Number(nameAbv[1]) > 0 && Number(nameAbv[1]) < 20) abv = Number(nameAbv[1]);
         let style = match ? match.style : "";
         if (looksAlcoholFree(name)) {
-            abv = 0.5;
+            // "0.0%" beers really are 0.0%; other alcohol-free beers are up to 0.5%.
+            abv = /(^|[^\d.])0(?:\.0)?\s*%/.test(g.names.join(" ")) ? 0 : 0.5;
             if (!/alcohol[\s-]?free|\baf\b/i.test(style)) {
                 style = (style ? style + " · " : "") + "Alcohol-free";
             }

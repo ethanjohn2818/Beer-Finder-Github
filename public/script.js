@@ -412,6 +412,10 @@ function searchBeers() {
 
 let searchNote = "";
 
+// ABV shown as "0.0" for 0.0% beers (a plain 0 would otherwise be hidden).
+function hasAbv(beer) { return typeof beer.abv === "number"; }
+function fmtAbv(beer) { return beer.abv === 0 ? "0.0" : String(beer.abv); }
+
 // On phones the filters fold away behind a "Filters & sort" button.
 function toggleToolbar() {
     const bar = document.getElementById("toolbar");
@@ -893,7 +897,7 @@ function renderCard(result, index) {
             <h2>${beer.name}</h2>
             <p class="beer-style">
                 ${beer.style || "Craft beer"}
-                ${beer.abv ? beer.abv + "%" : ""}
+                ${hasAbv(beer) ? fmtAbv(beer) + "%" : ""}
             </p>
             ${(beer.hops && beer.hops.length)
                 ? `<p class="beer-hops">🌿 ${beer.hops.join(", ")}</p>` : ""}
@@ -1088,7 +1092,7 @@ function compareColumn(beer, isBest) {
                 ? `<img src="${img}" alt="${beer.name}" loading="lazy">`
                 : `<div class="compare-noimg">🍺</div>`}
             <h3>${beer.name}</h3>
-            <p class="compare-sub">${beer.brewery || ""}${beer.abv ? " · " + beer.abv + "%" : ""}</p>
+            <p class="compare-sub">${beer.brewery || ""}${hasAbv(beer) ? " · " + fmtAbv(beer) + "%" : ""}</p>
             <p class="compare-style">${beer.style || "Craft beer"}</p>
             ${buy
                 ? `<p class="compare-price">💷 <strong>${cleanPrice(buy.price)}</strong>
@@ -1257,7 +1261,7 @@ function setBeerMeta(beer) {
     document.title = `${beer.name}: price, hops & where to buy | MyBeerFinder`;
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content",
-        `${beer.name}${beer.brewery ? " from " + beer.brewery : ""}: ${beer.style || "craft beer"}${beer.abv ? ", " + beer.abv + "%" : ""}. ` +
+        `${beer.name}${beer.brewery ? " from " + beer.brewery : ""}: ${beer.style || "craft beer"}${hasAbv(beer) ? ", " + fmtAbv(beer) + "%" : ""}. ` +
         `From £${price.toFixed(2)} at ${listWords(where)}. Hops, flavours and where it's cheapest.`);
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute("href", `https://mybeerfinder.co.uk/beer/${beer.slug}`);
@@ -1314,7 +1318,7 @@ function miniCardHtml(b) {
     return `<div class="beer-card clickable mini-card" data-beer="${b._id}">
         <img src="${opt.image || NO_IMG}" alt="${escapeHtml(b.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=NO_IMG">
         <h3>${b.name}</h3>
-        <p class="beer-style">${b.style || "Craft beer"}${b.abv ? " • " + b.abv + "%" : ""}</p>
+        <p class="beer-style">${b.style || "Craft beer"}${hasAbv(b) ? " • " + fmtAbv(b) + "%" : ""}</p>
         <p class="mini-price">${cleanPrice(opt.price)} at ${store.supermarket}</p>
     </div>`;
 }
@@ -1405,7 +1409,7 @@ function openBeerDetail(id, opts = {}) {
                 ${beer.brewery
                     ? `<p class="detail-brewery">${beer.brewery}${breweryLocation(beer.brewery) ? ` <span class="detail-loc">📍 ${breweryLocation(beer.brewery)}</span>` : ""}</p>`
                     : ""}
-                <p class="detail-style">${beer.style || "Craft beer"}${beer.abv ? " • " + beer.abv + "% ABV" : ""}</p>
+                <p class="detail-style">${beer.style || "Craft beer"}${hasAbv(beer) ? " • " + fmtAbv(beer) + "% ABV" : ""}</p>
                 <p class="detail-desc">${describeBeer(beer)}</p>
 
                 <div class="detail-actions">
@@ -1767,7 +1771,7 @@ function slideshowCardHtml(beer) {
             <img src="${opt.image || NO_IMG}" alt="${beer.name}" loading="lazy" decoding="async"
                 onerror="this.onerror=null;this.src=NO_IMG">
             <h3>${beer.name}</h3>
-            <p class="slide-meta">${beer.style || "Craft beer"}${beer.abv ? " • " + beer.abv + "%" : ""}</p>
+            <p class="slide-meta">${beer.style || "Craft beer"}${hasAbv(beer) ? " • " + fmtAbv(beer) + "%" : ""}</p>
             <p class="slide-price">${cleanPrice(opt.price)} at ${store.supermarket}</p>
         </a>`;
 }
