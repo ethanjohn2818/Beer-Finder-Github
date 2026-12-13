@@ -76,6 +76,18 @@ for (const s of slugs) {
     if (!html.includes("BLOG STRUCTURED DATA (scripts/blogSeo.js)")) err(`blog/${s}: no structured data; run \`npm run blog-seo\``);
 }
 for (const c of cards) if (!slugSet.has(c)) err(`blog index card links to /blog/${c}, which doesn't exist`);
+
+// Blog links to beer pages (/beer/<slug>): warn when the beer has been delisted
+// or renamed, so the link can be updated (the page itself falls back politely).
+{
+    const liveSlugs = new Set(site.buildBeers().map(b => b.slug));
+    for (const s of slugs) {
+        const html = fs.readFileSync(path.join(site.PUBLIC, "blog", s, "index.html"), "utf8");
+        for (const m of html.matchAll(/href="\/beer\/([a-z0-9-]+)"/g)) {
+            if (!liveSlugs.has(m[1])) warn(`blog/${s} links to /beer/${m[1]}, which isn't a current beer page (delisted or renamed)`);
+        }
+    }
+}
 for (const s of sitemapBlogs) if (!slugSet.has(s)) err(`sitemap lists /blog/${s}, which doesn't exist`);
 
 // Sitemap basic shape + duplicates.

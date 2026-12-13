@@ -504,7 +504,8 @@ function identityWords(clean, brewery) {
 
 // Does this beer read as alcohol-free? (name says AF / alcohol-free / 0.0 / 0.5)
 function looksAlcoholFree(name) {
-    return /\baf\b|alcohol[\s-]?free|non[\s-]?alcoholic|\b0\.0\b|\b0\.5\b/i.test(String(name || ""));
+    // Lucky Saint only brews alcohol-free beer, but not every title says so.
+    return /\baf\b|alcohol[\s-]?free|non[\s-]?alcoholic|\b0\.0\b|\b0\.5\b|\blucky saint\b/i.test(String(name || ""));
 }
 
 
