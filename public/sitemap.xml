@@ -1652,4 +1652,16 @@
     <priority>0.5</priority>
   </url>
   <!-- END BEER PAGES -->
+  <url>
+    <loc>https://mybeerfinder.co.uk/blog/what-is-an-old-ale</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/blog/saaz-hops-guide</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
