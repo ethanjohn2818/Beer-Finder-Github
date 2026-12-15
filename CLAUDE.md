@@ -65,6 +65,7 @@ fill-in feature.
 - `meta.json` — last-updated timestamp + per-shop counts (shown on Contact).
 - `campaign.json` — the seasonal campaign (see below); edited by the weekly
   refresh agents.
+- `gifts.json` — hand-picked gifts for `/gifts/` (see Static pages).
 - `favourites.json` — the hand-picked beers shown first (in order) in the home
   page's "A few of our favourites" slideshow; `{brewery, name}` per pick
   (brewery exactly as shown, name = distinctive words). Unstocked picks are
@@ -148,7 +149,7 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
 
 - `index.html` — single page; sections are "views" toggled by `script.js`
   (Search, beer detail, Find-by-flavour, Hops, Brewery, seasonal Campaign,
-  Gifts, About, Contact, Account, Leaderboard). Burger menu on the right;
+  About, Contact, Account, Leaderboard). Burger menu on the right;
   Search Beer button top-left.
 - `script.js` — search/filter/sort, beer cards (shop + pack-size toggles,
   cheapest highlight), the **compare** feature (up to 4 beers), History-API
@@ -164,10 +165,15 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
   running JavaScript: `/beer/<slug>/` for every beer (prices at each shop,
   £/litre, deals, hops, flavours, similar beers, Product + BreadcrumbList
   JSON-LD), `/hops/<hop>/` for every hop used, `/brewery/<name>/` for every
-  brewery, `/beers/` (A to Z) and `/deals/` (this week's price cuts and
-  multibuys). Built from `blog/_TEMPLATE` (head, ads, footer). They are
-  **generated: never hand-edit** `public/beer`, `beers`, `deals`, `hops`,
-  `brewery`. Every scrape rebuilds them (`npm run build`, and each scraper's
+  brewery, `/beers/` (A to Z), `/deals/` (this week's price cuts and
+  multibuys) and `/gifts/` (hand-picked gifts from `data/gifts.json`, then
+  the supermarket mixed packs, then gift guides; `/gifting` and `/gift-shop`
+  301 to it). Add a gift by appending to `gifts.json` `picks` (title, emoji,
+  description of only what the listing shows, retailer, https url,
+  `affiliate: true` for Amazon Associates links so the page shows Amazon's
+  required disclosure) and run `npm run pages`. Built from `blog/_TEMPLATE` (head, ads, footer). They are
+  **generated: never hand-edit** `public/beer`, `beers`, `deals`, `gifts`,
+  `hops`, `brewery`. Every scrape rebuilds them (`npm run build`, and each scraper's
   push); after editing `beers.json`/`hops.json`/`breweries.json`/grouping
   rules run `npm run pages` (`npm run sitemap` is the same thing). It also
   writes the sitemap block between the GENERATED PAGES markers. A beer that
@@ -175,7 +181,7 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
   its old address. Addresses end in `/` (Cloudflare 307s `/beer/x` to
   `/beer/x/`), so link with the slash: `npm run check` fails on blog links to
   `/beer/x` without it.
-  **No `/beer/*` (or `/beers`, `/deals`) rule in `_redirects`, ever:**
+  **No `/beer/*` (or `/beers`, `/deals`, `/gifts`) rule in `_redirects`, ever:**
   redirect rules beat static files, so it would hide every page.
   **Slash-less addresses:** Cloudflare serves a folder page at `/x/` and
   307s `/x` to it, but blog posts, `/blog`, `/privacy` and `/terms` use the
@@ -201,8 +207,7 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
   indexable (`beerIsIndexable`): the rest are `noindex` and left out of the
   sitemap (hop, brewery, `/beers/` and `/deals/` pages are all indexable), so Google isn't shown hundreds of pages that just repeat shop
   listings.
-- **AdSense readiness:** unfinished sections (Partners, Gifting, Gift shop,
-  "Near You") are unlinked and `noindex` (`NOINDEX_VIEWS` in script.js), not
+- **AdSense readiness:** unfinished sections (Partners, "Near You") are unlinked and `noindex` (`NOINDEX_VIEWS` in script.js), not
   deleted; never link to them or promise their contents until they're real.
   `/demo/` is disallowed in robots.txt. The About page's "Our standards" card
   explains sourcing, checking, independence and corrections.

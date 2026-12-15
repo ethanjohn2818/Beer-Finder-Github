@@ -5,6 +5,7 @@
 //   /brewery/<slug>/   one page per brewery: where it's based and its beers
 //   /beers/            A to Z of every beer, grouped by brewery
 //   /deals/            this week's price cuts and multibuys
+//   /gifts/            gift picks (data/gifts.json) + supermarket mixed packs
 // and rewrites the generated part of sitemap.xml. Run after every scrape (the
 // build does it) and after editing beers.json / hops.json / breweries.json:
 //   npm run pages
@@ -310,6 +311,52 @@ function dealsPage() {
     return page({ url, title: "Craft beer deals and offers this week (UK supermarkets)", description: `This week's craft beer price cuts and multibuys at Tesco, Sainsbury's, Asda and Morrisons: Clubcard and Nectar prices, "any 4 for 3" deals and more.`, body, jsonld: [crumbLd(bc)] });
 }
 
+// ---------- /gifts/ ----------
+// Hand-picked gifts from public/data/gifts.json first, then the mixed packs
+// the supermarkets stock right now (from the catalogue), then gift guides.
+function giftsPage() {
+    const url = "/gifts/";
+    let picks = [];
+    try { picks = (site.readJson(path.join(PUBLIC, "data", "gifts.json")).picks || []).filter(p => p && p.title && /^https:\/\//.test(p.url || "")); }
+    catch (e) { picks = []; }
+    const affiliate = picks.some(p => p.affiliate);
+    const packs = beers.filter(b => /\b(mixed|selection|variety|cube|gift|advent|tasting)\b/i.test(b.name) &&
+        allOptions(b).some(x => (L.packLitres(x.label) || 0) >= 1))
+        .sort((a, b) => L.priceValue(cheapest(a).price) - L.priceValue(cheapest(b).price));
+    const bc = [["Home", "/"], ["Gifts", null]];
+    const guides = [
+        ["christmas-beer-gift-ideas", "Christmas beer gift ideas"],
+        ["beer-glassware-guide", "Beer glassware guide: which glass for which beer"],
+        ["best-beers-for-beginners", "Best beers for beginners"],
+        ["alcohol-free-christmas-beers", "Alcohol-free Christmas beers"],
+        ["craft-beer-guide", "Craft beer: the complete UK beginner's guide"]
+    ].filter(([s]) => blogSlugs.has(s));
+    const pickCards = picks.map(p => `                <div class="gift-card">
+                    <div class="gift-emoji" aria-hidden="true">${esc(p.emoji || "🎁")}</div>
+                    <h3>${esc(p.title)}</h3>
+                    <p>${esc(p.description || "")}</p>
+                    <a class="buy-btn" href="${esc(p.url)}" rel="sponsored nofollow noopener" target="_blank">View on ${esc(p.retailer || "the shop")}</a>
+                </div>`).join("\n");
+    const body = [
+        crumbs(bc),
+        `            <h1>Craft beer gifts for beer lovers</h1>`,
+        `            <p><strong>Gifts for craft beer fans: our hand-picked glassware and accessories, plus the mixed packs on UK supermarket shelves right now, so you can give a selection of beers without paying specialist-shop prices.</strong> Beer gifts are for adults only: the person you're buying for must be 18 or over.</p>`,
+        `            <p class="muted small">${affiliate ? "As an Amazon Associate we earn from qualifying purchases. " : ""}Some links on this page may be affiliate links: if you buy through them we may earn a small commission, at no extra cost to you. It never affects what we recommend; see <a href="/about">our standards</a>.</p>`,
+        picks.length ? `            <h2>Our gift picks</h2>\n            <div class="gifts-grid">\n${pickCards}\n            </div>` : "",
+        packs.length ? `            <h2>Mixed packs at the supermarket</h2>\n            <p>A mixed pack is an easy gift: several different beers from one brewery, often cheaper per can than buying singles. These are in stock now; tap one to compare prices at every shop.</p>\n            <ul class="gen-list">\n${packs.map(beerRow).join("\n")}\n            </ul>\n            ${checkedLine()}` : "",
+        `            <h2>Choosing a beer gift</h2>`,
+        `            <ul>`,
+        `                <li><strong>Know their style:</strong> a hop lover will enjoy an IPA selection; a stout fan will appreciate the right glass. Our <a href="/find">Find Your Flavour</a> tool helps if you're not sure.</li>`,
+        `                <li><strong>Go for variety:</strong> a mixed pack or four different single cans lets them try something new.</li>`,
+        `                <li><strong>Check the price per litre:</strong> gift packs aren't always better value than singles; <a href="/beers/">every beer's page</a> shows the price per litre at each shop.</li>`,
+        `                <li><strong>Don't forget alcohol-free:</strong> plenty of good alcohol-free craft beers make thoughtful gifts too.</li>`,
+        `            </ul>`,
+        guides.length ? `            <h2>Gift guides</h2>\n            <ul>\n${guides.map(([s, t]) => `                <li><a href="/blog/${s}">${esc(t)}</a></li>`).join("\n")}\n            </ul>` : "",
+        `            <p>Looking for deals to stock up? See <a href="/deals/">this week's craft beer deals</a>.</p>`
+    ].filter(Boolean).join("\n");
+    return page({ url, title: "Craft beer gifts for beer lovers (UK)", description: "Craft beer gift ideas: hand-picked glassware and accessories plus the mixed beer packs in UK supermarkets now, with prices at Tesco, Sainsbury's, Asda and Morrisons.", body, jsonld: [crumbLd(bc)] });
+}
+
 // ---------- write everything ----------
 function emptyDir(dir, keep = () => false) {
     if (!fs.existsSync(dir)) return;
@@ -373,7 +420,7 @@ function gonePage(slug, name) {
 
 function buildPages() {
     const previous = previousBeerNames();
-    for (const d of ["beer", "beers", "deals"]) emptyDir(path.join(PUBLIC, d));
+    for (const d of ["beer", "beers", "deals", "gifts"]) emptyDir(path.join(PUBLIC, d));
     emptyDir(path.join(PUBLIC, "hops"));
     emptyDir(path.join(PUBLIC, "brewery"));
     const urls = [];   // indexable pages, for the sitemap
@@ -385,6 +432,7 @@ function buildPages() {
     for (const [n, list] of byBrewery) { write(`brewery/${brewerySlug(n)}`, breweryPage(n, list)); urls.push([`/brewery/${brewerySlug(n)}/`, "weekly", "0.5"]); }
     write("beers", azPage(byBrewery)); urls.push(["/beers/", "weekly", "0.7"]);
     write("deals", dealsPage()); urls.push(["/deals/", "daily", "0.8"]);
+    write("gifts", giftsPage()); urls.push(["/gifts/", "weekly", "0.7"]);
 
     // Sitemap: replace the generated block.
     const file = path.join(PUBLIC, "sitemap.xml");

@@ -472,7 +472,7 @@ function pushCatalog(message) {
         // (scripts/buildPages.js); -A stages pages for delisted beers as deleted.
         try { require("../scripts/buildPages").buildPages(); }
         catch (e) { console.log(`Could not rebuild the static pages (${e.message}).`); }
-        const GENERATED = ["sitemap.xml", "beer", "beers", "deals", "hops", "brewery"]
+        const GENERATED = ["sitemap.xml", "_redirects", "beer", "beers", "deals", "gifts", "hops", "brewery"]
             .map(p => path.join(cwd, "public", p)).filter(p => fs.existsSync(p));
         const FILES = [CATALOG_FILE, META_FILE, ...GENERATED].map(f => `"${f}"`).join(" ");
         execSync(`git add -A -- ${FILES}`, { cwd });

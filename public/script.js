@@ -97,8 +97,6 @@ const VIEW_PATHS = {
     hops:    "/hops",
     brewery: "/brewery",
     partners: "/partners",
-    gifts:   "/gifting",
-    giftshop: "/gift-shop",
     about:   "/about",
     contact: "/contact",
     account: "/account",
@@ -123,10 +121,6 @@ const VIEW_META = {
               "Browse the craft breweries stocked at UK supermarkets, where each one is based, and every beer of theirs we found in our latest supermarket check."],
     partners: ["Partner breweries | MyBeerFinder",
               "The independent breweries we partner with, coming soon to MyBeerFinder."],
-    gifts:   ["Gifting: craft beer gifts & glassware | MyBeerFinder",
-              "Craft beer gift ideas, glassware, merch and gift sets for beer lovers."],
-    giftshop: ["Gift shop (coming soon) | MyBeerFinder",
-              "Our beer gift shop, glassware, gift sets and merch, is coming soon."],
     about:   ["About MyBeerFinder: how we find and check our beers",
               "How MyBeerFinder works: where our prices come from, how often they're checked, how hop information is added, and how our guides are researched."],
     contact: ["Contact MyBeerFinder",
@@ -151,7 +145,7 @@ function viewPath(name) {
 }
 
 // Views that exist but aren't ready (no links to them); kept out of Google.
-const NOINDEX_VIEWS = new Set(["partners", "gifts", "giftshop"]);
+const NOINDEX_VIEWS = new Set(["partners"]);
 
 function applyViewMeta(name) {
     let m = VIEW_META[name];
@@ -321,7 +315,6 @@ async function loadBeerData() {
         buildHopsList(allBeers);
         buildBreweryList(allBeers);
         renderFlavourChips();
-        renderGifts();
         favourites = await fetch("data/favourites.json")
             .then(r => r.ok ? r.json() : null)
             .catch(() => null);
@@ -729,6 +722,11 @@ function renderCampaignPage() {
             a.textContent = "Read the gift guide ›";
             p.appendChild(a);
         }
+        const g = document.createElement("a");
+        g.href = "/gifts/";
+        g.textContent = "See our gift picks ›";
+        p.appendChild(document.createTextNode(" "));
+        p.appendChild(g);
     }
 
     // Links to this campaign's blog posts (slugs validated: a-z, 0-9, hyphens).
@@ -1944,46 +1942,7 @@ function findByFlavour() {
 }
 
 
-// ---------------------------------------------------------------
-// Gifts, beer glassware, gift baskets & merch
-// (Placeholder items, swap the links for real products / affiliate URLs.)
-// ---------------------------------------------------------------
-
-const GIFTS = [
-    { emoji: "🍺", title: "Craft Beer Glass Set", desc: "A set of tulip & pint glasses to serve your finds properly.", cta: "Browse glassware" },
-    { emoji: "🎁", title: "Craft Beer Gift Basket", desc: "A hamper of mixed craft cans, a great gift for any beer lover.", cta: "See gift baskets" },
-    { emoji: "👕", title: "Beer Lover T-Shirts", desc: "Hoppy slogans and brewery-style tees for the beer obsessed.", cta: "Shop merch" },
-    { emoji: "🧴", title: "Beer Making Kit", desc: "Everything to brew your own craft beer at home.", cta: "View home-brew kits" },
-    { emoji: "📖", title: "Craft Beer Books", desc: "Guides to hops, styles and the world's best breweries.", cta: "Browse books" },
-    { emoji: "🍻", title: "Personalised Tankards", desc: "Engraved pint tankards, a keepsake gift.", cta: "See tankards" }
-];
-
-function renderGifts() {
-    const el = document.getElementById("gifts-list");
-    if (!el) return;
-    el.innerHTML = GIFTS.map((g, i) => `
-        <div class="gift-card">
-            <span class="gift-soon">Coming soon</span>
-            <div class="gift-emoji">${g.emoji}</div>
-            <h3>${g.title}</h3>
-            <p>${g.desc}</p>
-            <button class="buy-btn" onclick="openGiftShop(${i})">${g.cta}</button>
-        </div>
-    `).join("");
-}
-
-// A gift category was tapped, show the (coming-soon) gift shop, named for it.
-function openGiftShop(index) {
-    const g = GIFTS[index];
-    const title = document.getElementById("giftshop-title");
-    const copy = document.getElementById("giftshop-copy");
-    if (g && title) title.textContent = g.title + ", coming soon";
-    if (g && copy) {
-        copy.innerHTML = `We're getting <strong>${g.title.toLowerCase()}</strong> ready for the shop.
-            This part isn't quite live yet, check back soon and it'll be here.`;
-    }
-    navigate("giftshop");
-}
+// Gifts live on a real page, /gifts/ (scripts/buildPages.js, data/gifts.json).
 
 
 // ---------------------------------------------------------------

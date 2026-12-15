@@ -10,9 +10,8 @@
 /seasonal/christmas  /            200
 /christmas  /seasonal/christmas  301
 /partners  /             200
-/gifting   /             200
-/gifts     /gifting      301
-/gift-shop /             200
+/gifting   /gifts/       301
+/gift-shop /gifts/       301
 /about     /             200
 /contact   /             200
 /account       /             200

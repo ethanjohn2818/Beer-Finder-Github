@@ -53,7 +53,16 @@ for (const f of fs.readdirSync(site.PUBLIC).filter(f => f.endsWith(".js"))) {
         !/data-delisted="1"/.test(fs.readFileSync(path.join(beerDir, x, "index.html"), "utf8"))).length;
     if (!onDisk.size) err("public/beer/ has no beer pages; run `npm run pages`");
     else if (missingPages || stalePages) warn(`beer pages are out of date (${missingPages} missing, ${stalePages} for beers no longer listed); run \`npm run pages\``);
-    for (const f of ["beers", "deals"]) if (!fs.existsSync(path.join(site.PUBLIC, f, "index.html"))) err(`public/${f}/index.html is missing; run \`npm run pages\``);
+    for (const f of ["beers", "deals", "gifts"]) if (!fs.existsSync(path.join(site.PUBLIC, f, "index.html"))) err(`public/${f}/index.html is missing; run \`npm run pages\``);
+    // Gift picks (data/gifts.json): real https links, the fields the page shows.
+    const gifts = data["gifts.json"];
+    if (gifts) (gifts.picks || []).forEach((g, i) => {
+        const where = `gifts.json pick ${i + 1}${g && g.title ? ` ("${g.title}")` : ""}`;
+        if (!g || !g.title || !g.description) err(`${where} needs a title and a description`);
+        if (!/^https:\/\/[^\s"<>]+$/.test((g && g.url) || "")) err(`${where} needs an https url`);
+        if (g && /[—–]/.test(`${g.title}${g.description}`)) err(`${where} contains an em/en dash`);
+        if (g && g.affiliate !== undefined && typeof g.affiliate !== "boolean") err(`${where}: affiliate must be true or false`);
+    });
 
     const xml = fs.readFileSync(path.join(site.PUBLIC, "sitemap.xml"), "utf8");
     if (!xml.includes("<!-- GENERATED PAGES")) err("sitemap.xml has no generated pages block; run `npm run pages`");
@@ -248,7 +257,7 @@ if (c) {
         if (missing.length) err(`_redirects is missing the rewrite for ${missing.slice(0, 5).join(", ")}${missing.length > 5 ? ` and ${missing.length - 5} more` : ""}; run \`npm run blog-seo\``);
     }
     if (/^\/beer\/\*/m.test(redirects)) err('_redirects has a /beer/* rule: redirect rules beat static files, so it would hide every real beer page (public/beer/<slug>/)');
-    for (const d of ["beer", "beers", "deals"]) if (new RegExp(`^/${d}/?\\s`, "m").test(redirects)) err(`_redirects has a /${d} rule, which would hide the generated /${d}/ pages`);
+    for (const d of ["beer", "beers", "deals", "gifts"]) if (new RegExp(`^/${d}/?\\s`, "m").test(redirects)) err(`_redirects has a /${d} rule, which would hide the generated /${d}/ pages`);
     // A rewrite to /index.html is bounced to the home page (307) by Workers, so
     // deep links like /search landed on home. Rewrite to "/" instead.
     if (/^\/\S*\s+\/index\.html\s+200/m.test(redirects)) err('_redirects rewrites a page to /index.html; on Cloudflare Workers that bounces to the home page. Use "/" as the destination');

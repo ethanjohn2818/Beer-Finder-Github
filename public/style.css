@@ -2426,6 +2426,12 @@ html[data-theme="dark"] .blog-post a { color: var(--amber); }
 }
 
 /* ---- Generated pages: /beer/x/, /hops/x/, /brewery/x/, /beers/, /deals/ (scripts/buildPages.js) ---- */
+.gen-page .gifts-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 0 18px; }
+.gen-page .gift-card { box-shadow: none; border: 1px solid var(--border); }
+.gen-page .gift-card p { color: inherit; opacity: 0.85; }
+.gen-page a.buy-btn, html[data-theme="dark"] .gen-page a.buy-btn { background: var(--amber-dark); color: #fff; text-decoration: none; }
+.gen-page a.buy-btn:hover { background: #8a4608; }
+@media (max-width: 560px) { .gen-page .gifts-grid { grid-template-columns: 1fr; } }
 .gen-page .muted { color: var(--muted); font-weight: 400; }
 .gen-page .small { font-size: 0.85rem; }
 .gen-page h3 { font-size: 1.1rem; margin: 20px 0 4px; }

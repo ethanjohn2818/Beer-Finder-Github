@@ -1,0 +1,14 @@
+{
+    "_note": "Gift picks shown first on /gifts/ (built by npm run pages). One object per pick, newest last. Only real products we've checked; describe only what the listing shows. url must be https. Set affiliate:true for Amazon Associates (or other affiliate) links so the page shows the required disclosure.",
+    "picks": [
+        {
+            "title": "Guinness pint glasses (twin pack)",
+            "emoji": "🍺",
+            "description": "A pair of Guinness pint glasses: a good gift for a stout fan, and the right glass for pouring one properly. Check the listing for size and design.",
+            "retailer": "Amazon",
+            "url": "https://link.amazon/B0fCYVKGf",
+            "affiliate": false,
+            "added": "2026-12-15"
+        }
+    ]
+}

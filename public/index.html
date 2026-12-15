@@ -29,9 +29,9 @@
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261215b">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261215b">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261215b">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261215c">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261215c">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261215c">
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website">
@@ -50,7 +50,7 @@
     <meta name="twitter:image" content="https://mybeerfinder.co.uk/logo.png">
     <meta name="twitter:image:alt" content="MyBeerFinder logo">
 
-    <link rel="stylesheet" href="style.css?v=20261215b">
+    <link rel="stylesheet" href="style.css?v=20261215c">
 
     <!-- Structured data (helps Google understand the site) -->
     <script type="application/ld+json">
@@ -112,8 +112,8 @@
 
         <div class="nav-left">
             <a class="nav-brand" href="/" data-view="welcome">
-                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261215b" alt="" width="36" height="36" aria-hidden="true">
-                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261215b" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261215c" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261215c" alt="" width="36" height="36" aria-hidden="true">
                 <span class="brand-word">My<span class="brand-word-accent">Beer</span>Finder</span>
             </a>
             <a class="nav-btn nav-search-btn" href="/search" data-view="search">🔎 Search Beer</a>
@@ -134,6 +134,7 @@
                     <a class="nav-btn" href="/find" data-view="find">Find Your Flavour</a>
                     <a class="nav-btn" href="/hops" data-view="hops">Hops</a>
                     <a class="nav-btn" href="/brewery" data-view="brewery">Brewery</a>
+                    <a class="nav-btn" href="/gifts/">Gifts</a>
                     <a class="nav-btn" href="/" data-view="campaign" id="nav-campaign" hidden></a>
                 </div>
             </div>
@@ -469,12 +470,6 @@
         </section>
 
 
-        <!-- GIFTS VIEW -->
-        <section id="gifts-view" class="view hidden">
-            <h1>Gifting 🎁</h1>
-            <p class="view-intro">Glassware, gift baskets and beer-lover merch. A great pairing for the beers you find here.</p>
-            <div id="gifts-list" class="gifts-grid"></div>
-        </section>
 
 
         <!-- PARTNERS VIEW -->
@@ -500,19 +495,6 @@
         </section>
 
 
-        <!-- GIFT SHOP VIEW (coming soon) -->
-        <section id="giftshop-view" class="view hidden">
-            <p class="view-back"><button class="link-btn" data-view="gifts">&larr; Back to gifting</button></p>
-            <h1>Gift shop 🎁</h1>
-
-            <div class="soon-card">
-                <span class="soon-badge">Coming soon</span>
-                <div class="soon-emoji">🎀</div>
-                <h2 id="giftshop-title">Our gift shop is coming soon</h2>
-                <p id="giftshop-copy">We're putting together glassware, gift sets and beer-lover treats. This part of the shop isn't quite ready yet, check back soon and it'll be stocked.</p>
-                <p class="soon-cta"><button class="link-btn" data-view="search">Find a beer while you wait &rsaquo;</button></p>
-            </div>
-        </section>
 
 
         <!-- ABOUT VIEW -->
@@ -717,8 +699,8 @@
 
     <footer class="footer">
         <div class="footer-brand">
-            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261215b" alt="" width="44" height="44" aria-hidden="true">
-            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261215b" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261215c" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261215c" alt="" width="44" height="44" aria-hidden="true">
             <span class="footer-brand-text">
                 <span class="footer-word">My<span class="brand-word-accent">Beer</span>Finder</span>
                 <span class="footer-tagline">Craft beer, decoded by its hops.</span>
@@ -732,6 +714,8 @@
             <a href="/beers/">All beers A to Z</a>
             &nbsp;·&nbsp;
             <a href="/deals/">Deals</a>
+            &nbsp;·&nbsp;
+            <a href="/gifts/">Gifts</a>
             &nbsp;·&nbsp;
             <a href="/privacy">Privacy policy</a>
             &nbsp;·&nbsp;
@@ -779,12 +763,12 @@
 
     <!-- ?v= is a cache-buster: bump it whenever these files change so
          returning visitors never get a stale JS/CSS mix. -->
-    <script src="beerlogic.js?v=20261215b"></script>
-    <script src="script.js?v=20261215b"></script>
-    <script src="ads.js?v=20261215b"></script>
+    <script src="beerlogic.js?v=20261215c"></script>
+    <script src="script.js?v=20261215c"></script>
+    <script src="ads.js?v=20261215c"></script>
     <!-- User accounts (Supabase) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="auth.js?v=20261215b"></script>
+    <script src="auth.js?v=20261215c"></script>
 
 </body>
 </html>
