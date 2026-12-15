@@ -177,6 +177,14 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
   `/beer/x` without it.
   **No `/beer/*` (or `/beers`, `/deals`) rule in `_redirects`, ever:**
   redirect rules beat static files, so it would hide every page.
+  **Slash-less addresses:** Cloudflare serves a folder page at `/x/` and
+  307s `/x` to it, but blog posts, `/blog`, `/privacy` and `/terms` use the
+  slash-less address everywhere (canonical, sitemap, links). Search Console
+  showed this as "Page with redirect" + "Alternate page" (Dec 2026), so
+  `_redirects` has a generated block (scripts/staticRewrites.js, written by
+  `npm run blog-seo` and `npm run pages`) that rewrites each `/blog/<post>`
+  to its folder with a 200, and 301s each old `/beer/<slug>` to
+  `/beer/<slug>/`. `npm run check` fails if a post lacks its line.
   `/hops` and `/brewery` (no slash) are still app views; their lists link to
   the static pages. In the app, opening a beer still shows the detail view
   (Share, "☆ Want to try" saved in `bf_want`, "Know the hops?" mailto) and

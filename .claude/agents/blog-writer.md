@@ -73,7 +73,9 @@ static pages: `public/blog/SLUG/index.html`, one folder per post.
    change robots to `index, follow`. Remove every template placeholder.
 3. Use the same `?v=` cache version as `public/index.html` in every asset URL.
    When the post is written, run `npm run blog-seo` (adds its article and
-   breadcrumb structured data; `npm run check` fails without it).
+   breadcrumb structured data, and its line in `public/_redirects` so
+   `/blog/<slug>` loads without a redirect; `npm run check` fails without
+   either).
 4. Add a card at the TOP of the list in `public/blog/index.html`:
    ```html
    <a class="blog-card" href="/blog/SLUG" data-cat="CATEGORY" data-terms="search keywords">

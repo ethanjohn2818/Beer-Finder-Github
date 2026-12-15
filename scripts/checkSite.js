@@ -226,6 +226,16 @@ if (c) {
     // gets its own explicit line instead.
     const redirects = fs.readFileSync(path.join(site.PUBLIC, "_redirects"), "utf8");
     if (/^\S*\*\S*\s+\/index\.html\s+200/m.test(redirects)) err("_redirects has a wildcard rewrite to /index.html; Cloudflare rejects it as an infinite loop. Rewrite to \"/\" or use one explicit line per path");
+    {
+        // Slash-less addresses of folder pages (blog posts, /privacy, /terms)
+        // need a rewrite line, or Cloudflare 307s them and Google sees
+        // "Page with redirect" (scripts/staticRewrites.js).
+        const { wantedRules } = require("./staticRewrites");
+        const missing = wantedRules().filter(p => !new RegExp(`^${p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+${p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/\\s+200\\s*$`, "m").test(redirects));
+        const ruleCount = redirects.split("\n").filter(l => l.trim() && !l.trim().startsWith("#")).length;
+        if (ruleCount > 1900) err(`_redirects has ${ruleCount} rules; Cloudflare allows 2,000 static rules, so trim the list`);
+        if (missing.length) err(`_redirects is missing the rewrite for ${missing.slice(0, 5).join(", ")}${missing.length > 5 ? ` and ${missing.length - 5} more` : ""}; run \`npm run blog-seo\``);
+    }
     if (/^\/beer\/\*/m.test(redirects)) err('_redirects has a /beer/* rule: redirect rules beat static files, so it would hide every real beer page (public/beer/<slug>/)');
     for (const d of ["beer", "beers", "deals"]) if (new RegExp(`^/${d}/?\\s`, "m").test(redirects)) err(`_redirects has a /${d} rule, which would hide the generated /${d}/ pages`);
     // A rewrite to /index.html is bounced to the home page (307) by Workers, so

@@ -86,4 +86,6 @@ module.exports = { writeBlogSeo };
 
 if (require.main === module) {
     console.log(`Structured data written to ${writeBlogSeo()} blog posts.`);
+    // New posts also need their slash-less address rule in _redirects.
+    console.log(`_redirects: ${require("./staticRewrites").writeStaticRewrites()} slash-less page addresses.`);
 }

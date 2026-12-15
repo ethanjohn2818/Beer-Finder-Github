@@ -397,6 +397,7 @@ function buildPages() {
         "  <!-- END GENERATED PAGES -->"].join("\n");
     xml = xml.replace("</urlset>", block + "\n</urlset>");
     fs.writeFileSync(file, xml);
+    require("./staticRewrites").writeStaticRewrites();
     return { beers: beers.length, gone, hops: beersByHop.size, breweries: byBrewery.size, sitemap: urls.length };
 }
 
