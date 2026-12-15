@@ -116,6 +116,17 @@ if ((sitemap.match(/<url>/g) || []).length !== (sitemap.match(/<\/url>/g) || [])
 const dupLocs = locs.filter((l, i) => locs.indexOf(l) !== i);
 if (dupLocs.length) err(`sitemap.xml has duplicate URLs: ${[...new Set(dupLocs)].join(", ")}`);
 
+// ---- 3c. Every page that shows ads offers "Cookie settings" ----------
+// UK/EU consent rules: visitors must be able to change their choice from any
+// page with ads. Static pages load consent.js; the home page has it in script.js.
+for (const f of site.htmlFiles()) {
+    if (f.startsWith("demo/") || f.includes("_TEMPLATE")) continue;
+    const html = fs.readFileSync(path.join(site.PUBLIC, f), "utf8");
+    if (!html.includes("adsbygoogle.js")) continue;
+    if (!/onclick="openCookieSettings\(\)"/.test(html)) err(`${f} shows ads but has no "Cookie settings" link in its footer`);
+    else if (f !== "index.html" && !html.includes('src="consent.js')) err(`${f} has a "Cookie settings" link but doesn't load consent.js`);
+}
+
 // ---- 4. Every HTML page: /blog links resolve, no em dashes, one ?v= --
 const versions = new Map();
 for (const f of site.htmlFiles()) {

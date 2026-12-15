@@ -239,7 +239,12 @@ the login server) — removing it needs Supabase Pro Custom Domains.
 
 Google AdSense (`ca-pub-6022289335915022`) + Google's certified consent tool
 (GDPR). `/privacy` documents cookies/accounts; footer "Cookie settings" reopens
-the consent choices via `googlefc.showRevocationMessage`. `ads.txt` and
+the consent choices via `googlefc.showRevocationMessage`. Every page with ads
+must have that footer link (`npm run check` enforces it): static pages load
+`public/consent.js`, the home page has the same function in `script.js`. If
+Google's tool hasn't loaded (no GDPR message published in AdSense > Privacy &
+messaging, or a blocker), the button says so instead of doing nothing. The
+banner itself only appears once that GDPR message is published in AdSense. `ads.txt` and
 `sitemap.xml`/`robots.txt` are in `public/`.
 
 ## Working agreement / deploy flow

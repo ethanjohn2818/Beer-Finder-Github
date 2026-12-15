@@ -26,21 +26,26 @@ function confirmAge() {
 // googlefc.showRevocationMessage(). We queue it through the CONSENT_API_READY
 // callback so the click still works if the API hasn't finished loading yet.
 function openCookieSettings() {
-    window.googlefc = window.googlefc || {};
-    window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
-    window.googlefc.callbackQueue.push({
-        CONSENT_API_READY: function () {
-            if (typeof window.googlefc.showRevocationMessage === "function") {
-                window.googlefc.showRevocationMessage();
-            }
-        }
-    });
-    // If the API is already live, fire it now too.
-    try {
-        if (window.googlefc && typeof window.googlefc.showRevocationMessage === "function") {
+    var shown = false;
+    function show() {
+        if (!shown && window.googlefc && typeof window.googlefc.showRevocationMessage === "function") {
+            shown = true;
             window.googlefc.showRevocationMessage();
         }
-    } catch (e) {}
+    }
+    window.googlefc = window.googlefc || {};
+    window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+    window.googlefc.callbackQueue.push({ CONSENT_API_READY: show });
+    try { show(); } catch (e) {}
+    // If Google's tool hasn't loaded (message not published yet, or a blocker),
+    // say so instead of the button silently doing nothing.
+    setTimeout(function () {
+        if (!shown) {
+            alert("Google's cookie settings didn't load, possibly because an ad or privacy blocker is on.\n\n" +
+                "You can still turn off personalised ads at google.com/settings/ads, " +
+                "or clear this site's cookies in your browser settings.");
+        }
+    }, 2500);
 }
 
 
