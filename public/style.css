@@ -2425,6 +2425,30 @@ html[data-theme="dark"] .blog-post a { color: var(--amber); }
     .blog-card { padding: 18px; }
 }
 
+/* ---- Generated pages: /beer/x/, /hops/x/, /brewery/x/, /beers/, /deals/ (scripts/buildPages.js) ---- */
+.gen-page .muted { color: var(--muted); font-weight: 400; }
+.gen-page .small { font-size: 0.85rem; }
+.gen-page h3 { font-size: 1.1rem; margin: 20px 0 4px; }
+.gen-page h2 a { text-decoration: none; }
+.gen-img { text-align: center; margin: 0 0 18px; }
+.gen-img img { max-width: 220px; height: auto; border-radius: 12px; background: #fff; }
+.gen-page .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.gen-page .tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--border); font-size: 0.85rem; font-weight: 600; }
+.gen-list { list-style: none; padding-left: 0 !important; }
+.gen-list li { padding: 6px 0; border-bottom: 1px solid var(--border); margin: 0 !important; }
+.table-wrap { overflow-x: auto; margin: 0 0 12px; }
+.price-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.price-table th, .price-table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.price-table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.price-table .ppl { color: var(--muted); font-size: 0.85rem; }
+.price-table .deal { display: inline-block; margin-top: 3px; font-size: 0.82rem; font-weight: 600; }
+.price-table .deal-cut { color: #b42318; }
+html[data-theme="dark"] .price-table .deal-cut { color: #ff8a80; }
+@media (max-width: 560px) {
+    .price-table { font-size: 0.88rem; }
+    .price-table th, .price-table td { padding: 8px 5px; }
+}
+
 /* ---- Coming-soon / under-development pages ---------------------- */
 .soon-card {
     max-width: 620px;

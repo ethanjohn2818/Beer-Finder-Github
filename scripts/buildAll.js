@@ -150,12 +150,14 @@ const { writeHopGaps } = require("../scrapers/hopGaps");
         console.log(`Could not write hop-gaps.txt (${error.message}).`);
     }
 
-    // Every beer has a page (/beer/<slug>); keep the sitemap's list current.
+    // Rebuild the static pages (every beer, hop and brewery, the A to Z and
+    // this week's deals) and the sitemap that lists them.
     try {
-        const { writeBeerSitemap } = require("./beerSitemap");
-        console.log(`Sitemap: ${writeBeerSitemap()} beer pages listed.`);
+        const { buildPages } = require("./buildPages");
+        const r = buildPages();
+        console.log(`Pages: ${r.beers} beers, ${r.hops} hops, ${r.breweries} breweries; sitemap lists ${r.sitemap}.`);
     } catch (error) {
-        console.log(`Could not update the sitemap (${error.message}).`);
+        console.log(`Could not rebuild the static pages (${error.message}).`);
     }
 
     // ---- 6. Push once ---------------------------------------------

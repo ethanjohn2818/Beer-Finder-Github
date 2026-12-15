@@ -17,7 +17,7 @@
 /contact   /             200
 /account       /             200
 /leaderboard   /             200
-# Every beer has its own page (/beer/<slug>), rendered by the app. A wildcard
-# rewrite to "/" is fine; it's a wildcard to /index.html that Cloudflare
-# rejects as an infinite loop.
-/beer/*        /             200
+# Every beer, hop and brewery has a real static page (/beer/<slug>/,
+# /hops/<hop>/, /brewery/<name>/), built by scripts/buildPages.js. NEVER add a
+# /beer/* rewrite here: redirect rules beat static files, so it would hide them.
+# Cloudflare adds the trailing slash itself (/beer/x -> /beer/x/).

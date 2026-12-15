@@ -40,7 +40,7 @@ grouping rules and the house rules. You work in small, verified steps.
    700 words, shortest first (Katie may name priorities from Search Console
    instead; those come first). Rewrite each to 700 to 1,100 words following
    `blog-writer.md` (answer-first opening, taste, history, how to drink it,
-   food, beers to try linked to `/beer/<slug>`, FAQs where useful), keep its
+   food, beers to try linked to `/beer/<slug>/`, FAQs where useful), keep its
    URL, `<h1>` topic and original Published date, add ` · Updated D Month
    YYYY` to the date line, check its title/description still match, set its
    sitemap `<lastmod>` to today, and run `npm run blog-seo`. Facts must be
@@ -76,6 +76,6 @@ own branch and tell the orchestrator, which opens the PR.
 Report back: each change you made (one line each, with why), anything you
 moved to a review branch, the data-freshness status, and your ideas.
 
-## Beer pages and the sitemap
+## Static pages and the sitemap
 
-Every beer has a page at `/beer/<slug>`, listed in `public/sitemap.xml`. If you change `beers.json`, `breweries.json` or the grouping rules in `beerlogic.js`, run `npm run sitemap` so the sitemap matches (`npm run check` warns when it doesn't). Blog posts may link to beer pages, so check any `/beer/` links still resolve after a rename.
+Every beer, hop and brewery has a generated static page (`/beer/<slug>/`, `/hops/<hop>/`, `/brewery/<name>/`), plus `/beers/` (A to Z) and `/deals/`, all built by `npm run pages` (scripts/buildPages.js), which also writes their sitemap block. If you change `beers.json`, `hops.json`, `breweries.json` or the grouping rules in `beerlogic.js`, run `npm run pages` and commit the regenerated `public/beer`, `beers`, `deals`, `hops`, `brewery` folders and `sitemap.xml` with your change (`git add -A` so removed pages go too; `npm run check` warns when they're stale). Never hand-edit those folders, and never add a `/beer/*` rule to `_redirects` (it would hide every beer page). Blog posts link to beer pages with a trailing slash; check any `/beer/` links still resolve after a rename.

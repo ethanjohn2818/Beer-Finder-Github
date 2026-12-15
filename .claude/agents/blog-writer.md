@@ -37,7 +37,10 @@ static pages: `public/blog/SLUG/index.html`, one folder per post.
   sections, bullet lists where they help. Thin posts (under ~500 words) hurt
   both search rankings and ad approval, so give each topic real depth:
   what it tastes like, where it comes from, how to serve/drink it, food, and
-  beers to try (catalogue beers, linked to `/beer/<slug>` pages).
+  beers to try (catalogue beers, linked to `/beer/<slug>/` pages, with the
+  trailing slash). Link hops to `/hops/<hop>/` and breweries to
+  `/brewery/<name>/` where it helps, and the pillar guide
+  `/blog/craft-beer-guide` from beginner posts.
 - **Answer first.** The first paragraph answers the title's question in one
   or two plain sentences (Google lifts these into answer boxes), in bold.
 - **Search snippet rules** (`npm run check` warns otherwise): `<title>` is the

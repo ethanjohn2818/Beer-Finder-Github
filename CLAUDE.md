@@ -15,7 +15,8 @@ The scrapers need a **visible, real Chrome** window to get past the shops' bot
 detection, so they only run locally (VS Code terminal), never in the cloud.
 
 - `npm run build` — Tesco, Morrisons, Sainsbury's, then Asda; merges into
-  `public/data/catalog.json`, writes `public/data/meta.json`, refreshes
+  `public/data/catalog.json`, writes `public/data/meta.json`, rebuilds the
+  static beer/hop/brewery/deals pages (`npm run pages`), refreshes
   `hop-gaps.txt`, and pushes to `main`.
 - Individual shops: `npm run catalog` (Tesco), `npm run morrisons`,
   `npm run sainsburys`, `npm run asda`.
@@ -158,16 +159,28 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
   `isPriceCut` = a real reduction), value (`packLitres`, `pricePerLitre`), beer
   web addresses (`beerSlug`, every beer gets `slug`), and search
   (`beerMatchesQuery`, typo-tolerant `beerMatchesFuzzy`).
-- **Beer pages:** every beer has its own address, `/beer/<slug>` (one
-  `_redirects` wildcard `/beer/*  /  200`; a wildcard to `/` is fine, to
-  `/index.html` is the infinite loop). The detail view sets title/meta/
-  canonical and has Share, "☆ Want to try" (saved in the visitor's browser,
-  key `bf_want`, listed on the Account page), "If you like this, try…", and a
-  "Know the hops?" mailto link. Blog posts can link straight to
-  `/beer/<slug>` (find slugs with `npm run sitemap` output or the sitemap).
-  `sitemap.xml` lists every beer page between the BEER PAGES markers; `npm run
-  build` regenerates it after scraping, or run `npm run sitemap` by hand
-  (`npm run check` warns when it's stale).
+- **Static pages (`npm run pages`, scripts/buildPages.js):** real,
+  crawlable HTML generated from the data, so Google sees content without
+  running JavaScript: `/beer/<slug>/` for every beer (prices at each shop,
+  £/litre, deals, hops, flavours, similar beers, Product + BreadcrumbList
+  JSON-LD), `/hops/<hop>/` for every hop used, `/brewery/<name>/` for every
+  brewery, `/beers/` (A to Z) and `/deals/` (this week's price cuts and
+  multibuys). Built from `blog/_TEMPLATE` (head, ads, footer). They are
+  **generated: never hand-edit** `public/beer`, `beers`, `deals`, `hops`,
+  `brewery`. Every scrape rebuilds them (`npm run build`, and each scraper's
+  push); after editing `beers.json`/`hops.json`/`breweries.json`/grouping
+  rules run `npm run pages` (`npm run sitemap` is the same thing). It also
+  writes the sitemap block between the GENERATED PAGES markers. A beer that
+  leaves the shops keeps a small noindex "not in the shops right now" page at
+  its old address. Addresses end in `/` (Cloudflare 307s `/beer/x` to
+  `/beer/x/`), so link with the slash: `npm run check` fails on blog links to
+  `/beer/x` without it.
+  **No `/beer/*` (or `/beers`, `/deals`) rule in `_redirects`, ever:**
+  redirect rules beat static files, so it would hide every page.
+  `/hops` and `/brewery` (no slash) are still app views; their lists link to
+  the static pages. In the app, opening a beer still shows the detail view
+  (Share, "☆ Want to try" saved in `bf_want`, "Know the hops?" mailto) and
+  pushes `/beer/<slug>/`, so a refresh lands on the static page.
 - **Search snippets / SEO:** blog `<title>`s are the search phrase first,
   60 characters or fewer, no " | MyBeerFinder" (Google shows the site name
   from the home page's WebSite schema); descriptions 120 to 160 characters
@@ -178,7 +191,7 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
   words; the weekly site-maintainer expands two a week (thin pages hurt
   rankings and Google ad approval). Only beer pages with curated hops are
   indexable (`beerIsIndexable`): the rest are `noindex` and left out of the
-  sitemap, so Google isn't shown hundreds of pages that just repeat shop
+  sitemap (hop, brewery, `/beers/` and `/deals/` pages are all indexable), so Google isn't shown hundreds of pages that just repeat shop
   listings.
 - **AdSense readiness:** unfinished sections (Partners, Gifting, Gift shop,
   "Near You") are unlinked and `noindex` (`NOINDEX_VIEWS` in script.js), not

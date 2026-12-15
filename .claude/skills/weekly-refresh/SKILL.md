@@ -83,6 +83,11 @@ weekly branch's base, `origin/main`), never in the commits you publish.
 - If any file in `public/` ending `.css` or `.js` changed, bump the `?v=`
   cache-buster in EVERY html file together (today as `YYYYMMDD` plus a
   letter; use the next letter if today's is already in use).
+- Run `npm run pages` (rebuilds the generated beer/hop/brewery/A to Z/deals
+  pages and their sitemap block; needed after any data edit or `?v=` bump),
+  then `git add -A public/beer public/beers public/deals public/hops
+  public/brewery public/sitemap.xml`. Those folders can show hundreds of
+  changed files; that's expected.
 - `npm run check` must pass. If it doesn't, fix it. If a step's change can't
   be fixed, revert just that change (`git revert` / `git checkout` the files)
   and say so in the summary. Never publish a failing check.

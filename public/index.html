@@ -29,9 +29,9 @@
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213c">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213c">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213c">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261215a">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261215a">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261215a">
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website">
@@ -50,7 +50,7 @@
     <meta name="twitter:image" content="https://mybeerfinder.co.uk/logo.png">
     <meta name="twitter:image:alt" content="MyBeerFinder logo">
 
-    <link rel="stylesheet" href="style.css?v=20261213c">
+    <link rel="stylesheet" href="style.css?v=20261215a">
 
     <!-- Structured data (helps Google understand the site) -->
     <script type="application/ld+json">
@@ -80,7 +80,8 @@
           "name": "MyBeerFinder",
           "url": "https://mybeerfinder.co.uk/",
           "logo": "https://mybeerfinder.co.uk/logo.png",
-          "email": "hello@mybeerfinder.co.uk"
+          "email": "hello@mybeerfinder.co.uk",
+          "sameAs": ["https://www.instagram.com/my_beer_finder/"]
         }
       ]
     }
@@ -111,8 +112,8 @@
 
         <div class="nav-left">
             <a class="nav-brand" href="/" data-view="welcome">
-                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261213c" alt="" width="36" height="36" aria-hidden="true">
-                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261213c" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261215a" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261215a" alt="" width="36" height="36" aria-hidden="true">
                 <span class="brand-word">My<span class="brand-word-accent">Beer</span>Finder</span>
             </a>
             <a class="nav-btn nav-search-btn" href="/search" data-view="search">🔎 Search Beer</a>
@@ -163,8 +164,8 @@
 
             <div class="welcome hero-welcome">
                 <div class="hero-box">
-                    <h1 class="welcome-title">Welcome To The #1 Beer Comparison Website</h1>
-                    <p class="welcome-lede">Find the right beer for you, or for someone else. Compare prices, hops and flavour, with stock from the UK's leading supermarkets and independent breweries.</p>
+                    <h1 class="welcome-title">Find and compare craft beer at UK supermarkets</h1>
+                    <p class="welcome-lede">The free craft beer finder: compare prices at Tesco, Sainsbury's, Asda and Morrisons, see the hops in every can, and find beers by flavour.</p>
 
                     <button type="button" class="hero-cta" onclick="navigate('search')">Find Beers</button>
 
@@ -246,6 +247,13 @@
                     <h2>Find the craft beer you'll love, and where to buy it</h2>
                     <p>MyBeerFinder is a free tool that helps you discover craft beer by what it actually tastes like, then shows you where to buy it cheapest across the UK's biggest supermarkets, Tesco, Morrisons, Sainsbury's and Asda. Search by hop, brewery, beer name or flavour, and every beer we list comes decoded: its hops, the flavours those hops bring, its style and strength, possible allergens, and a price comparison across the shops that stock it.</p>
                     <p>The idea is simple. Craft beer cans are covered in names most people don't recognise, Citra, Mosaic, Neck Oil, NEIPA, and it's hard to know what you're buying until you've opened it. We translate all of that into plain language so you can shop with confidence, whether you're a curious newcomer or a seasoned hophead chasing your next favourite.</p>
+                    <h2>Browse craft beer</h2>
+                    <ul class="browse-links">
+                        <li><a href="/beers/">Every craft beer in the supermarkets, A to Z</a>: all the beers we track, grouped by brewery.</li>
+                        <li><a href="/deals/">Craft beer deals this week</a>: price cuts, Clubcard and Nectar prices and multibuys.</li>
+                        <li><a href="/hops">Hop flavour guide</a>: what Citra, Mosaic, Simcoe and the rest taste like, and which beers use them.</li>
+                        <li><a href="/blog/craft-beer-guide">Craft beer: the complete beginner's guide</a>: styles, hops and how to choose.</li>
+                    </ul>
                 </section>
             </div>
         </section>
@@ -709,8 +717,8 @@
 
     <footer class="footer">
         <div class="footer-brand">
-            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261213c" alt="" width="44" height="44" aria-hidden="true">
-            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261213c" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261215a" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261215a" alt="" width="44" height="44" aria-hidden="true">
             <span class="footer-brand-text">
                 <span class="footer-word">My<span class="brand-word-accent">Beer</span>Finder</span>
                 <span class="footer-tagline">Craft beer, decoded by its hops.</span>
@@ -720,6 +728,10 @@
             <a href="mailto:hello@mybeerfinder.co.uk">hello@mybeerfinder.co.uk</a>
             &nbsp;·&nbsp;
             <a href="https://www.instagram.com/my_beer_finder/" target="_blank" rel="noopener">Instagram</a>
+            &nbsp;·&nbsp;
+            <a href="/beers/">All beers A to Z</a>
+            &nbsp;·&nbsp;
+            <a href="/deals/">Deals</a>
             &nbsp;·&nbsp;
             <a href="/privacy">Privacy policy</a>
             &nbsp;·&nbsp;
@@ -767,12 +779,12 @@
 
     <!-- ?v= is a cache-buster: bump it whenever these files change so
          returning visitors never get a stale JS/CSS mix. -->
-    <script src="beerlogic.js?v=20261213c"></script>
-    <script src="script.js?v=20261213c"></script>
-    <script src="ads.js?v=20261213c"></script>
+    <script src="beerlogic.js?v=20261215a"></script>
+    <script src="script.js?v=20261215a"></script>
+    <script src="ads.js?v=20261215a"></script>
     <!-- User accounts (Supabase) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="auth.js?v=20261213c"></script>
+    <script src="auth.js?v=20261215a"></script>
 
 </body>
 </html>

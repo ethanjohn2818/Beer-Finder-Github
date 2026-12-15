@@ -29,6 +29,7 @@
 
 const { chromium } = require("playwright");
 const { execSync } = require("child_process");
+const fs = require("fs");
 const path = require("path");
 
 const {
@@ -467,14 +468,19 @@ function pushCatalog(message) {
     }
 
     try {
-        // The combined build also refreshes the sitemap's beer pages.
-        const SITEMAP_FILE = path.join(cwd, "public", "sitemap.xml");
-        execSync(`git add "${CATALOG_FILE}" "${META_FILE}" "${SITEMAP_FILE}"`, { cwd });
+        // Rebuild the static pages and the sitemap from the new catalogue
+        // (scripts/buildPages.js); -A stages pages for delisted beers as deleted.
+        try { require("../scripts/buildPages").buildPages(); }
+        catch (e) { console.log(`Could not rebuild the static pages (${e.message}).`); }
+        const GENERATED = ["sitemap.xml", "beer", "beers", "deals", "hops", "brewery"]
+            .map(p => path.join(cwd, "public", p)).filter(p => fs.existsSync(p));
+        const FILES = [CATALOG_FILE, META_FILE, ...GENERATED].map(f => `"${f}"`).join(" ");
+        execSync(`git add -A -- ${FILES}`, { cwd });
 
-        // Commit if the catalogue, sitemap or the "last updated" stamp changed.
+        // Commit if the catalogue, pages or the "last updated" stamp changed.
         let changed = true;
         try {
-            execSync(`git diff --cached --quiet -- "${CATALOG_FILE}" "${META_FILE}" "${SITEMAP_FILE}"`, { cwd });
+            execSync(`git diff --cached --quiet -- ${FILES}`, { cwd });
             changed = false;
         } catch { changed = true; }
 

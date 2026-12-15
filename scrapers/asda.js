@@ -506,41 +506,10 @@ function mergeAsda(products) {
 }
 
 
-// Commit + push catalog.json (NOPUSH=1 to skip). Same behaviour as Morrisons'.
+// Commit + push the catalogue and the rebuilt pages (NOPUSH=1 to skip).
+// Same code as Morrisons' so every scraper publishes the same files.
 function pushCatalog(message) {
-
-    const cwd = path.join(__dirname, "..");
-
-    if (process.env.NOPUSH === "1") {
-        console.log(`\nNOPUSH set — saved locally, not pushed. To put it live yourself:\n` +
-            `  git add public/data/catalog.json && git commit -m "${message}" && git push`);
-        return;
-    }
-
-    try {
-        execSync(`git add "${CATALOG_FILE}" "${META_FILE}"`, { cwd });
-
-        let changed = true;
-        try {
-            execSync(`git diff --cached --quiet -- "${CATALOG_FILE}" "${META_FILE}"`, { cwd });
-            changed = false;
-        } catch { changed = true; }
-
-        if (!changed) {
-            console.log(`\nCatalogue unchanged since last time — nothing to push.`);
-            return;
-        }
-
-        execSync(`git commit -m "${message}"`, { cwd });
-        execSync(`git push`, { cwd });
-        console.log(`\n✅ Pushed to GitHub — the live site will update in a minute or two.`);
-    } catch (error) {
-        console.log(
-            `\nCouldn't auto-push (${error.message.split("\n")[0]}).\n` +
-            `Saved locally though — to put it live, run:\n` +
-            `  git add public/data/catalog.json && git commit -m "${message}" && git push`
-        );
-    }
+    return require("./morrisons").pushCatalog(message);
 }
 
 

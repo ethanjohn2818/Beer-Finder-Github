@@ -36,18 +36,33 @@ for (const f of fs.readdirSync(site.PUBLIC).filter(f => f.endsWith(".js"))) {
     catch (e) { err(`public/${f} has a syntax error:\n${String(e.stderr || e.message).trim()}`); }
 }
 
-// ---- 2b. Beer pages in the sitemap (/beer/<slug>) -----------------------
-// The scraper build regenerates these; after hand-editing beers.json or the
-// grouping rules, run `npm run sitemap` so Google sees the current addresses.
+// ---- 2b. Generated pages (scripts/buildPages.js) + their sitemap block ----
+// Every beer has a real page at /beer/<slug>/ (plus /hops/<hop>/,
+// /brewery/<name>/, /beers/ and /deals/). The scraper build regenerates them;
+// after hand-editing beers.json / hops.json / breweries.json or the grouping
+// rules, run `npm run pages` so the pages and sitemap match the data.
 {
-    const xml = fs.readFileSync(path.join(site.PUBLIC, "sitemap.xml"), "utf8");
-    const listed = new Set([...xml.matchAll(/\/beer\/([a-z0-9-]+)<\/loc>/g)].map(m => m[1]));
     const LB = site.loadBeerLogic();
-    const live = new Set(site.buildBeers({ logic: LB }).filter(LB.beerIsIndexable).map(b => b.slug));
-    const missing = [...live].filter(x => !listed.has(x)).length;
-    const stale = [...listed].filter(x => !live.has(x)).length;
-    if (!listed.size) warn("sitemap.xml lists no beer pages; run `npm run sitemap`");
-    else if (missing || stale) warn(`sitemap.xml beer pages are out of date (${missing} missing, ${stale} gone); run \`npm run sitemap\``);
+    const all = site.buildBeers({ logic: LB });
+    const beerDir = path.join(site.PUBLIC, "beer");
+    const onDisk = new Set(fs.existsSync(beerDir) ? fs.readdirSync(beerDir) : []);
+    const missingPages = all.filter(b => !fs.existsSync(path.join(beerDir, b.slug, "index.html"))).length;
+    const live = new Set(all.map(b => b.slug));
+    // Pages for beers that left the shops stay as "not in the shops" stubs.
+    const stalePages = [...onDisk].filter(x => !live.has(x) &&
+        !/data-delisted="1"/.test(fs.readFileSync(path.join(beerDir, x, "index.html"), "utf8"))).length;
+    if (!onDisk.size) err("public/beer/ has no beer pages; run `npm run pages`");
+    else if (missingPages || stalePages) warn(`beer pages are out of date (${missingPages} missing, ${stalePages} for beers no longer listed); run \`npm run pages\``);
+    for (const f of ["beers", "deals"]) if (!fs.existsSync(path.join(site.PUBLIC, f, "index.html"))) err(`public/${f}/index.html is missing; run \`npm run pages\``);
+
+    const xml = fs.readFileSync(path.join(site.PUBLIC, "sitemap.xml"), "utf8");
+    if (!xml.includes("<!-- GENERATED PAGES")) err("sitemap.xml has no generated pages block; run `npm run pages`");
+    const listed = new Set([...xml.matchAll(/\/beer\/([a-z0-9-]+)\/<\/loc>/g)].map(m => m[1]));
+    const indexable = new Set(all.filter(LB.beerIsIndexable).map(b => b.slug));
+    const missing = [...indexable].filter(x => !listed.has(x)).length;
+    const stale = [...listed].filter(x => !indexable.has(x)).length;
+    if (missing || stale) warn(`sitemap.xml beer pages are out of date (${missing} missing, ${stale} gone); run \`npm run pages\``);
+    if (/\/beer\/[a-z0-9-]+<\/loc>/.test(xml)) err("sitemap.xml lists a /beer/ page without its trailing slash; run `npm run pages`");
 }
 
 // ---- 3. Blog posts: index cards, sitemap, SEO tags -------------------
@@ -77,14 +92,19 @@ for (const s of slugs) {
 }
 for (const c of cards) if (!slugSet.has(c)) err(`blog index card links to /blog/${c}, which doesn't exist`);
 
-// Blog links to beer pages (/beer/<slug>): warn when the beer has been delisted
-// or renamed, so the link can be updated (the page itself falls back politely).
+// Blog links to beer pages (/beer/<slug>/): warn when the beer has been
+// delisted or renamed, so the link can be updated, and when the trailing slash
+// is missing (that costs visitors and Google a redirect).
 {
     const liveSlugs = new Set(site.buildBeers().map(b => b.slug));
     for (const s of slugs) {
         const html = fs.readFileSync(path.join(site.PUBLIC, "blog", s, "index.html"), "utf8");
-        for (const m of html.matchAll(/href="\/beer\/([a-z0-9-]+)"/g)) {
-            if (!liveSlugs.has(m[1])) warn(`blog/${s} links to /beer/${m[1]}, which isn't a current beer page (delisted or renamed)`);
+        for (const m of html.matchAll(/href="\/beer\/([a-z0-9-]+)(\/?)"/g)) {
+            if (!liveSlugs.has(m[1])) warn(`blog/${s} links to /beer/${m[1]}/, which isn't a current beer page (delisted or renamed)`);
+            else if (!m[2]) err(`blog/${s} links to /beer/${m[1]} without the trailing slash; use /beer/${m[1]}/`);
+        }
+        for (const m of html.matchAll(/href="\/(hops|brewery)\/([a-z0-9-]+)\/?"/g)) {
+            if (!fs.existsSync(path.join(site.PUBLIC, m[1], m[2], "index.html"))) warn(`blog/${s} links to /${m[1]}/${m[2]}/, which has no page`);
         }
     }
 }
@@ -206,7 +226,8 @@ if (c) {
     // gets its own explicit line instead.
     const redirects = fs.readFileSync(path.join(site.PUBLIC, "_redirects"), "utf8");
     if (/^\S*\*\S*\s+\/index\.html\s+200/m.test(redirects)) err("_redirects has a wildcard rewrite to /index.html; Cloudflare rejects it as an infinite loop. Rewrite to \"/\" or use one explicit line per path");
-    if (!/^\/beer\/\*\s+\/\s+200/m.test(redirects)) err('_redirects is missing "/beer/*  /  200", so beer pages (/beer/<slug>) would 404');
+    if (/^\/beer\/\*/m.test(redirects)) err('_redirects has a /beer/* rule: redirect rules beat static files, so it would hide every real beer page (public/beer/<slug>/)');
+    for (const d of ["beer", "beers", "deals"]) if (new RegExp(`^/${d}/?\\s`, "m").test(redirects)) err(`_redirects has a /${d} rule, which would hide the generated /${d}/ pages`);
     // A rewrite to /index.html is bounced to the home page (307) by Workers, so
     // deep links like /search landed on home. Rewrite to "/" instead.
     if (/^\/\S*\s+\/index\.html\s+200/m.test(redirects)) err('_redirects rewrites a page to /index.html; on Cloudflare Workers that bounces to the home page. Use "/" as the destination');

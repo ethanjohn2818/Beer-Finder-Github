@@ -1228,7 +1228,7 @@ function allergenSectionHtml(beer) {
         </details>`;
 }
 
-// ---- Beer pages: /beer/<slug> ----
+// ---- Beer pages: /beer/<slug>/ (also a real static page, scripts/buildPages.js) ----
 let detailPushed = false;   // did WE add the /beer/ history entry (so Back can pop it)?
 
 function openBeerFromSlug(slug) {
@@ -1264,7 +1264,7 @@ function setBeerMeta(beer) {
         `${beer.name}${beer.brewery ? " from " + beer.brewery : ""}: ${beer.style || "craft beer"}${hasAbv(beer) ? ", " + fmtAbv(beer) + "%" : ""}. ` +
         `From £${price.toFixed(2)} at ${listWords(where)}. Hops, flavours and where it's cheapest.`);
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", `https://mybeerfinder.co.uk/beer/${beer.slug}`);
+    if (canonical) canonical.setAttribute("href", `https://mybeerfinder.co.uk/beer/${beer.slug}/`);
     const robots = document.querySelector('meta[name="robots"]');
     if (robots) robots.setAttribute("content", beerIsIndexable(beer) ? "index, follow" : "noindex, follow");
 }
@@ -1278,7 +1278,7 @@ function goBackFromDetail() {
 async function shareBeer(id) {
     const beer = allBeers[id];
     if (!beer) return;
-    const url = `https://mybeerfinder.co.uk/beer/${beer.slug}`;
+    const url = `https://mybeerfinder.co.uk/beer/${beer.slug}/`;
     try {
         if (navigator.share) { await navigator.share({ title: beer.name, url }); return; }
         await navigator.clipboard.writeText(url);
@@ -1354,7 +1354,7 @@ function wantListHtml() {
 // ---- "Know the hops?" ----
 function hopTipLink(beer, missing) {
     const subject = `${missing ? "Hops for" : "Hop correction for"} ${beer.name}`;
-    const body = `Beer: ${beer.name}${beer.brewery ? " (" + beer.brewery + ")" : ""}\nPage: https://mybeerfinder.co.uk/beer/${beer.slug}\n\nHops: \n\nWhere I found them (can, brewery website...): \n\nA photo of the can is brilliant if you have one.`;
+    const body = `Beer: ${beer.name}${beer.brewery ? " (" + beer.brewery + ")" : ""}\nPage: https://mybeerfinder.co.uk/beer/${beer.slug}/\n\nHops: \n\nWhere I found them (can, brewery website...): \n\nA photo of the can is brilliant if you have one.`;
     return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
@@ -1364,7 +1364,7 @@ function openBeerDetail(id, opts = {}) {
     if (!beer) return;
     if (currentView() !== "detail") detailReturnView = currentView();
     if (!opts.fromRoute && beer.slug) {
-        history.pushState({ beer: beer.slug }, "", `/beer/${beer.slug}`);
+        history.pushState({ beer: beer.slug }, "", `/beer/${beer.slug}/`);
         detailPushed = true;
     } else if (opts.fromRoute) {
         detailPushed = !!(history.state && history.state.beer);
@@ -1477,10 +1477,30 @@ function renderAccordion(container, map) {
     `).join("");
 }
 
+// Address of a hop's / brewery's static page (/hops/<slug>/, /brewery/<slug>/),
+// built by scripts/buildPages.js with the same rule.
+function pageSlug(s) {
+    return String(s || "").toLowerCase().replace(/&/g, " and ").replace(/['’.]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "x";
+}
+// One beer as a link to its page, for the hop / brewery lists.
+function beerListItems(list) {
+    return list.slice().sort((a, b) => a.name.localeCompare(b.name)).map(b =>
+        b.slug ? `<li><a href="/beer/${b.slug}/" onclick="return openBeerLink(event, ${b._id})">${escapeHtml(b.name)}</a></li>`
+               : `<li>${escapeHtml(b.name)}</li>`).join("");
+}
+// Plain clicks open the beer inside the app; ctrl/cmd-click etc. open the page.
+function openBeerLink(e, id) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return true;
+    e.preventDefault();
+    openBeerDetail(id);
+    return false;
+}
+
 function buildHopsList(beers) {
     const hopMap = {};
     beers.forEach(beer => (beer.hops || []).forEach(hop => {
-        (hopMap[hop] = hopMap[hop] || []).push(beer.name);
+        (hopMap[hop] = hopMap[hop] || []).push(beer);
     }));
 
     const container = document.getElementById("hops-list");
@@ -1530,8 +1550,8 @@ function buildHopsList(beers) {
             </summary>
             <div class="acc-body">
                 ${p ? `<p class="hop-notes">${p.notes}</p>${tagRow(p.flavours)}` : ""}
-                <p class="hop-beers-label">Beers with this hop</p>
-                <ul>${hopMap[hop].sort().map(n => `<li>${n}</li>`).join("")}</ul>
+                <p class="hop-beers-label">Beers with this hop · <a href="/hops/${pageSlug(hop)}/">${escapeHtml(hop)} hop page</a></p>
+                <ul>${beerListItems(hopMap[hop])}</ul>
             </div>
         </details>`;
     }).join("");
@@ -1546,7 +1566,7 @@ function buildBreweryList(beers) {
     const breweryMap = {};
     beers.forEach(beer => {
         const brewery = beer.brewery || "Unknown";
-        (breweryMap[brewery] = breweryMap[brewery] || []).push(beer.name);
+        (breweryMap[brewery] = breweryMap[brewery] || []).push(beer);
     });
 
     const container = document.getElementById("brewery-list");
@@ -1605,8 +1625,8 @@ function buildBreweryList(beers) {
             <div class="acc-body">
                 ${loc ? `<p class="hop-notes">📍 Based in ${loc}</p>` : ""}
                 <button class="see-beers-btn" onclick="showBreweryBeers('${safe.replace(/'/g, "\\'")}')">🔎 See all ${breweryMap[brewery].length} beers</button>
-                <p class="hop-beers-label">Beers we found</p>
-                <ul>${breweryMap[brewery].sort().map(n => `<li>${n}</li>`).join("")}</ul>
+                <p class="hop-beers-label">Beers we found · <a href="/brewery/${pageSlug(brewery)}/">${escapeHtml(brewery)} page</a></p>
+                <ul>${beerListItems(breweryMap[brewery])}</ul>
             </div>
         </details>`;
     }).join("");
