@@ -2,12 +2,12 @@
     "_note": "Gift picks shown first on /gifts/ (built by npm run pages). One object per pick, newest last. Only real products we've checked; describe only what the listing shows. url must be https. Set affiliate:true for Amazon Associates (or other affiliate) links so the page shows the required disclosure.",
     "picks": [
         {
-            "title": "Guinness pint glasses (twin pack)",
+            "title": "Guinness Harp glass set (2 glasses)",
             "emoji": "🍺",
-            "description": "A pair of Guinness pint glasses, perfect for any stout fan.",
+            "description": "A set of two Guinness Harp glasses, perfect for any stout fan.",
             "retailer": "Amazon",
-            "url": "https://link.amazon/B0fCYVKGf",
-            "affiliate": false,
+            "url": "https://www.amazon.co.uk/dp/B00A41G7MA?tag=mybeerfinder-21&linkCode=ll2&linkId=819724cbd893c3f93c1ba1f2e0b426c2&ref_=as_li_ss_tl",
+            "affiliate": true,
             "added": "2026-12-15"
         }
     ]

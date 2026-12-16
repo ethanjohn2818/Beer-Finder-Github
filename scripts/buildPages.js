@@ -325,7 +325,7 @@ function giftsPage() {
                     <div class="gift-emoji" aria-hidden="true">${esc(p.emoji || "🎁")}</div>
                     <h3>${esc(p.title)}</h3>
                     <p>${esc(p.description || "")}</p>
-                    <a class="buy-btn" href="${esc(p.url)}" rel="sponsored nofollow noopener" target="_blank">View on ${esc(p.retailer || "the shop")}</a>
+                    <a class="buy-btn" href="${esc(p.url)}" rel="sponsored nofollow noopener" target="_blank">Check price on ${esc(p.retailer || "the shop")}</a>
                 </div>`).join("\n");
     const body = [
         crumbs(bc),
