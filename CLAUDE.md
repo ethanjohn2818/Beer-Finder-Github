@@ -166,8 +166,8 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
   £/litre, deals, hops, flavours, similar beers, Product + BreadcrumbList
   JSON-LD), `/hops/<hop>/` for every hop used, `/brewery/<name>/` for every
   brewery, `/beers/` (A to Z), `/deals/` (this week's price cuts and
-  multibuys) and `/gifts/` (hand-picked gifts from `data/gifts.json`, then
-  the supermarket mixed packs, then gift guides; `/gifting` and `/gift-shop`
+  multibuys) and `/gifts/` (just a short intro and our hand-picked gifts
+  from `data/gifts.json`, kept simple at Katie's request; `/gifting` and `/gift-shop`
   301 to it). Add a gift by appending to `gifts.json` `picks` (title, emoji,
   description of only what the listing shows, retailer, https url,
   `affiliate: true` for Amazon Associates links so the page shows Amazon's

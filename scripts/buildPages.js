@@ -312,25 +312,15 @@ function dealsPage() {
 }
 
 // ---------- /gifts/ ----------
-// Hand-picked gifts from public/data/gifts.json first, then the mixed packs
-// the supermarkets stock right now (from the catalogue), then gift guides.
+// Our hand-picked gifts, from public/data/gifts.json. Kept deliberately
+// simple: a short intro and the picks (Katie's call, Dec 2026).
 function giftsPage() {
     const url = "/gifts/";
     let picks = [];
     try { picks = (site.readJson(path.join(PUBLIC, "data", "gifts.json")).picks || []).filter(p => p && p.title && /^https:\/\//.test(p.url || "")); }
     catch (e) { picks = []; }
     const affiliate = picks.some(p => p.affiliate);
-    const packs = beers.filter(b => /\b(mixed|selection|variety|cube|gift|advent|tasting)\b/i.test(b.name) &&
-        allOptions(b).some(x => (L.packLitres(x.label) || 0) >= 1))
-        .sort((a, b) => L.priceValue(cheapest(a).price) - L.priceValue(cheapest(b).price));
     const bc = [["Home", "/"], ["Gifts", null]];
-    const guides = [
-        ["christmas-beer-gift-ideas", "Christmas beer gift ideas"],
-        ["beer-glassware-guide", "Beer glassware guide: which glass for which beer"],
-        ["best-beers-for-beginners", "Best beers for beginners"],
-        ["alcohol-free-christmas-beers", "Alcohol-free Christmas beers"],
-        ["craft-beer-guide", "Craft beer: the complete UK beginner's guide"]
-    ].filter(([s]) => blogSlugs.has(s));
     const pickCards = picks.map(p => `                <div class="gift-card">
                     <div class="gift-emoji" aria-hidden="true">${esc(p.emoji || "🎁")}</div>
                     <h3>${esc(p.title)}</h3>
@@ -339,22 +329,12 @@ function giftsPage() {
                 </div>`).join("\n");
     const body = [
         crumbs(bc),
-        `            <h1>Craft beer gifts for beer lovers</h1>`,
-        `            <p><strong>Gifts for craft beer fans: our hand-picked glassware and accessories, plus the mixed packs on UK supermarket shelves right now, so you can give a selection of beers without paying specialist-shop prices.</strong> Beer gifts are for adults only: the person you're buying for must be 18 or over.</p>`,
-        `            <p class="muted small">${affiliate ? "As an Amazon Associate we earn from qualifying purchases. " : ""}Some links on this page may be affiliate links: if you buy through them we may earn a small commission, at no extra cost to you. It never affects what we recommend; see <a href="/about">our standards</a>.</p>`,
-        picks.length ? `            <h2>Our gift picks</h2>\n            <div class="gifts-grid">\n${pickCards}\n            </div>` : "",
-        packs.length ? `            <h2>Mixed packs at the supermarket</h2>\n            <p>A mixed pack is an easy gift: several different beers from one brewery, often cheaper per can than buying singles. These are in stock now; tap one to compare prices at every shop.</p>\n            <ul class="gen-list">\n${packs.map(beerRow).join("\n")}\n            </ul>\n            ${checkedLine()}` : "",
-        `            <h2>Choosing a beer gift</h2>`,
-        `            <ul>`,
-        `                <li><strong>Know their style:</strong> a hop lover will enjoy an IPA selection; a stout fan will appreciate the right glass. Our <a href="/find">Find Your Flavour</a> tool helps if you're not sure.</li>`,
-        `                <li><strong>Go for variety:</strong> a mixed pack or four different single cans lets them try something new.</li>`,
-        `                <li><strong>Check the price per litre:</strong> gift packs aren't always better value than singles; <a href="/beers/">every beer's page</a> shows the price per litre at each shop.</li>`,
-        `                <li><strong>Don't forget alcohol-free:</strong> plenty of good alcohol-free craft beers make thoughtful gifts too.</li>`,
-        `            </ul>`,
-        guides.length ? `            <h2>Gift guides</h2>\n            <ul>\n${guides.map(([s, t]) => `                <li><a href="/blog/${s}">${esc(t)}</a></li>`).join("\n")}\n            </ul>` : "",
-        `            <p>Looking for deals to stock up? See <a href="/deals/">this week's craft beer deals</a>.</p>`
-    ].filter(Boolean).join("\n");
-    return page({ url, title: "Craft beer gifts for beer lovers (UK)", description: "Craft beer gift ideas: hand-picked glassware and accessories plus the mixed beer packs in UK supermarkets now, with prices at Tesco, Sainsbury's, Asda and Morrisons.", body, jsonld: [crumbLd(bc)] });
+        `            <h1>Gifts for beer lovers</h1>`,
+        `            <p><strong>Hand-picked by us: a selection of gifts for every beer lover, whatever they like to drink.</strong></p>`,
+        picks.length ? `            <div class="gifts-grid">\n${pickCards}\n            </div>` : `            <p>Our first picks are on their way.</p>`,
+        `            <p class="muted small">${affiliate ? "As an Amazon Associate we earn from qualifying purchases. " : ""}Some links may earn us a small commission, at no extra cost to you.</p>`
+    ].join("\n");
+    return page({ url, title: "Gifts for beer lovers, hand-picked by us", description: "Gifts for beer lovers, hand-picked by the MyBeerFinder team: a selection for every beer fan, whatever they like to drink.", body, jsonld: [crumbLd(bc)] });
 }
 
 // ---------- write everything ----------
