@@ -365,6 +365,7 @@ const BRAND_BREWERY = [
     ["the garden brewery", "The Garden Brewery"],
     ["full circle", "Full Circle Brew Co"],
     ["birra moretti", "Birra Moretti"],
+    ["san miguel", "San Miguel"],
     ["john smith's", "John Smith's"],
     ["bud light", "Budweiser"],
     ["estrella damm", "Estrella Damm"],
@@ -392,6 +393,13 @@ const BRAND_BREWERY = [
     ["cherry chouffe", "La Chouffe"],
     ["chouffe ", "La Chouffe"]
 ];
+
+// Soft drinks that turn up on the shops' beer searches (J2O, Fever-Tree
+// mixers, Supermalt...). Dropped before grouping, so they never show as beers
+// even if a scrape lets one through. Keep scrapers/lib.js NON_BEER in step.
+const SOFT_DRINK = /\b(?:j2o|fever[\s-]?tree|supermalt|malt drink|flavoured drink|still drink|fruit blend|appletiser|belvoir|bottlegreen|old jamaica|irn[\s-]?bru|ribena|lucozade|red bull|monster energy|san pellegrino|tango\b)/i;
+
+function isSoftDrink(title) { return SOFT_DRINK.test(String(title || "")); }
 
 function deriveBrewery(name, breweries) {
     const lower = name.toLowerCase();
@@ -546,6 +554,7 @@ function buildCatalogBeers(catalog, curated, knownBreweries = []) {
     for (const product of catalog) {
 
         if (priceValue(product.price) <= 0) continue;
+        if (isSoftDrink(product.title)) continue;   // not beer
 
         const clean = cleanName(product.title);
         if (!clean) continue;

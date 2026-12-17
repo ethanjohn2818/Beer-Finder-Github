@@ -105,8 +105,18 @@ async function signInWithEmail() {
         options: { emailRedirectTo: window.location.origin + "/account" }
     });
     if (msg) msg.textContent = error
-        ? ("Couldn't send the link: " + error.message)
+        ? emailLinkError(error)
         : "✅ Check your email for a login link (it may take a minute).";
+}
+
+// Plain-English versions of the errors Supabase gives when it can't email
+// (no email provider set up, or its hourly sending limit hit).
+function emailLinkError(error) {
+    const m = String((error && error.message) || "");
+    if (/not authori[sz]ed|rate limit|too many|security purposes/i.test(m)) {
+        return "Sorry, we can't send sign-in emails right now. Please use \"Continue with Google\" instead, or try again later.";
+    }
+    return "Couldn't send the link: " + m;
 }
 
 async function signInWithGoogle() {

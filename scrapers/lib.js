@@ -332,7 +332,9 @@ function detectPackLabel(text) {
 // The milk pattern deliberately spares "milk stout" and "milkshake" beers.
 // innocent fruit smoothies ("innocent 750ml ... Creamy Smoothie") also turn
 // up on a Sainsbury's beer search; the 750ml passes the volume check.
-const NON_BEER = /(drynites|dry nites|incontinence|bed[\s-]?mat|bed[\s-]?wetting|huggies|nappy|nappies|baby wipes|skip to content|pepsi|coca.cola|fentimans|dandelion\s*&?\s*burdock|lemonade|schweppes|sold by marketplace seller|\bmilk\b(?!\s*(?:stout|shake))|semi[\s-]?skimmed|skimmed milk|whole milk|\binnocent\s+\d+\s*ml\b|creamy smoothie)/i;
+// Soft drinks (J2O, Fever-Tree mixers, Supermalt...) pass it too; the same
+// list is SOFT_DRINK in public/beerlogic.js, which hides any that get through.
+const NON_BEER = /(drynites|dry nites|incontinence|bed[\s-]?mat|bed[\s-]?wetting|huggies|nappy|nappies|baby wipes|skip to content|pepsi|coca.cola|fentimans|dandelion\s*&?\s*burdock|lemonade|schweppes|sold by marketplace seller|\bmilk\b(?!\s*(?:stout|shake))|semi[\s-]?skimmed|skimmed milk|whole milk|\binnocent\s+\d+\s*ml\b|creamy smoothie|j2o|fever[\s-]?tree|supermalt|malt drink|flavoured drink|still drink|fruit blend|appletiser|belvoir|bottlegreen|old jamaica|irn[\s-]?bru|ribena|lucozade|red bull|monster energy|san pellegrino|tango\b)/i;
 
 function looksLikeBeer(text) {
     if (!text) return false;

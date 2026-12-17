@@ -100,6 +100,11 @@ The knobs, all in `beerlogic.js`:
 - A `beers.json` entry may carry `"exclude": ["word", …]` so a short name like
   "Hobgoblin Gold" or "Old Golden Hen" doesn't claim a different beer that
   shares its words ("Hobgoblin Session IPA", "Old Crafty Hen").
+- `SOFT_DRINK` (with `isSoftDrink`) drops soft drinks that sneak onto the
+  shops' beer searches (J2O, Fever-Tree, Supermalt…) before grouping, and no
+  "not in the shops" page is kept for them. The scrapers' `NON_BEER` in
+  `scrapers/lib.js` carries the same words. Ciders and Crabbie's alcoholic
+  ginger beer are deliberately still allowed ("cider" is a style word).
 When Katie reports duplicate cards, add a targeted rule here (usually one line)
 rather than editing data. Verify with `npm run regroup-diff` (groups the real
 catalogue with the committed vs your working `beerlogic.js` and lists exactly
@@ -286,6 +291,13 @@ info@mybeerfinder.co.uk, which only holds this project) is a network secret for
 (drop `read_only` only for an agreed change). The environment also allows
 `xbjsmbnpcdtohutsofvg.supabase.co`, so the site's public RPCs can be called with
 the publishable key from `auth.js`.
+
+**Email sign-up needs a custom SMTP provider.** With none set (as of 18 Dec
+2026), Supabase's built-in sender only emails members of the Supabase team and
+refuses everyone else ("Email address not authorized"), so no one signed up by
+email after 1 Sep 2026. `auth.js` shows a friendly "use Continue with Google"
+message for that error. Once SMTP is set up (Supabase > Authentication >
+Emails > SMTP settings), email sign-up works and that message stops appearing.
 
 Katie-side setup (not code): Supabase Auth Site URL `https://mybeerfinder.co.uk`
 + redirect `https://mybeerfinder.co.uk/**`; Google provider configured. The

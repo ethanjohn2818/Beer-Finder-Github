@@ -2341,12 +2341,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/fever-tree/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mybeerfinder.co.uk/brewery/fierce-beer/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
@@ -2474,12 +2468,6 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/brewery/isle/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mybeerfinder.co.uk/brewery/j2o/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2671,7 +2659,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/san/</loc>
+    <loc>https://mybeerfinder.co.uk/brewery/san-miguel/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2738,12 +2726,6 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/brewery/stewart-brewing/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mybeerfinder.co.uk/brewery/supermalt/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

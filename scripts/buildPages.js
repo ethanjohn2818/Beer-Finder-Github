@@ -425,7 +425,7 @@ function buildPages() {
     for (const b of beers) { write(`beer/${b.slug}`, beerPage(b)); if (L.beerIsIndexable(b)) urls.push([beerUrl(b), "weekly", "0.5"]); }
     const live = new Set(beers.map(b => b.slug));
     let gone = 0;
-    for (const [slug, name] of previous) if (!live.has(slug) && /^[a-z0-9-]+$/.test(slug)) { write(`beer/${slug}`, gonePage(slug, name)); gone++; }
+    for (const [slug, name] of previous) if (!live.has(slug) && /^[a-z0-9-]+$/.test(slug) && !L.isSoftDrink(name)) { write(`beer/${slug}`, gonePage(slug, name)); gone++; }
     for (const [h, list] of beersByHop) { write(`hops/${hopSlug(h)}`, hopPage(h, list)); urls.push([`/hops/${hopSlug(h)}/`, "weekly", "0.6"]); }
     for (const [n, list] of byBrewery) { write(`brewery/${brewerySlug(n)}`, breweryPage(n, list)); urls.push([`/brewery/${brewerySlug(n)}/`, "weekly", "0.5"]); }
     write("beers", azPage(byBrewery)); urls.push(["/beers/", "weekly", "0.7"]);
