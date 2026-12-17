@@ -23,7 +23,8 @@
     "pages": "node scripts/buildPages.js",
     "blog-seo": "node scripts/blogSeo.js",
     "thin-posts": "node scripts/thinPosts.js",
-    "test": "node scripts/checkSite.js"
+    "test": "node scripts/checkSite.js",
+    "social": "node scripts/social/post.js"
   },
   "keywords": [],
   "author": "",
