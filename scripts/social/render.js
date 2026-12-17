@@ -86,17 +86,22 @@ async function renderReel(slides, out, { hold = 3.2, fade = 0.6 } = {}) {
     const seg = hold + fade; // each input clip's length
     const args = ["-y", "-loglevel", "error"];
     for (const p of pngs) args.push("-loop", "1", "-t", String(seg), "-framerate", "30", "-i", p);
-    args.push("-f", "lavfi", "-t", String(n * hold + fade), "-i", "anullsrc=channel_layout=stereo:sample_rate=44100");
+    args.push("-f", "lavfi", "-t", String(n * hold + fade), "-i", "anullsrc=channel_layout=stereo:sample_rate=48000");
     let filter = "", last = "[0:v]";
     for (let i = 1; i < n; i++) {
         const label = `[v${i}]`;
         filter += `${last}[${i}:v]xfade=transition=fade:duration=${fade}:offset=${(i * hold).toFixed(2)}${label};`;
         last = label;
     }
-    filter += `${last}format=yuv420p[vout]`;
+    filter += `${last}fps=30,scale=1080:1920,setsar=1,format=yuv420p[vout]`;
+    // Conservative settings Instagram's Reels API accepts: H.264 High 4.1,
+    // SDR bt709 tags, constant 30 fps, 2s keyframes, AAC 48 kHz stereo.
     args.push("-filter_complex", filter, "-map", "[vout]", "-map", `${n}:a`,
-        "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-r", "30", "-profile:v", "high",
-        "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out);
+        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-profile:v", "high", "-level:v", "4.1",
+        "-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-maxrate", "8M", "-bufsize", "16M",
+        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+        "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+        "-shortest", "-movflags", "+faststart", out);
     execFileSync("ffmpeg", args, { stdio: "inherit" });
     fs.rmSync(tmp, { recursive: true, force: true });
     return out;

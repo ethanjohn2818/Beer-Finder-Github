@@ -83,6 +83,26 @@ function publishToSite(message) {
     throw new Error("Could not push the social media files to main");
 }
 
+// Wait for Cloudflare to deploy the pushed media (the "Workers Builds"
+// check on the commit). Without gh, just give it a few minutes.
+async function waitForDeploy() {
+    const sha = git("rev-parse", "HEAD");
+    let gh = true;
+    try { execFileSync("gh", ["--version"], { stdio: "ignore" }); } catch (e) { gh = false; }
+    if (!gh) { log("gh not available; waiting 4 minutes for the deploy"); await sleep(240000); return; }
+    for (let i = 0; i < 40; i++) {
+        let state = "";
+        try {
+            state = execFileSync("gh", ["api", `repos/ethanjohn2818/Beer-Finder-Github/commits/${sha}/check-runs`,
+                "--jq", '.check_runs[] | "\\(.status)|\\(.conclusion)"'], { encoding: "utf8" }).trim();
+        } catch (e) { /* not reported yet */ }
+        if (state === "completed|success") { log("deploy finished"); await sleep(20000); return; }
+        if (/failure/.test(state)) throw new Error("The Cloudflare deploy of the media failed");
+        await sleep(15000);
+    }
+    log("deploy status unknown after 10 minutes; trying anyway");
+}
+
 function prune() {
     if (!fs.existsSync(SOCIAL_DIR)) return;
     for (const f of fs.readdirSync(SOCIAL_DIR)) {
@@ -97,7 +117,8 @@ async function instagramPost(igId, post, mediaUrl) {
     const fields = post.format === "reel"
         ? { media_type: "REELS", video_url: mediaUrl, caption: post.instagram, share_to_feed: "true" }
         : { image_url: mediaUrl, caption: post.instagram };
-    for (let attempt = 1; attempt <= 24; attempt++) {
+    let processingErrors = 0;
+    for (let attempt = 1; attempt <= 12; attempt++) {
         let container;
         try {
             container = graph("POST", `${igId}/media`, fields).id;
@@ -112,6 +133,7 @@ async function instagramPost(igId, post, mediaUrl) {
             if (st.status_code === "FINISHED") return graph("POST", `${igId}/media_publish`, { creation_id: container }).id;
             if (st.status_code === "ERROR" || st.status_code === "EXPIRED") {
                 log(`Instagram processing failed: ${st.status}`);
+                if (++processingErrors >= 3) throw new Error(`Instagram rejected the media: ${st.status}`);
                 break;
             }
             await sleep(post.format === "reel" ? 10000 : 3000);
@@ -137,7 +159,8 @@ function facebookPost(pageId, post, file, mediaUrl) {
     const post = planPost({ date: today, history, type: args.type, format: args.format });
     if (!post) throw new Error("No post could be built from the data today");
     const ext = post.format === "reel" ? "mp4" : "jpg";
-    const file = path.join(SOCIAL_DIR, `${today}-${post.type}.${ext}`);
+    // A unique name per render, so Meta never fetches a cached older copy.
+    const file = path.join(SOCIAL_DIR, `${today}-${post.type}-${Date.now().toString(36)}.${ext}`);
     const mediaUrl = `${SITE}/social/${path.basename(file)}`;
 
     log(`${today}: ${post.type} (${post.key}) as ${post.format}`);
@@ -158,6 +181,7 @@ function facebookPost(pageId, post, file, mediaUrl) {
     prune();
     publishToSite(`Social media for ${today} (${post.type} ${post.format})`);
     log(`published ${mediaUrl}; waiting for the deploy`);
+    await waitForDeploy();
 
     const entry = { date: today, type: post.type, key: post.key, format: post.format, file: path.basename(file), status: "posted" };
     const errors = [];
