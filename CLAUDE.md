@@ -277,6 +277,16 @@ chart. Fixing a beer's brewery changes its key, so `beerKeys()` also checks the
 old first-word / first-two-words brewery keys (ticks saved before Dec 2026). Leaderboard shows top 10 of each; if the signed-in user is outside the
 top 10 hunters, an 11th "your position" tile is appended.
 
+**Database access for Claude:** the claude.ai Supabase connector is tied to a
+different Supabase organisation (Katie's other project uses it; don't ask her to
+reconnect it). Instead, a Supabase personal access token (account
+info@mybeerfinder.co.uk, which only holds this project) is a network secret for
+`api.supabase.com` on the Beer-Finder-Github cloud environment. Run SQL with
+`curl -s -X POST https://api.supabase.com/v1/projects/xbjsmbnpcdtohutsofvg/database/query -H "Content-Type: application/json" -d '{"query":"…","read_only":true}'`
+(drop `read_only` only for an agreed change). The environment also allows
+`xbjsmbnpcdtohutsofvg.supabase.co`, so the site's public RPCs can be called with
+the publishable key from `auth.js`.
+
 Katie-side setup (not code): Supabase Auth Site URL `https://mybeerfinder.co.uk`
 + redirect `https://mybeerfinder.co.uk/**`; Google provider configured. The
 Google consent screen shows the `…supabase.co` domain on the free tier (that's
