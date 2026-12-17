@@ -29,9 +29,9 @@
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261217c">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261217c">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261217c">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261218a">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261218a">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261218a">
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website">
@@ -50,7 +50,7 @@
     <meta name="twitter:image" content="https://mybeerfinder.co.uk/logo.png">
     <meta name="twitter:image:alt" content="MyBeerFinder logo">
 
-    <link rel="stylesheet" href="style.css?v=20261217c">
+    <link rel="stylesheet" href="style.css?v=20261218a">
 
     <!-- Structured data (helps Google understand the site) -->
     <script type="application/ld+json">
@@ -112,8 +112,8 @@
 
         <div class="nav-left">
             <a class="nav-brand" href="/" data-view="welcome">
-                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261217c" alt="" width="36" height="36" aria-hidden="true">
-                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261217c" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261218a" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261218a" alt="" width="36" height="36" aria-hidden="true">
                 <span class="brand-word">My<span class="brand-word-accent">Beer</span>Finder</span>
             </a>
         </div>
@@ -711,8 +711,8 @@
 
     <footer class="footer">
         <div class="footer-brand">
-            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261217c" alt="" width="44" height="44" aria-hidden="true">
-            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261217c" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261218a" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261218a" alt="" width="44" height="44" aria-hidden="true">
             <span class="footer-brand-text">
                 <span class="footer-word">My<span class="brand-word-accent">Beer</span>Finder</span>
                 <span class="footer-tagline">Craft beer, decoded by its hops.</span>
@@ -775,12 +775,13 @@
 
     <!-- ?v= is a cache-buster: bump it whenever these files change so
          returning visitors never get a stale JS/CSS mix. -->
-    <script src="beerlogic.js?v=20261217c"></script>
-    <script src="script.js?v=20261217c"></script>
-    <script src="ads.js?v=20261217c"></script>
+    <script src="beerlogic.js?v=20261218a"></script>
+    <script src="script.js?v=20261218a"></script>
+    <script src="ads.js?v=20261218a"></script>
     <!-- User accounts (Supabase) -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="auth.js?v=20261217c"></script>
+    <!-- Pinned version; if jsDelivr is blocked or down, fall back to unpkg (auth.js waits for it). -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';document.head.appendChild(s)"></script>
+    <script src="auth.js?v=20261218a"></script>
 
 </body>
 </html>

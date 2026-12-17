@@ -12,6 +12,7 @@ const SB_URL = "https://xbjsmbnpcdtohutsofvg.supabase.co";
 const SB_KEY = "sb_publishable_2aRwmfSIeXzkDggu5x09qw_i_j4rT4s";
 
 let sb = null;
+let sbFailed = false;   // the Supabase library never loaded
 let authUser = null;        // the logged-in auth user (has .email)
 let profile = null;         // { id, username }
 let hadKeys = new Set();    // beer_key values this user has ticked
@@ -40,12 +41,18 @@ function beerKeys(beer) {
     return keys;
 }
 
-function initAuth() {
+// The Supabase library may arrive late (slow network, or the backup CDN in
+// index.html), so wait up to ~10s for it rather than giving up at once.
+function initAuth(tries = 0) {
     if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        if (tries < 40) { setTimeout(() => initAuth(tries + 1), 250); return; }
         console.warn("Supabase client not loaded, accounts disabled.");
+        sbFailed = true;
+        if (currentView() === "leaderboard") renderLeaderboard();
         return;
     }
     sb = window.supabase.createClient(SB_URL, SB_KEY);
+    if (currentView() === "leaderboard") renderLeaderboard();
 
     sb.auth.onAuthStateChange((_event, session) => {
         authUser = session ? session.user : null;
@@ -230,19 +237,24 @@ function recommendBeers(limit) {
 
 // ---- Leaderboard ----------------------------------------------
 
-async function fetchLeaderboard() {
-    if (!sb) return [];
-    const { data, error } = await sb.rpc("leaderboard", { lim: 100 });
-    if (error) { console.warn("leaderboard error", error.message); return []; }
-    return data || [];
+// Returns the rows, or null if it couldn't load (after one retry), so a
+// failure shows "couldn't load" rather than a misleading empty board.
+async function rpcWithRetry(name, args) {
+    if (!sb) return null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+            const { data, error } = await sb.rpc(name, args);
+            if (!error) return data || [];
+            console.warn(name + " error", error.message);
+        } catch (e) {
+            console.warn(name + " error", e && e.message);
+        }
+        if (attempt === 0) await new Promise(r => setTimeout(r, 1500));
+    }
+    return null;
 }
-
-async function fetchPopularBeers() {
-    if (!sb) return [];
-    const { data, error } = await sb.rpc("popular_beers", { lim: 40 });
-    if (error) { console.warn("popular_beers error", error.message); return []; }
-    return data || [];
-}
+const fetchLeaderboard = () => rpcWithRetry("leaderboard", { lim: 100 });
+const fetchPopularBeers = () => rpcWithRetry("popular_beers", { lim: 40 });
 
 async function fetchUserCount() {
     if (!sb) return null;
@@ -321,6 +333,11 @@ async function renderLeaderboard() {
     const el = document.getElementById("leaderboard-body");
     if (!el) return;
     el.innerHTML = `<p class="muted">Loading…</p>`;
+    if (!sb) {
+        // Still waiting for the library (initAuth re-renders once it's ready).
+        if (sbFailed) el.innerHTML = loadFailedHtml();
+        return;
+    }
 
     // Map every beer currently on the site by its stable key, so a beer that's
     // been delisted simply drops out of the chart and the rest move up.
@@ -330,6 +347,7 @@ async function renderLeaderboard() {
     (allBeers || []).forEach(b => { byKey[beerKey(b)] = b; });
 
     const [popularRaw, users] = await Promise.all([fetchPopularBeers(), fetchLeaderboard()]);
+    if (users === null) { el.innerHTML = loadFailedHtml(); return; }
     // A beer ticked under both an old and a new key gets one row, ticks summed.
     const merged = new Map();
     (popularRaw || []).forEach(r => {
@@ -390,9 +408,15 @@ async function renderLeaderboard() {
             : `<p class="muted">No beers ticked yet, be the first! Open a beer and tap "I liked this".</p>`}`;
 }
 
+function loadFailedHtml() {
+    return `<h2>🏆 Top beer hunters</h2>
+        <p class="muted">We couldn't load the leaderboard just now. Check your connection (or any content blocker) and try again.</p>
+        <p><button class="primary-btn" type="button" onclick="${sb ? "renderLeaderboard()" : "location.reload()"}">Try again</button></p>`;
+}
+
 // Boot once the page + Supabase client are ready.
 if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initAuth);
+    document.addEventListener("DOMContentLoaded", () => initAuth());
 } else {
     initAuth();
 }
