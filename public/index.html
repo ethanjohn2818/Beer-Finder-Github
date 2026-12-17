@@ -29,9 +29,9 @@
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261215c">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261215c">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261215c">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261217a">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261217a">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261217a">
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website">
@@ -50,7 +50,7 @@
     <meta name="twitter:image" content="https://mybeerfinder.co.uk/logo.png">
     <meta name="twitter:image:alt" content="MyBeerFinder logo">
 
-    <link rel="stylesheet" href="style.css?v=20261215c">
+    <link rel="stylesheet" href="style.css?v=20261217a">
 
     <!-- Structured data (helps Google understand the site) -->
     <script type="application/ld+json">
@@ -112,19 +112,32 @@
 
         <div class="nav-left">
             <a class="nav-brand" href="/" data-view="welcome">
-                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261215c" alt="" width="36" height="36" aria-hidden="true">
-                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261215c" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261217a" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261217a" alt="" width="36" height="36" aria-hidden="true">
                 <span class="brand-word">My<span class="brand-word-accent">Beer</span>Finder</span>
             </a>
-            <a class="nav-btn nav-search-btn" href="/search" data-view="search">🔎 Search Beer</a>
         </div>
 
-        <button class="nav-toggle" id="navToggle" aria-label="Open menu"
-                aria-expanded="false" aria-controls="navMenu">
-            <span class="nav-toggle-bar"></span>
-            <span class="nav-toggle-bar"></span>
-            <span class="nav-toggle-bar"></span>
-        </button>
+        <!-- Hotbar: the main sections, always visible (a swipeable chip row on
+             phones). The burger menu below still has everything. -->
+        <nav class="hotbar" aria-label="Main sections">
+            <a class="hot-link" href="/search" data-view="search">Find beers</a>
+            <a class="hot-link" href="/find" data-view="find">Flavour</a>
+            <a class="hot-link" href="/hops" data-view="hops">Hops</a>
+            <a class="hot-link" href="/deals/">Deals</a>
+            <a class="hot-link" href="/gifts/">Gifts</a>
+            <a class="hot-link" href="/blog">Blog</a>
+        </nav>
+
+        <div class="nav-right">
+            <a class="hot-signin" href="/account" data-view="account"><span aria-hidden="true">👤</span> <span id="hotbar-account-label">Sign in</span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Open menu"
+                    aria-expanded="false" aria-controls="navMenu">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+        </div>
 
         <nav class="nav-links" id="navMenu">
             <div class="nav-group">
@@ -163,61 +176,67 @@
         <!-- WELCOME VIEW (home) -->
         <section id="welcome-view" class="view">
 
-            <div class="welcome hero-welcome">
-                <div class="hero-box">
-                    <h1 class="welcome-title">Find and compare craft beer at UK supermarkets</h1>
-                    <p class="welcome-lede">The free craft beer finder: compare prices at Tesco, Sainsbury's, Asda and Morrisons, see the hops in every can, and find beers by flavour.</p>
-
-                    <button type="button" class="hero-cta" onclick="navigate('search')">Find Beers</button>
-
-                    <!-- Decorative emoji, shown while hovering "Find Beers" or "Find By
-                         Flavour" below. Kept as siblings of those buttons rather than
-                         nested inside, since the buttons' own :hover transform would
-                         otherwise become the containing block for these position:fixed
-                         layers (sibling-selector CSS picks them up instead). -->
-                    <div class="emoji-decor emoji-decor-beer" aria-hidden="true">
-                        <span class="e1">🍺</span>
-                        <span class="e2">🍻</span>
-                        <span class="e3">🌾</span>
-                        <span class="e4">🍯</span>
-                        <span class="e5">🥨</span>
-                        <span class="e6">🧀</span>
-                        <span class="e7">🥜</span>
-                        <span class="e8">🌭</span>
-                        <span class="e9">🍺</span>
-                        <span class="e10">🍻</span>
-                        <span class="e11">🌾</span>
-                        <span class="e12">🍯</span>
-                        <span class="e13">🥨</span>
-                        <span class="e14">🧀</span>
-                        <span class="e15">🥜</span>
-                        <span class="e16">🌭</span>
-                    </div>
-
-                    <div class="hero-secondary">
-                        <button type="button" class="qa-btn" onclick="navigate('find')">✨ Find By Flavour</button>
-                        <button type="button" class="qa-btn" onclick="navigate('account')">👤 Sign In</button>
-                        <div class="emoji-decor emoji-decor-flavour" aria-hidden="true">
-                            <span class="e1">🍑</span>
-                            <span class="e2">🍋</span>
-                            <span class="e3">🥭</span>
-                            <span class="e4">🌿</span>
-                            <span class="e5">🍊</span>
-                            <span class="e6">🍇</span>
-                            <span class="e7">🍍</span>
-                            <span class="e8">🌲</span>
-                            <span class="e9">🍑</span>
-                            <span class="e10">🍋</span>
-                            <span class="e11">🥭</span>
-                            <span class="e12">🌿</span>
-                            <span class="e13">🍊</span>
-                            <span class="e14">🍇</span>
-                            <span class="e15">🍍</span>
-                            <span class="e16">🌲</span>
-                        </div>
-                    </div>
-                </div>
+            <!-- Home hero: what the site is (for visitors arriving from Google),
+                 a search box, and live figures filled in by renderHomeStats(). -->
+            <div class="home-hero">
+                <p class="home-kicker">Tesco · Sainsbury's · Asda · Morrisons</p>
+                <h1 class="welcome-title">Find and compare craft beer at UK supermarkets</h1>
+                <p class="welcome-lede">MyBeerFinder is a free tool that helps you discover craft beer by what it actually tastes like, then shows you where to buy it cheapest. Every beer comes decoded: its hops, the flavours they bring, and a price comparison across the shops that stock it.</p>
+                <form class="home-search" role="search" onsubmit="return homeSearch(event)">
+                    <input id="homeSearchInput" type="search" placeholder="Search a beer, brewery or hop" aria-label="Search for a beer, brewery or hop" autocomplete="off">
+                    <button type="submit">Search</button>
+                </form>
+                <p class="home-try">Try:
+                    <button type="button" class="home-chip" onclick="homeSearchFor('Citra')">Citra</button>
+                    <button type="button" class="home-chip" onclick="homeSearchFor('BrewDog')">BrewDog</button>
+                    <button type="button" class="home-chip" onclick="homeSearchFor('Hazy IPA')">Hazy IPA</button>
+                    <button type="button" class="home-chip" onclick="homeSearchFor('Stout')">Stout</button>
+                </p>
+                <ul class="home-stats" id="home-stats" aria-label="What we track"></ul>
             </div>
+
+            <!-- The main things you can do, as large panels. -->
+            <div class="home-panels">
+                <a class="panel panel-big panel-search" href="/search" data-view="search">
+                    <span class="panel-icon" aria-hidden="true">🔎</span>
+                    <h2>Find beers</h2>
+                    <p>Search every craft beer in the supermarkets by name, brewery or hop, and see which shop sells it cheapest.</p>
+                    <span class="panel-cta">Start searching ›</span>
+                </a>
+                <a class="panel panel-big panel-flavour" href="/find" data-view="find">
+                    <span class="panel-icon" aria-hidden="true">✨</span>
+                    <h2>Find by flavour</h2>
+                    <p>Pick the flavours you love, citrus, tropical, chocolate, pine, and we'll match you to beers you can buy this week.</p>
+                    <span class="panel-cta">Choose your flavours ›</span>
+                </a>
+                <a class="panel" href="/deals/">
+                    <span class="panel-icon" aria-hidden="true">💸</span>
+                    <h3>Deals this week</h3>
+                    <p id="panel-deals-text">Price cuts, Clubcard and Nectar prices and multibuys.</p>
+                </a>
+                <a class="panel" href="/hops" data-view="hops">
+                    <span class="panel-icon" aria-hidden="true">🌿</span>
+                    <h3>Hop guide</h3>
+                    <p>What Citra, Mosaic and the rest taste like, and the beers that use them.</p>
+                </a>
+                <a class="panel" href="/gifts/">
+                    <span class="panel-icon" aria-hidden="true">🎁</span>
+                    <h3>Gifts</h3>
+                    <p>Hand-picked gifts for every beer lover.</p>
+                </a>
+                <a class="panel" href="/account" data-view="account">
+                    <span class="panel-icon" aria-hidden="true">🏆</span>
+                    <h3>Sign in &amp; leaderboard</h3>
+                    <p>Tick off the beers you've tried and climb the beer hunter leaderboard.</p>
+                </a>
+            </div>
+
+            <!-- How it works, in three steps. -->
+            <ol class="home-steps">
+                <li><span class="step-num">1</span><h3>Search or pick flavours</h3><p>Look up a beer you know, or tell us what you like the taste of.</p></li>
+                <li><span class="step-num">2</span><h3>See it decoded</h3><p>Hops, flavours, style and strength in plain English.</p></li>
+                <li><span class="step-num">3</span><h3>Buy it cheapest</h3><p>Prices, deals and price per litre at four supermarkets.</p></li>
+            </ol>
 
             <!-- Seasonal campaign banner. Filled from data/campaign.json by
                  script.js (renderCampaign); stays hidden when no campaign is live. -->
@@ -246,7 +265,7 @@
             <div class="welcome">
                 <section class="view-article">
                     <h2>Find the craft beer you'll love, and where to buy it</h2>
-                    <p>MyBeerFinder is a free tool that helps you discover craft beer by what it actually tastes like, then shows you where to buy it cheapest across the UK's biggest supermarkets, Tesco, Morrisons, Sainsbury's and Asda. Search by hop, brewery, beer name or flavour, and every beer we list comes decoded: its hops, the flavours those hops bring, its style and strength, possible allergens, and a price comparison across the shops that stock it.</p>
+                    <p>We track the craft beer on sale at the UK's biggest supermarkets, Tesco, Morrisons, Sainsbury's and Asda, and check the prices regularly. Search by hop, brewery, beer name or flavour, and every beer we list shows its hops, the flavours those hops bring, its style and strength, possible allergens, and what it costs at each shop that stocks it.</p>
                     <p>The idea is simple. Craft beer cans are covered in names most people don't recognise, Citra, Mosaic, Neck Oil, NEIPA, and it's hard to know what you're buying until you've opened it. We translate all of that into plain language so you can shop with confidence, whether you're a curious newcomer or a seasoned hophead chasing your next favourite.</p>
                     <h2>Browse craft beer</h2>
                     <ul class="browse-links">
@@ -699,8 +718,8 @@
 
     <footer class="footer">
         <div class="footer-brand">
-            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261215c" alt="" width="44" height="44" aria-hidden="true">
-            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261215c" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261217a" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261217a" alt="" width="44" height="44" aria-hidden="true">
             <span class="footer-brand-text">
                 <span class="footer-word">My<span class="brand-word-accent">Beer</span>Finder</span>
                 <span class="footer-tagline">Craft beer, decoded by its hops.</span>
@@ -763,12 +782,12 @@
 
     <!-- ?v= is a cache-buster: bump it whenever these files change so
          returning visitors never get a stale JS/CSS mix. -->
-    <script src="beerlogic.js?v=20261215c"></script>
-    <script src="script.js?v=20261215c"></script>
-    <script src="ads.js?v=20261215c"></script>
+    <script src="beerlogic.js?v=20261217a"></script>
+    <script src="script.js?v=20261217a"></script>
+    <script src="ads.js?v=20261217a"></script>
     <!-- User accounts (Supabase) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="auth.js?v=20261215c"></script>
+    <script src="auth.js?v=20261217a"></script>
 
 </body>
 </html>

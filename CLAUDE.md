@@ -149,8 +149,17 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
 
 - `index.html` — single page; sections are "views" toggled by `script.js`
   (Search, beer detail, Find-by-flavour, Hops, Brewery, seasonal Campaign,
-  About, Contact, Account, Leaderboard). Burger menu on the right;
-  Search Beer button top-left.
+  About, Contact, Account, Leaderboard). Header: brand left, a "hotbar"
+  of quick links (Find beers, Flavour, Hops, Deals, Gifts, Blog; a
+  scrollable chip row on phones), a Sign in pill (label set by `auth.js`)
+  and the burger menu on the right. The same hotbar + Sign in is in the
+  blog/privacy/terms headers and `blog/_TEMPLATE` (so generated pages get
+  it too; `buildPages.js` sets the active link). Home view: hero with the
+  intro paragraph, a search box + "Try:" chips, live stats
+  (`renderHomeStats`), two big panels (Find beers, Find by flavour), four
+  smaller ones (Deals, Hop guide, Gifts, Sign in), a 3-step "how it
+  works", then the campaign banner, favourites slideshow and the
+  editorial copy.
 - `script.js` — search/filter/sort, beer cards (shop + pack-size toggles,
   cheapest highlight), the **compare** feature (up to 4 beers), History-API
   routing (`VIEW_PATHS`/`PATH_VIEWS`; `_redirects` rewrites the real URLs

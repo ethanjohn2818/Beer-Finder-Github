@@ -232,52 +232,6 @@ main {
     display: none;
 }
 
-/* Decorative floating emoji, shown only while hovering "Find Beers" or
-   "Find By Flavour" in the hero. Fixed to the viewport and kept in the
-   gutter outside the 1100px content column, well below every real UI
-   layer (z-index: 0), so they never sit over content or controls. Hidden
-   below 1400px, where that gutter gets too narrow to hold them clear of
-   the page (also where hover isn't a real input anyway). */
-.emoji-decor {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    display: none;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease;
-}
-.emoji-decor span {
-    position: absolute;
-    line-height: 1;
-    user-select: none;
-    opacity: 0.32;
-}
-@media (min-width: 1400px) {
-    .emoji-decor { display: block; }
-    .hero-box > .hero-cta:hover ~ .emoji-decor-beer,
-    .hero-secondary > .qa-btn:first-child:hover ~ .emoji-decor-flavour {
-        opacity: 1;
-        visibility: visible;
-    }
-}
-.emoji-decor .e1  { top: 5%;  left: 2vw;    font-size: 2rem;   transform: rotate(-8deg); }
-.emoji-decor .e2  { top: 11%; right: 2.5vw; font-size: 1.7rem; transform: rotate(9deg); }
-.emoji-decor .e3  { top: 17%; left: 4vw;    font-size: 2.3rem; transform: rotate(5deg); }
-.emoji-decor .e4  { top: 23%; right: 3vw;   font-size: 1.9rem; transform: rotate(-7deg); }
-.emoji-decor .e5  { top: 29%; left: 2.5vw;  font-size: 1.6rem; transform: rotate(11deg); }
-.emoji-decor .e6  { top: 35%; right: 4.5vw; font-size: 2.5rem; transform: rotate(-4deg); }
-.emoji-decor .e7  { top: 41%; left: 3.5vw;  font-size: 1.8rem; transform: rotate(6deg); }
-.emoji-decor .e8  { top: 47%; right: 2vw;   font-size: 2.1rem; transform: rotate(-10deg); }
-.emoji-decor .e9  { top: 53%; left: 2vw;    font-size: 1.7rem; transform: rotate(8deg); }
-.emoji-decor .e10 { top: 59%; right: 3.5vw; font-size: 2.4rem; transform: rotate(-5deg); }
-.emoji-decor .e11 { top: 65%; left: 4.5vw;  font-size: 1.9rem; transform: rotate(4deg); }
-.emoji-decor .e12 { top: 71%; right: 2.5vw; font-size: 1.6rem; transform: rotate(-9deg); }
-.emoji-decor .e13 { top: 77%; left: 3vw;    font-size: 2.2rem; transform: rotate(7deg); }
-.emoji-decor .e14 { top: 83%; right: 2vw;   font-size: 1.8rem; transform: rotate(-6deg); }
-.emoji-decor .e15 { top: 89%; left: 2.5vw;  font-size: 2rem;   transform: rotate(10deg); }
-.emoji-decor .e16 { top: 95%; right: 4vw;   font-size: 1.7rem; transform: rotate(-8deg); }
 
 .view-intro {
     color: var(--muted);
@@ -309,7 +263,7 @@ main {
    Homepage beer slideshow (4 cards visible, one step at a time)
 --------------------------------------------------------------- */
 .beer-slideshow { margin-bottom: 44px; }
-.slideshow-title { text-align: center; margin: 0 0 16px; font-size: 1.4rem; }
+.slideshow-title { text-align: center; margin: 28px 0 16px; font-size: 1.4rem; }
 .slideshow-row { display: flex; align-items: center; gap: 10px; }
 .slideshow-viewport { flex: 1; overflow: hidden; }
 .slideshow-track {
@@ -370,53 +324,194 @@ main {
 
 
 /* ---------------------------------------------------------------
-   Welcome page (home) — search-first hero + editorial content below
+   Welcome page (home): hero with search, big panels, how-it-works,
+   then campaign, favourites and the explanatory text.
 --------------------------------------------------------------- */
 .welcome { max-width: 860px; margin: 0 auto; text-align: center; }
-.welcome-title { font-size: clamp(2.2rem, 1.2rem + 3.6vw, 3.6rem); line-height: 1.08; margin: 8px 0 14px; }
+.home-hero {
+    text-align: center;
+    padding: 44px 40px 36px;
+    border-radius: 24px;
+    background:
+        radial-gradient(120% 90% at 0% 0%, rgba(240, 140, 27, 0.16), transparent 60%),
+        radial-gradient(120% 90% at 100% 100%, rgba(248, 204, 158, 0.55), transparent 60%),
+        var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+.home-kicker {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--amber-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+.welcome-title { font-size: clamp(2.1rem, 1.2rem + 3.4vw, 3.5rem); line-height: 1.08; margin: 0 auto 16px; max-width: 18ch; }
 .welcome-lede {
     color: var(--muted);
-    font-size: 1.1rem;
-    max-width: 56ch;
-    margin: 0 auto 36px;
-    line-height: 1.6;
+    font-size: 1.08rem;
+    max-width: 62ch;
+    margin: 0 auto 26px;
+    line-height: 1.65;
 }
-/* Homepage hero: "Find Beers" is the one dominant call to action,
-   everything else (find-by-flavour, sign in) is a smaller pill underneath. */
-.hero-welcome { padding-bottom: 8px; }
-/* Same card look as a beer listing (.beer-card/.slide-card): white
-   background, pale-ale border, soft shadow — one box behind the
-   headline, subhead and all three buttons. */
-.hero-box {
+.home-search {
+    display: flex;
+    gap: 8px;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 7px;
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: var(--shadow-sm);
-    padding: 48px 40px;
+    border: 2px solid var(--amber);
+    border-radius: 999px;
+    box-shadow: var(--shadow-md);
 }
-.hero-cta {
-    padding: 20px 48px;
+.home-search input {
+    flex: 1;
+    min-width: 0;
     border: none;
-    border-radius: 14px;
-    background: var(--amber);
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.05rem;
+    padding: 10px 16px;
+}
+.home-search button {
+    border: none;
+    border-radius: 999px;
+    padding: 12px 26px;
+    background: var(--amber-dark);
     color: #fff;
-    font-family: inherit;
-    font-size: 1.2rem;
+    font: inherit;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: var(--shadow-md), 0 0 0 8px rgba(240, 140, 27, 0.08);
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    transition: background 0.15s ease;
 }
-.hero-cta:hover {
-    background: var(--amber-dark);
-    transform: translateY(-2px);
+.home-search button:hover { background: #8a4608; }
+.home-search:focus-within { box-shadow: var(--shadow-md), 0 0 0 5px rgba(240, 140, 27, 0.2); }
+.home-try { margin: 14px 0 0; color: var(--muted); font-size: 0.9rem; }
+.home-chip {
+    margin: 3px 2px;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
 }
-.hero-secondary {
+.home-chip:hover { border-color: var(--amber); }
+.home-stats {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 20px;
+    justify-content: center;
+    gap: 8px 26px;
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+.home-stats:empty { display: none; }
+.home-stats strong { color: var(--ink); font-size: 1.15rem; }
+
+/* Big panels: the two main actions, then four smaller ones */
+.home-panels {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 22px 0 0;
+}
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px;
+    border-radius: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.panel:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--amber); }
+.panel h2, .panel h3 { margin: 0; }
+.panel h3 { font-size: 1.05rem; }
+.panel p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.panel-icon { font-size: 1.7rem; line-height: 1; }
+.panel-big { grid-column: span 2; min-height: 220px; padding: 30px; justify-content: flex-end; border: none; }
+.panel-big h2 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem); }
+.panel-big p { color: rgba(255, 255, 255, 0.92); font-size: 1rem; max-width: 40ch; }
+.panel-big .panel-icon { font-size: 2.4rem; margin-bottom: auto; }
+.panel-cta {
+    align-self: flex-start;
+    margin-top: 12px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.95);
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+.panel-search { background: linear-gradient(135deg, #a8560a 0%, #7a3d06 100%); color: #fff; }
+.panel-search .panel-cta { color: #7a3d06; }
+.panel-flavour { background: linear-gradient(135deg, #3a3c4c 0%, #23242e 100%); color: #fff; }
+.panel-flavour .panel-cta { color: #23242e; }
+.panel-big:hover { box-shadow: var(--shadow-lg); }
+
+/* How it works */
+.home-steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 22px 0 6px;
+    padding: 0;
+    text-align: left;
+}
+.home-steps li {
+    position: relative;
+    padding: 20px 20px 18px 64px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+.home-steps h3 { margin: 0 0 4px; font-size: 1rem; }
+.home-steps p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.step-num {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--amber-dark);
+    color: #fff;
+    font-weight: 800;
+}
+#welcome-view .campaign-banner { margin-top: 22px; }
+
+@media (max-width: 900px) {
+    .home-panels { grid-template-columns: repeat(2, 1fr); }
+    .panel-big { grid-column: span 2; min-height: 180px; }
+}
+@media (max-width: 640px) {
+    .home-hero { padding: 28px 18px 24px; border-radius: 20px; }
+    .welcome-lede { font-size: 1rem; }
+    .home-search button { padding: 12px 18px; }
+    .home-panels { gap: 12px; }
+    .panel { padding: 16px; border-radius: 16px; }
+    .panel-big { padding: 22px; min-height: 0; }
+    .panel-big .panel-icon { margin-bottom: 6px; }
+    .home-steps { grid-template-columns: 1fr; gap: 10px; }
 }
 
 .welcome .view-article { text-align: left; }
@@ -1532,18 +1627,68 @@ html[data-theme="dark"] .allergen-tag {
 
 
 /* ---------------------------------------------------------------
-   Nav left group + Search Beer button
+   Header: brand | hotbar (main sections) | sign in + burger.
+   Also used on the static pages (blog, beer pages), minus the burger.
 --------------------------------------------------------------- */
-.nav-left {
-    display: flex;
+.nav-left { display: flex; align-items: center; gap: 14px; }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.hotbar { display: flex; align-items: center; gap: 2px; margin: 0 16px; }
+.hot-link {
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.93rem;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.hot-link:hover { background: var(--bg); color: var(--amber-dark); }
+.hot-link.active { background: var(--amber-dark); color: #fff; }
+.hot-signin {
+    display: inline-flex;
     align-items: center;
-    gap: 14px;
+    gap: 6px;
+    max-width: 190px;
+    padding: 8px 16px;
+    border: 2px solid var(--amber);
+    border-radius: 999px;
+    color: var(--amber-dark);
+    font-weight: 700;
+    font-size: 0.93rem;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background 0.15s ease, color 0.15s ease;
 }
-.nav-search-btn {
-    background: var(--amber);
-    color: #fff;
+.hot-signin:hover, .hot-signin.active { background: var(--amber-dark); border-color: var(--amber-dark); color: #fff; }
+html[data-theme="dark"] .hot-link:hover { background: rgba(240, 140, 27, 0.16); color: var(--amber); }
+html[data-theme="dark"] .hot-signin { color: var(--amber); }
+html[data-theme="dark"] .hot-signin:hover { color: #fff; }
+
+@media (max-width: 1020px) {
+    .nav { flex-wrap: wrap; row-gap: 10px; padding: 12px 18px; }
+    .hotbar {
+        order: 3;
+        width: calc(100% + 36px);
+        margin: 0 -18px;
+        padding: 0 18px 2px;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .hotbar::-webkit-scrollbar { display: none; }
+    .hot-link { background: #f3f4f6; font-size: 0.88rem; padding: 7px 14px; }
+    html[data-theme="dark"] .hot-link { background: #3a3c49; }
 }
-.nav-search-btn:hover { background: var(--amber-dark); color: #fff; }
+@media (max-width: 420px) {
+    .nav-brand { font-size: 1.2rem; gap: 7px; }
+    .brand-icon { width: 30px; height: 30px; }
+    .hot-signin { padding: 7px 12px; max-width: 130px; }
+    .nav-toggle { width: 42px; height: 42px; padding: 11px; }
+}
 
 
 /* ---------------------------------------------------------------

@@ -120,7 +120,8 @@ function page({ url, title, description, robots = "index, follow", body, jsonld,
         .replace(/<meta property="og:url" content="[^"]*">/, () => `<meta property="og:url" content="${SITE}${url}">`)
         .replace(/<meta property="og:type" content="[^"]*">/, () => `<meta property="og:type" content="${ogType}">`)
         .replace(/ {4}<!-- This is the TEMPLATE[\s\S]*?-->\n {4}<meta name="robots" content="[^"]*">/, () => `    <meta name="robots" content="${robots}">`)
-        .replace(/<a class="nav-btn" href="\/blog">[^<]*<\/a>/, () => `<a class="nav-btn" href="/search">🔎 Search beers</a>`);
+        .replace(/<a class="hot-link active" href="\/blog" aria-current="page">Blog<\/a>/, () => `<a class="hot-link" href="/blog">Blog</a>`)
+        .replace(/<a class="hot-link" href="\/(deals|gifts)\/">/g, (m, d) => url === `/${d}/` ? `<a class="hot-link active" href="/${d}/" aria-current="page">` : m);
     if (jsonld) {
         const json = JSON.stringify({ "@context": "https://schema.org", "@graph": jsonld }, null, 1).replace(/</g, "\\u003c");
         s = s.replace("</head>", () => `    <script type="application/ld+json">\n${json}\n    </script>\n</head>`);

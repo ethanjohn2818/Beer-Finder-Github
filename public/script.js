@@ -173,7 +173,7 @@ function showView(name) {
     const target = document.getElementById(name + "-view");
     if (target) target.classList.remove("hidden");
 
-    document.querySelectorAll(".nav-btn").forEach(btn => {
+    document.querySelectorAll(".nav-btn, .hot-link").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.view === name);
     });
 
@@ -320,6 +320,7 @@ async function loadBeerData() {
             .catch(() => null);
         pickSlideshowBeers();
         renderSlideshowCards();
+        renderHomeStats();
 
         // Don't preload the whole catalogue, show a prompt and let the user
         // choose what to load (search, Show All Beers, etc.).
@@ -447,6 +448,42 @@ function scrollToResults() {
 
 function escapeHtml(text) {
     return String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// ---- Home page: search box and live figures ----
+function homeSearchFor(q) {
+    const input = document.getElementById("hopInput");
+    if (input) input.value = q || "";
+    navigate("search");
+    if (q) searchBeers();
+    return false;
+}
+function homeSearch(event) {
+    if (event) event.preventDefault();
+    const box = document.getElementById("homeSearchInput");
+    return homeSearchFor(box ? box.value.trim() : "");
+}
+// "363 beers · 4 supermarkets · 65 hops · Prices checked …", and the deals
+// panel's live count, from the loaded catalogue.
+function renderHomeStats() {
+    const el = document.getElementById("home-stats");
+    if (!el || !allBeers.length) return;
+    const shops = new Set(), hops = new Set();
+    allBeers.forEach(b => {
+        (b.offers || []).forEach(o => shops.add(o.supermarket));
+        (b.hops || []).forEach(h => hops.add(h));
+    });
+    const items = [
+        [allBeers.length, "craft beers"],
+        [shops.size, "supermarkets"],
+        [hops.size, "hops decoded"]
+    ].map(([n, label]) => `<li><strong>${n}</strong> ${label}</li>`);
+    const checked = pricesCheckedText();
+    if (checked) items.push(`<li>${escapeHtml(checked)}</li>`);
+    el.innerHTML = items.join("");
+    const cuts = allBeers.filter(hasPriceCut).length;
+    const deals = document.getElementById("panel-deals-text");
+    if (deals && cuts) deals.textContent = `${cuts} beers with a price cut right now, plus multibuys and loyalty prices.`;
 }
 
 // ---- Deals, value and freshness helpers ----

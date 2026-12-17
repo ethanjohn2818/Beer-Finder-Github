@@ -266,6 +266,8 @@ async function renderUserCount() {
 function updateAccountUI() {
     const label = document.getElementById("account-label");
     if (label) label.textContent = profile ? profile.username : "Account";
+    const hot = document.getElementById("hotbar-account-label");
+    if (hot) hot.textContent = profile ? profile.username : (authUser ? "Account" : "Sign in");
 }
 
 function renderAccount() {
