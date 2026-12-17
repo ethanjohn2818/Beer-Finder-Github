@@ -231,6 +231,33 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
   whenever you change `style.css`/`script.js`/`beerlogic.js`/`auth.js` (it
   appears in several HTML files — bump them all together).
 
+## Daily social posts (Facebook + Instagram)
+
+Facebook Page "My Beer Finder" (id 1550876204771593) and Instagram
+@my_beer_finder (17841437907746845) post automatically every day at 17:43 UK
+time via `npm run social` (scripts/social/). Katie authorised fully automatic
+posting (Dec 2026).
+- `content.js` picks the post from the site data, by weekday: Sun hop image,
+  Mon deals image, Tue beer reel, Wed blog image, Thu hop reel, Fri deals
+  reel, Sat beer image. Deals sit out when prices are over 9 days old (falls
+  back to beer/hop/blog). Facts only from the data; never invented captions.
+- `render.js` makes a 1080x1350 JPEG or a 1080x1920 MP4 reel (Playwright
+  slides + ffmpeg crossfades, SDR bt709, AAC 48 kHz silent track: Instagram
+  rejected an untagged 44.1 kHz version with error 2207076).
+- `post.js` pushes the media to `public/social/` on main (Instagram can only
+  fetch from a public URL), waits for the Cloudflare deploy, posts to
+  Instagram then Facebook, and logs to `social/history.json` (no repeats;
+  skips if today is already posted; prunes media after 21 days).
+  `npm run social -- --dry-run` renders and prints captions only.
+- The Page token is NOT in the repo: it's a network secret for
+  `graph.facebook.com` on the Beer-Finder-Github cloud environment, added by
+  the proxy (so the API is called with curl, not Node fetch). It can post and
+  read, but not edit Page details (no `pages_manage_metadata`).
+- Scheduled task "MyBeerFinder daily social post" fires into session
+  `session_018qLNeufiyQfbg9t9DDYdWf` (same set-up as the weekly refresh).
+- `brand/facebook/` holds the Page's profile picture, cover and bio text;
+  `scripts/socialImage.js` makes one-off branded images.
+
 ## Accounts, recommendations & leaderboard (Supabase)
 
 `public/auth.js` + Supabase project `xbjsmbnpcdtohutsofvg`. Passwordless sign-in
