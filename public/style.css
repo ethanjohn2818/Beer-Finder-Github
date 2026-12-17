@@ -339,17 +339,6 @@ main {
     border: 1px solid var(--border);
     box-shadow: var(--shadow-sm);
 }
-.home-kicker {
-    display: inline-block;
-    margin: 0 0 14px;
-    padding: 5px 14px;
-    border-radius: 999px;
-    background: var(--bg);
-    color: var(--amber-dark);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-}
 .welcome-title { font-size: clamp(2.1rem, 1.2rem + 3.4vw, 3.5rem); line-height: 1.08; margin: 0 auto 16px; max-width: 18ch; }
 .welcome-lede {
     color: var(--muted);
@@ -393,20 +382,6 @@ main {
 }
 .home-search button:hover { background: #8a4608; }
 .home-search:focus-within { box-shadow: var(--shadow-md), 0 0 0 5px rgba(240, 140, 27, 0.2); }
-.home-try { margin: 14px 0 0; color: var(--muted); font-size: 0.9rem; }
-.home-chip {
-    margin: 3px 2px;
-    padding: 5px 12px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--card);
-    color: var(--ink);
-    font: inherit;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-.home-chip:hover { border-color: var(--amber); }
 .home-stats {
     display: flex;
     flex-wrap: wrap;

@@ -155,7 +155,7 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
   and the burger menu on the right. The same hotbar + Sign in is in the
   blog/privacy/terms headers and `blog/_TEMPLATE` (so generated pages get
   it too; `buildPages.js` sets the active link). Home view: hero with the
-  intro paragraph, a search box + "Try:" chips, live stats
+  intro paragraph, a search box, live stats
   (`renderHomeStats`), two big panels (Find beers, Find by flavour), four
   smaller ones (Deals, Hop guide, Gifts, Sign in), a 3-step "how it
   works", then the campaign banner, favourites slideshow and the

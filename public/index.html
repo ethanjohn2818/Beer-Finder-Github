@@ -29,9 +29,9 @@
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261217a">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261217a">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261217a">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261217c">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261217c">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261217c">
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website">
@@ -50,7 +50,7 @@
     <meta name="twitter:image" content="https://mybeerfinder.co.uk/logo.png">
     <meta name="twitter:image:alt" content="MyBeerFinder logo">
 
-    <link rel="stylesheet" href="style.css?v=20261217a">
+    <link rel="stylesheet" href="style.css?v=20261217c">
 
     <!-- Structured data (helps Google understand the site) -->
     <script type="application/ld+json">
@@ -112,8 +112,8 @@
 
         <div class="nav-left">
             <a class="nav-brand" href="/" data-view="welcome">
-                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261217a" alt="" width="36" height="36" aria-hidden="true">
-                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261217a" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261217c" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261217c" alt="" width="36" height="36" aria-hidden="true">
                 <span class="brand-word">My<span class="brand-word-accent">Beer</span>Finder</span>
             </a>
         </div>
@@ -179,19 +179,12 @@
             <!-- Home hero: what the site is (for visitors arriving from Google),
                  a search box, and live figures filled in by renderHomeStats(). -->
             <div class="home-hero">
-                <p class="home-kicker">Tesco · Sainsbury's · Asda · Morrisons</p>
                 <h1 class="welcome-title">Find and compare craft beer at UK supermarkets</h1>
                 <p class="welcome-lede">MyBeerFinder is a free tool that helps you discover craft beer by what it actually tastes like, then shows you where to buy it cheapest. Every beer comes decoded: its hops, the flavours they bring, and a price comparison across the shops that stock it.</p>
                 <form class="home-search" role="search" onsubmit="return homeSearch(event)">
                     <input id="homeSearchInput" type="search" placeholder="Search a beer, brewery or hop" aria-label="Search for a beer, brewery or hop" autocomplete="off">
                     <button type="submit">Search</button>
                 </form>
-                <p class="home-try">Try:
-                    <button type="button" class="home-chip" onclick="homeSearchFor('Citra')">Citra</button>
-                    <button type="button" class="home-chip" onclick="homeSearchFor('BrewDog')">BrewDog</button>
-                    <button type="button" class="home-chip" onclick="homeSearchFor('Hazy IPA')">Hazy IPA</button>
-                    <button type="button" class="home-chip" onclick="homeSearchFor('Stout')">Stout</button>
-                </p>
                 <ul class="home-stats" id="home-stats" aria-label="What we track"></ul>
             </div>
 
@@ -718,8 +711,8 @@
 
     <footer class="footer">
         <div class="footer-brand">
-            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261217a" alt="" width="44" height="44" aria-hidden="true">
-            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261217a" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261217c" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261217c" alt="" width="44" height="44" aria-hidden="true">
             <span class="footer-brand-text">
                 <span class="footer-word">My<span class="brand-word-accent">Beer</span>Finder</span>
                 <span class="footer-tagline">Craft beer, decoded by its hops.</span>
@@ -782,12 +775,12 @@
 
     <!-- ?v= is a cache-buster: bump it whenever these files change so
          returning visitors never get a stale JS/CSS mix. -->
-    <script src="beerlogic.js?v=20261217a"></script>
-    <script src="script.js?v=20261217a"></script>
-    <script src="ads.js?v=20261217a"></script>
+    <script src="beerlogic.js?v=20261217c"></script>
+    <script src="script.js?v=20261217c"></script>
+    <script src="ads.js?v=20261217c"></script>
     <!-- User accounts (Supabase) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="auth.js?v=20261217a"></script>
+    <script src="auth.js?v=20261217c"></script>
 
 </body>
 </html>
