@@ -313,6 +313,10 @@ function dealsPage() {
 }
 
 // ---------- /gifts/ ----------
+// Switched off with "enabled": false in gifts.json (taken down Dec 2026).
+function giftsEnabled() {
+    try { return site.readJson(path.join(PUBLIC, "data", "gifts.json")).enabled !== false; } catch (e) { return false; }
+}
 // Our hand-picked gifts, from public/data/gifts.json. Kept deliberately
 // simple: a short intro and the picks (Katie's call, Dec 2026).
 function giftsPage() {
@@ -413,7 +417,7 @@ function buildPages() {
     for (const [n, list] of byBrewery) { write(`brewery/${brewerySlug(n)}`, breweryPage(n, list)); urls.push([`/brewery/${brewerySlug(n)}/`, "weekly", "0.5"]); }
     write("beers", azPage(byBrewery)); urls.push(["/beers/", "weekly", "0.7"]);
     write("deals", dealsPage()); urls.push(["/deals/", "daily", "0.8"]);
-    write("gifts", giftsPage()); urls.push(["/gifts/", "weekly", "0.7"]);
+    if (giftsEnabled()) { write("gifts", giftsPage()); urls.push(["/gifts/", "weekly", "0.7"]); }
 
     // Sitemap: replace the generated block.
     const file = path.join(PUBLIC, "sitemap.xml");

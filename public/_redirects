@@ -10,8 +10,11 @@
 /seasonal/christmas  /            200
 /christmas  /seasonal/christmas  301
 /partners  /             200
-/gifting   /gifts/       301
-/gift-shop /gifts/       301
+# Gifts page taken down for now (Dec 2026): send its addresses home (302, as it may return).
+/gifts/    /             302
+/gifts     /             302
+/gifting   /             302
+/gift-shop /             302
 /about     /             200
 /contact   /             200
 /account       /             200

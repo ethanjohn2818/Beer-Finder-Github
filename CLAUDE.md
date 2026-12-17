@@ -65,7 +65,8 @@ fill-in feature.
 - `meta.json` — last-updated timestamp + per-shop counts (shown on Contact).
 - `campaign.json` — the seasonal campaign (see below); edited by the weekly
   refresh agents.
-- `gifts.json` — hand-picked gifts for `/gifts/` (see Static pages).
+- `gifts.json` — hand-picked gifts for `/gifts/`. **Switched off** (`"enabled": false`,
+  Dec 2026: not enough traffic yet for Amazon's product API). See Static pages.
 - `favourites.json` — the hand-picked beers shown first (in order) in the home
   page's "A few of our favourites" slideshow; `{brewery, name}` per pick
   (brewery exactly as shown, name = distinctive words). Unstocked picks are
@@ -150,14 +151,14 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
 - `index.html` — single page; sections are "views" toggled by `script.js`
   (Search, beer detail, Find-by-flavour, Hops, Brewery, seasonal Campaign,
   About, Contact, Account, Leaderboard). Header: brand left, a "hotbar"
-  of quick links (Find beers, Flavour, Hops, Deals, Gifts, Blog; a
+  of quick links (Find beers, Flavour, Hops, Deals, Blog; a
   scrollable chip row on phones), a Sign in pill (label set by `auth.js`)
   and the burger menu on the right. The same hotbar + Sign in is in the
   blog/privacy/terms headers and `blog/_TEMPLATE` (so generated pages get
   it too; `buildPages.js` sets the active link). Home view: hero with the
   intro paragraph, a search box, live stats
   (`renderHomeStats`), two big panels (Find beers, Find by flavour), four
-  smaller ones (Deals, Hop guide, Gifts, Sign in), a 3-step "how it
+  smaller ones (Deals, Hop guide, Beer guides, Sign in), a 3-step "how it
   works", then the campaign banner, favourites slideshow and the
   editorial copy.
 - `script.js` — search/filter/sort, beer cards (shop + pack-size toggles,
@@ -175,9 +176,15 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
   £/litre, deals, hops, flavours, similar beers, Product + BreadcrumbList
   JSON-LD), `/hops/<hop>/` for every hop used, `/brewery/<name>/` for every
   brewery, `/beers/` (A to Z), `/deals/` (this week's price cuts and
-  multibuys) and `/gifts/` (just a short intro and our hand-picked gifts
-  from `data/gifts.json`, kept simple at Katie's request; `/gifting` and `/gift-shop`
-  301 to it). Add a gift by appending to `gifts.json` `picks` (title, emoji,
+  multibuys) and, when switched on, `/gifts/` (a short intro and our
+  hand-picked gifts from `data/gifts.json`, kept simple at Katie's request).
+  **Gifts is OFF for now** (Dec 2026): `gifts.json` has `"enabled": false`, so
+  no page or sitemap entry is built, and `_redirects` 302s `/gifts/`,
+  `/gifts`, `/gifting` and `/gift-shop` to `/`. To bring it back: set
+  `enabled` to true, delete those four `_redirects` lines (a `/gifts` rule
+  hides the page), restore the Gifts link in the hotbars (index.html, every
+  static header, blog/_TEMPLATE), the burger menu, the home footer and the
+  privacy "Affiliate links" section, then `npm run pages`. Add a gift by appending to `gifts.json` `picks` (title, emoji,
   description of only what the listing shows, retailer, https url,
   `affiliate: true` for Amazon Associates links so the page shows Amazon's
   required disclosure) and run `npm run pages`. Built from `blog/_TEMPLATE` (head, ads, footer). They are

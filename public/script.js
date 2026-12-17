@@ -759,11 +759,6 @@ function renderCampaignPage() {
             a.textContent = "Read the gift guide ›";
             p.appendChild(a);
         }
-        const g = document.createElement("a");
-        g.href = "/gifts/";
-        g.textContent = "See our gift picks ›";
-        p.appendChild(document.createTextNode(" "));
-        p.appendChild(g);
     }
 
     // Links to this campaign's blog posts (slugs validated: a-z, 0-9, hyphens).
@@ -1979,7 +1974,7 @@ function findByFlavour() {
 }
 
 
-// Gifts live on a real page, /gifts/ (scripts/buildPages.js, data/gifts.json).
+// Gifts page (/gifts/, data/gifts.json) is switched off for now (Dec 2026).
 
 
 // ---------------------------------------------------------------

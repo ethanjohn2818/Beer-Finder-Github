@@ -53,7 +53,8 @@ for (const f of fs.readdirSync(site.PUBLIC).filter(f => f.endsWith(".js"))) {
         !/data-delisted="1"/.test(fs.readFileSync(path.join(beerDir, x, "index.html"), "utf8"))).length;
     if (!onDisk.size) err("public/beer/ has no beer pages; run `npm run pages`");
     else if (missingPages || stalePages) warn(`beer pages are out of date (${missingPages} missing, ${stalePages} for beers no longer listed); run \`npm run pages\``);
-    for (const f of ["beers", "deals", "gifts"]) if (!fs.existsSync(path.join(site.PUBLIC, f, "index.html"))) err(`public/${f}/index.html is missing; run \`npm run pages\``);
+    const giftsOn = !data["gifts.json"] || data["gifts.json"].enabled !== false;
+    for (const f of ["beers", "deals", ...(giftsOn ? ["gifts"] : [])]) if (!fs.existsSync(path.join(site.PUBLIC, f, "index.html"))) err(`public/${f}/index.html is missing; run \`npm run pages\``);
     // Gift picks (data/gifts.json): real https links, the fields the page shows.
     const gifts = data["gifts.json"];
     if (gifts) (gifts.picks || []).forEach((g, i) => {
@@ -257,7 +258,8 @@ if (c) {
         if (missing.length) err(`_redirects is missing the rewrite for ${missing.slice(0, 5).join(", ")}${missing.length > 5 ? ` and ${missing.length - 5} more` : ""}; run \`npm run blog-seo\``);
     }
     if (/^\/beer\/\*/m.test(redirects)) err('_redirects has a /beer/* rule: redirect rules beat static files, so it would hide every real beer page (public/beer/<slug>/)');
-    for (const d of ["beer", "beers", "deals", "gifts"]) if (new RegExp(`^/${d}/?\\s`, "m").test(redirects)) err(`_redirects has a /${d} rule, which would hide the generated /${d}/ pages`);
+    const giftsLive = (() => { try { return site.readJson(path.join(site.DATA, "gifts.json")).enabled !== false; } catch (e) { return false; } })();
+    for (const d of ["beer", "beers", "deals", ...(giftsLive ? ["gifts"] : [])]) if (new RegExp(`^/${d}/?\\s`, "m").test(redirects)) err(`_redirects has a /${d} rule, which would hide the generated /${d}/ pages`);
     // A rewrite to /index.html is bounced to the home page (307) by Workers, so
     // deep links like /search landed on home. Rewrite to "/" instead.
     if (/^\/\S*\s+\/index\.html\s+200/m.test(redirects)) err('_redirects rewrites a page to /index.html; on Cloudflare Workers that bounces to the home page. Use "/" as the destination');
