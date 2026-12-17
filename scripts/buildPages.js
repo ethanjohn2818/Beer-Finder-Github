@@ -389,6 +389,19 @@ function previousBeerNames() {
     return out;
 }
 
+// While gifts are switched off, /gifts/ stays as a small noindex page (like a
+// delisted beer) rather than redirecting: Google treats a removed page that
+// redirects to the home page as a "soft 404", and visitors get an honest note.
+function giftsPausedPage() {
+    const bc = [["Home", "/"], ["Gifts", null]];
+    const body = [
+        crumbs(bc),
+        `            <h1>Gift picks: back soon</h1>`,
+        `            <p><strong>We've paused our hand-picked gifts for now.</strong> In the meantime, find a beer they'll love: <a href="/search">search every craft beer in the supermarkets</a>, see <a href="/deals/">this week's craft beer deals</a>, or read our <a href="/blog">beer guides</a>.</p>`
+    ].join("\n");
+    return page({ url: "/gifts/", title: "Gift picks: back soon", description: "Our hand-picked gifts for beer lovers are paused for now. Search the craft beer in the supermarkets, this week's deals and our beer guides.", robots: "noindex, follow", body });
+}
+
 function gonePage(slug, name) {
     const url = `/beer/${slug}/`;
     const bc = [["Home", "/"], ["All beers", "/beers/"], [name, null]];
@@ -418,6 +431,7 @@ function buildPages() {
     write("beers", azPage(byBrewery)); urls.push(["/beers/", "weekly", "0.7"]);
     write("deals", dealsPage()); urls.push(["/deals/", "daily", "0.8"]);
     if (giftsEnabled()) { write("gifts", giftsPage()); urls.push(["/gifts/", "weekly", "0.7"]); }
+    else write("gifts", giftsPausedPage());   // noindex, not in the sitemap
 
     // Sitemap: replace the generated block.
     const file = path.join(PUBLIC, "sitemap.xml");

@@ -179,10 +179,9 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
   multibuys) and, when switched on, `/gifts/` (a short intro and our
   hand-picked gifts from `data/gifts.json`, kept simple at Katie's request).
   **Gifts is OFF for now** (Dec 2026): `gifts.json` has `"enabled": false`, so
-  no page or sitemap entry is built, and `_redirects` 302s `/gifts/`,
-  `/gifts`, `/gifting` and `/gift-shop` to `/`. To bring it back: set
-  `enabled` to true, delete those four `_redirects` lines (a `/gifts` rule
-  hides the page), restore the Gifts link in the hotbars (index.html, every
+  `/gifts/` is a small noindex "Gift picks: back soon" page (not in the
+  sitemap), NOT a redirect to the home page, which Google treats as a soft
+  404. To bring it back: set `enabled` to true, restore the Gifts link in the hotbars (index.html, every
   static header, blog/_TEMPLATE), the burger menu, the home footer and the
   privacy "Affiliate links" section, then `npm run pages`. Add a gift by appending to `gifts.json` `picks` (title, emoji,
   description of only what the listing shows, retailer, https url,
