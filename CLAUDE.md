@@ -273,7 +273,7 @@ posting (Dec 2026).
 
 `public/auth.js` + Supabase project `xbjsmbnpcdtohutsofvg`. Passwordless sign-in
 (magic-link + Google OAuth), a chosen username, and an "I've had this" button on
-each beer. Tables `profiles` and `beers_had` (RLS: a user only reads/writes
+each beer. While signed in, Sign out sits next to the username pill in every app header and in the burger's "Your account" group (`updateAccountUI` toggles `#hot-signout`/`#nav-signout` and `body.signed-in`), as well as on the account page, which also shows the signed-in email. Tables `profiles` and `beers_had` (RLS: a user only reads/writes
 their own rows). The keys in `auth.js` are the PUBLIC publishable keys — safe in
 the browser. Two `security definer` RPCs power the leaderboard: `leaderboard`
 (top beer hunters) and `popular_beers` (most-ticked beers). Beers are matched to

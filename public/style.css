@@ -1665,6 +1665,62 @@ html[data-theme="dark"] .hot-signin:hover { color: #fff; }
     .nav-toggle { width: 42px; height: 42px; padding: 11px; }
 }
 
+/* Sign out: shown (header + burger menu) only while signed in */
+.hot-signout[hidden], .nav-signout[hidden] { display: none !important; }
+.hot-signout, .signout-btn {
+    padding: 8px 14px;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+.hot-signout:hover, .signout-btn:hover { border-color: var(--amber-dark); background: rgba(240, 140, 27, 0.1); }
+.hot-signout:focus-visible, .signout-btn:focus-visible, .nav-signout:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.nav-links .nav-signout { background: transparent; border: 2px solid var(--border); font-family: inherit; }
+.nav-links .nav-signout:hover { border-color: var(--amber-dark); }
+.account-email { margin: 4px 0 0; overflow-wrap: anywhere; }
+@media (max-width: 1020px) {
+    .hot-signout { padding: 7px 12px; font-size: 0.85rem; }
+}
+@media (max-width: 420px) {
+    body.signed-in .hot-signin { max-width: 112px; }
+}
+@media (max-width: 340px) {
+    /* Very small phones: the username pill shrinks to its icon so Sign out fits */
+    body.signed-in .hot-signin { padding: 7px 10px; }
+    body.signed-in #hotbar-account-label { display: none; }
+    .nav-right { gap: 8px; }
+}
+
+/* Little status message (e.g. "You've signed out") */
+.auth-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 2000;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 20px;
+    text-align: center;
+    border-radius: 999px;
+    background: #22232b;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.auth-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
 
 /* ---------------------------------------------------------------
    "See how it works" link + inline link buttons

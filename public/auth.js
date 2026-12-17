@@ -128,7 +128,32 @@ async function signInWithGoogle() {
 }
 
 async function signOut() {
-    if (sb) await sb.auth.signOut();
+    if (!sb) return;
+    try {
+        const { error } = await sb.auth.signOut();
+        if (error) throw error;
+    } catch (e) {
+        // Offline or the server didn't answer: still sign out on this device.
+        try { await sb.auth.signOut({ scope: "local" }); } catch (_) {}
+    }
+    showAuthToast("You've signed out. See you soon! 🍻");
+}
+
+// A short message at the bottom of the screen (e.g. after signing out).
+function showAuthToast(text) {
+    let el = document.getElementById("auth-toast");
+    if (!el) {
+        el = document.createElement("div");
+        el.id = "auth-toast";
+        el.className = "auth-toast";
+        el.setAttribute("role", "status");
+        el.setAttribute("aria-live", "polite");
+        document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.classList.add("show");
+    clearTimeout(showAuthToast.timer);
+    showAuthToast.timer = setTimeout(() => el.classList.remove("show"), 3500);
 }
 
 
@@ -290,6 +315,17 @@ function updateAccountUI() {
     if (label) label.textContent = profile ? profile.username : "Account";
     const hot = document.getElementById("hotbar-account-label");
     if (hot) hot.textContent = profile ? profile.username : (authUser ? "Account" : "Sign in");
+    const pill = hot && hot.closest("a");
+    if (pill) {
+        if (authUser) pill.setAttribute("aria-label", "Your account" + (profile ? ` (${profile.username})` : ""));
+        else pill.removeAttribute("aria-label");
+    }
+    // Sign out is always one tap away when signed in: header + burger menu.
+    for (const id of ["hot-signout", "nav-signout"]) {
+        const btn = document.getElementById(id);
+        if (btn) btn.hidden = !authUser;
+    }
+    document.body.classList.toggle("signed-in", !!authUser);
 }
 
 function renderAccount() {
@@ -322,8 +358,9 @@ function renderAccount() {
             <div>
                 <h2>Hi, ${profile ? profile.username : "there"} 👋</h2>
                 <p class="muted">You've logged <strong>${mine.length}</strong> beer${mine.length === 1 ? "" : "s"}.</p>
+                ${authUser.email ? `<p class="muted small account-email">Signed in as ${escapeHtml(authUser.email)}</p>` : ""}
             </div>
-            <button class="ghost-btn" onclick="signOut()">Sign out</button>
+            <button class="signout-btn" type="button" onclick="signOut()">Sign out</button>
         </div>
 
         ${typeof wantListHtml === "function" ? wantListHtml() : ""}

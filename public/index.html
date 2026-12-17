@@ -29,9 +29,9 @@
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261218d">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261218d">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261218d">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261218e">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261218e">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261218e">
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website">
@@ -50,7 +50,7 @@
     <meta name="twitter:image" content="https://mybeerfinder.co.uk/logo.png">
     <meta name="twitter:image:alt" content="MyBeerFinder logo">
 
-    <link rel="stylesheet" href="style.css?v=20261218d">
+    <link rel="stylesheet" href="style.css?v=20261218e">
 
     <!-- Structured data (helps Google understand the site) -->
     <script type="application/ld+json">
@@ -112,8 +112,8 @@
 
         <div class="nav-left">
             <a class="nav-brand" href="/" data-view="welcome">
-                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261218d" alt="" width="36" height="36" aria-hidden="true">
-                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261218d" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-light" src="/logo/mbf-icon-light.png?v=20261218e" alt="" width="36" height="36" aria-hidden="true">
+                <img class="brand-icon brand-icon-dark" src="/logo/mbf-icon-dark.png?v=20261218e" alt="" width="36" height="36" aria-hidden="true">
                 <span class="brand-word">My<span class="brand-word-accent">Beer</span>Finder</span>
             </a>
         </div>
@@ -130,6 +130,7 @@
 
         <div class="nav-right">
             <a class="hot-signin" href="/account" data-view="account"><span aria-hidden="true">👤</span> <span id="hotbar-account-label">Sign in</span></a>
+            <button class="hot-signout" id="hot-signout" type="button" onclick="signOut()" hidden>Sign out</button>
             <button class="nav-toggle" id="navToggle" aria-label="Open menu"
                     aria-expanded="false" aria-controls="navMenu">
                 <span class="nav-toggle-bar"></span>
@@ -154,6 +155,7 @@
                 <div class="nav-grid">
                     <a class="nav-btn" href="/account" data-view="account"><span id="account-label">Account</span></a>
                     <a class="nav-btn" href="/leaderboard" data-view="leaderboard">Leaderboard</a>
+                    <button class="nav-btn nav-signout" id="nav-signout" type="button" onclick="signOut()" hidden>Sign out</button>
                 </div>
             </div>
             <div class="nav-group">
@@ -709,8 +711,8 @@
 
     <footer class="footer">
         <div class="footer-brand">
-            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261218d" alt="" width="44" height="44" aria-hidden="true">
-            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261218d" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-light" src="/logo/mbf-icon-light.png?v=20261218e" alt="" width="44" height="44" aria-hidden="true">
+            <img class="footer-icon footer-icon-dark" src="/logo/mbf-icon-dark.png?v=20261218e" alt="" width="44" height="44" aria-hidden="true">
             <span class="footer-brand-text">
                 <span class="footer-word">My<span class="brand-word-accent">Beer</span>Finder</span>
                 <span class="footer-tagline">Craft beer, decoded by its hops.</span>
@@ -772,13 +774,13 @@
 
     <!-- ?v= is a cache-buster: bump it whenever these files change so
          returning visitors never get a stale JS/CSS mix. -->
-    <script src="beerlogic.js?v=20261218d"></script>
-    <script src="script.js?v=20261218d"></script>
-    <script src="ads.js?v=20261218d"></script>
+    <script src="beerlogic.js?v=20261218e"></script>
+    <script src="script.js?v=20261218e"></script>
+    <script src="ads.js?v=20261218e"></script>
     <!-- User accounts (Supabase) -->
     <!-- Pinned version; if jsDelivr is blocked or down, fall back to unpkg (auth.js waits for it). -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';document.head.appendChild(s)"></script>
-    <script src="auth.js?v=20261218d"></script>
+    <script src="auth.js?v=20261218e"></script>
 
 </body>
 </html>
