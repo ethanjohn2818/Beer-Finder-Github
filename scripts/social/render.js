@@ -75,7 +75,7 @@ async function renderImage(card, out) {
 }
 
 // Each slide shows for `hold` seconds; slides crossfade over `fade` seconds.
-async function renderReel(slides, out, { hold = 3.2, fade = 0.6 } = {}) {
+async function renderReel(slides, out, { hold = 5, fade = 0.8 } = {}) {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     const size = { width: 1080, height: 1920 };
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "reel-"));
