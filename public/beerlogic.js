@@ -290,6 +290,9 @@ const NAME_ALIASES = [
     // reduce to {elvis, juice} and stack (the AF "Elvis" stays separate).
     [/\belvis juice grapefruit\b/gi, "Elvis Juice"],
     [/\belvis juice citrus\b/gi, "Elvis Juice"],   // Asda's wording for the same beer
+    // Old Speckled Hen Zero IS the alcohol-free version; Asda sometimes drops
+    // "Alcohol-Free", which split it from the same beer listed in full.
+    [/\bspeckled hen zero\b(?!\s*alcohol)/gi, "Speckled Hen Zero Alcohol-Free"],
     // Asda descriptor quirks for beers other shops name more plainly.
     [/\bfar out cosmic\b/gi, "Far Out"],           // Northern Monk Far Out
     [/\bjudicious juicy\b/gi, "Judicious"],         // Kirkstall Judicious

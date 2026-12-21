@@ -164,7 +164,7 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/blog/nelson-sauvin-hops-guide</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -176,7 +176,7 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/blog/idaho-7-hops-guide</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -423,6 +423,18 @@
   <url>
     <loc>https://mybeerfinder.co.uk/blog/saaz-hops-guide</loc>
     <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/blog/dry-january-beer</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/blog/styrian-goldings-hops-guide</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1149,12 +1161,6 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/beer/greene-king-old-speckled-hen-english-pale-ale/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mybeerfinder.co.uk/beer/greene-king-old-speckled-hen-zero/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2852,16 +2858,4 @@
     <priority>0.8</priority>
   </url>
   <!-- END GENERATED PAGES -->
-  <url>
-    <loc>https://mybeerfinder.co.uk/blog/dry-january-beer</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mybeerfinder.co.uk/blog/styrian-goldings-hops-guide</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
 </urlset>
