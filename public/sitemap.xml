@@ -425,7 +425,8 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>  <!-- GENERATED PAGES: scripts/buildPages.js (npm run pages), do not edit by hand -->
+  </url>
+  <!-- GENERATED PAGES: scripts/buildPages.js (npm run pages), do not edit by hand -->
   <url>
     <loc>https://mybeerfinder.co.uk/beer/adnams-broadside-premium-ale/</loc>
     <lastmod>2026-12-17</lastmod>
@@ -2851,4 +2852,16 @@
     <priority>0.8</priority>
   </url>
   <!-- END GENERATED PAGES -->
+  <url>
+    <loc>https://mybeerfinder.co.uk/blog/dry-january-beer</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/blog/styrian-goldings-hops-guide</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
