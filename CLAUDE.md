@@ -247,19 +247,22 @@ refresh" (or "weekly refresh, dry run" to publish nothing).
 Facebook Page "My Beer Finder" (id 1550876204771593) and Instagram
 @my_beer_finder (17841437907746845) post automatically every day at 17:43 UK
 time via `npm run social` (scripts/social/). Katie authorised fully automatic
-posting (Dec 2026).
-- `content.js` picks the post from the site data, by weekday: Sun hop image,
-  Mon deals image, Tue beer reel, Wed blog image, Thu hop reel, Fri deals
-  reel, Sat beer image. Deals sit out when prices are over 9 days old (falls
-  back to beer/hop/blog). Facts only from the data; never invented captions.
-- `render.js` makes a 1080x1350 JPEG or a 1080x1920 MP4 reel (Playwright
-  slides + ffmpeg crossfades, SDR bt709, AAC 48 kHz silent track: Instagram
-  rejected an untagged 44.1 kHz version with error 2207076).
-- `post.js` pushes the media to `public/social/` on main (Instagram can only
-  fetch from a public URL), waits for the Cloudflare deploy, posts to
-  Instagram then Facebook, and logs to `social/history.json` (no repeats;
-  skips if today is already posted; prunes media after 21 days).
-  `npm run social -- --dry-run` renders and prints captions only.
+posting (Dec 2026), feed and Story.
+- **Style (Katie's, don't drift):** alternate every day between a
+  *photo* post (beer photography, few words) and a *designed* one (cream or
+  navy graphic, list, carousel); mix statics, carousels and videos; never the
+  same design twice running. Hooks are conversational and end in a question.
+  The old data-template posts (same video every day) were rejected.
+- `social/queue.json` holds one hand-written entry per date (`style`,
+  `format` image|carousel|reel, `slides`, `caption`). Facts only from the
+  site's data and blog, never invented. Keep a few days queued ahead; include
+  special days (Christmas, New Year, and the like).
+- `design.js` draws the slides (Arima font, pin logo) over photos in
+  `social/photos/` (Pexels licence, named by Pexels id; avoid obvious brands).
+- `post.js` pushes media to `public/social/` on main, waits for the deploy,
+  posts to Instagram and Facebook plus a Story on each (Facebook's Story is a
+  still on video days), logs to `social/history.json`, skips if today is
+  posted. `npm run social -- --dry-run` renders to a temp folder only.
 - The Page token is NOT in the repo: it's a network secret for
   `graph.facebook.com` on the Beer-Finder-Github cloud environment, added by
   the proxy (so the API is called with curl, not Node fetch). It can post and

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Daily social post: picks today's post from the site data (content.js),
-// renders the image or reel (render.js), publishes the media to the site
-// (Instagram can only fetch media from a public URL), then posts to the
-// Facebook Page and Instagram through Meta's Graph API.
+// Daily social post: takes today's entry from social/queue.json, renders it
+// (design.js), publishes the media to the site (Instagram can only fetch
+// media from a public URL), then posts it to the Facebook Page and Instagram,
+// feed and Story, through Meta's Graph API.
 //
-//   npm run social                    post today's planned post
-//   npm run social -- --dry-run       render + print captions, post nothing
-//   npm run social -- --type=hop --format=reel --date=2026-12-17
+//   npm run social                    post today's queued entry
+//   npm run social -- --dry-run       render + print the caption, post nothing
+//   npm run social -- --date=2026-12-31
 //
 // The Page token is never in this repo: the cloud environment's network
 // proxy adds it to requests to graph.facebook.com, which is why the API is
@@ -14,12 +14,13 @@
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
-const { planPost } = require("./content");
-const { renderImage, renderReel } = require("./render");
+const os = require("os");
+const { shoot, renderReel } = require("./design");
 
 const ROOT = path.join(__dirname, "..", "..");
 const SOCIAL_DIR = path.join(ROOT, "public", "social");
 const HISTORY = path.join(ROOT, "social", "history.json");
+const QUEUE = path.join(ROOT, "social", "queue.json");
 const SITE = "https://mybeerfinder.co.uk";
 const GRAPH = "https://graph.facebook.com/v21.0";
 const KEEP_DAYS = 21; // media older than this is deleted (Meta has its own copy)
@@ -111,43 +112,87 @@ function prune() {
     }
 }
 
-// Instagram fetches the media itself, so the first tries fail until
-// Cloudflare has deployed it. Keep retrying for up to ~12 minutes.
-async function instagramPost(igId, post, mediaUrl) {
-    const fields = post.format === "reel"
-        ? { media_type: "REELS", video_url: mediaUrl, caption: post.instagram, share_to_feed: "true" }
-        : { image_url: mediaUrl, caption: post.instagram };
+// Instagram fetches media itself, so containers fail until Cloudflare has
+// deployed it, and need processing before they can be used.
+async function container(igId, fields) {
     let processingErrors = 0;
     for (let attempt = 1; attempt <= 12; attempt++) {
-        let container;
+        let id;
         try {
-            container = graph("POST", `${igId}/media`, fields).id;
+            id = graph("POST", `${igId}/media`, fields).id;
         } catch (e) {
             log(`Instagram can't fetch the media yet (${e.message}); waiting`);
             await sleep(30000);
             continue;
         }
-        // Wait for Instagram to process it.
         for (let i = 0; i < 40; i++) {
-            const st = graph("GET", container, { fields: "status_code,status" });
-            if (st.status_code === "FINISHED") return graph("POST", `${igId}/media_publish`, { creation_id: container }).id;
+            const st = graph("GET", id, { fields: "status_code,status" });
+            if (st.status_code === "FINISHED") return id;
             if (st.status_code === "ERROR" || st.status_code === "EXPIRED") {
                 log(`Instagram processing failed: ${st.status}`);
                 if (++processingErrors >= 3) throw new Error(`Instagram rejected the media: ${st.status}`);
                 break;
             }
-            await sleep(post.format === "reel" ? 10000 : 3000);
+            await sleep(3000);
         }
         await sleep(30000);
     }
     throw new Error("Instagram never accepted the media");
 }
+const publish = (igId, id) => graph("POST", `${igId}/media_publish`, { creation_id: id }).id;
 
-function facebookPost(pageId, post, file, mediaUrl) {
-    if (post.format === "reel") {
-        return graph("POST", `${pageId}/videos`, { file_url: mediaUrl, description: post.facebook }).id;
+async function instagramPost(igId, post, urls) {
+    const caption = post.caption;
+    if (post.format === "reel") return publish(igId, await container(igId, { media_type: "REELS", video_url: urls[0], caption, share_to_feed: "true" }));
+    if (post.format === "carousel") {
+        const children = [];
+        for (const u of urls) children.push(await container(igId, { image_url: u, is_carousel_item: "true" }));
+        return publish(igId, await container(igId, { media_type: "CAROUSEL", children: children.join(","), caption }));
     }
-    return graph("POST", `${pageId}/photos`, { message: post.facebook, published: "true" }, { source: file }).post_id;
+    return publish(igId, await container(igId, { image_url: urls[0], caption }));
+}
+
+// A reel day's Story is the video on Instagram; Facebook video Stories need a
+// separate upload host the key isn't sent to, so Facebook gets a still.
+async function instagramStory(igId, post, urls, storyUrl) {
+    const media = post.format === "reel" ? { video_url: urls[0] } : { image_url: storyUrl };
+    return publish(igId, await container(igId, { media_type: "STORIES", ...media }));
+}
+
+function facebookPost(pageId, post, files, urls) {
+    if (post.format === "reel") return graph("POST", `${pageId}/videos`, { file_url: urls[0], description: post.caption }).id;
+    if (post.format === "carousel") {
+        const fields = { message: post.caption };
+        files.forEach((f, i) => {
+            const id = graph("POST", `${pageId}/photos`, { published: "false" }, { source: f }).id;
+            fields[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id });
+        });
+        return graph("POST", `${pageId}/feed`, fields).id;
+    }
+    return graph("POST", `${pageId}/photos`, { message: post.caption, published: "true" }, { source: files[0] }).post_id;
+}
+
+function facebookStory(pageId, file) {
+    const id = graph("POST", `${pageId}/photos`, { published: "false" }, { source: file }).id;
+    return graph("POST", `${pageId}/photo_stories`, { photo_id: id }).post_id;
+}
+
+// Renders a queue entry into `dir`: the feed media and the 9:16 Story still.
+async function render(post, dir) {
+    // A unique name per render, so Meta never fetches a cached older copy.
+    const base = path.join(dir, `${today}-${post.format}-${Date.now().toString(36)}`);
+    const story = `${base}-story.jpg`;
+    const shots = [{ spec: post.story || post.slides[post.format === "reel" ? post.slides.length - 1 : 0], height: 1920, out: story }];
+    let files;
+    if (post.format === "reel") {
+        files = [`${base}.mp4`];
+        await renderReel(post.slides, files[0]);
+    } else {
+        files = post.slides.map((_, i) => `${base}-${i + 1}.jpg`);
+        post.slides.forEach((spec, i) => shots.push({ spec, height: 1350, out: files[i] }));
+    }
+    await shoot(shots);
+    return { files, story };
 }
 
 (async () => {
@@ -156,20 +201,17 @@ function facebookPost(pageId, post, file, mediaUrl) {
         log(`Already posted today (${today}); nothing to do.`);
         return;
     }
-    const post = planPost({ date: today, history, type: args.type, format: args.format });
-    if (!post) throw new Error("No post could be built from the data today");
-    const ext = post.format === "reel" ? "mp4" : "jpg";
-    // A unique name per render, so Meta never fetches a cached older copy.
-    const file = path.join(SOCIAL_DIR, `${today}-${post.type}-${Date.now().toString(36)}.${ext}`);
-    const mediaUrl = `${SITE}/social/${path.basename(file)}`;
+    const queue = JSON.parse(fs.readFileSync(QUEUE, "utf8"));
+    const post = queue.find(p => p.date === today);
+    if (!post) throw new Error(`Nothing queued for ${today} in social/queue.json`);
 
-    log(`${today}: ${post.type} (${post.key}) as ${post.format}`);
-    if (post.format === "reel") await renderReel(post.slides, file);
-    else await renderImage(post.image, file);
-    log(`rendered ${path.relative(ROOT, file)}`);
+    log(`${today}: ${post.style} ${post.format}`);
+    const dir = DRY ? fs.mkdtempSync(path.join(os.tmpdir(), "social-")) : SOCIAL_DIR;
+    const { files, story } = await render(post, dir);
+    log(`rendered ${files.concat(story).join("\n  ")}`);
 
     if (DRY) {
-        console.log("\n--- Facebook ---\n" + post.facebook + "\n\n--- Instagram ---\n" + post.instagram + "\n");
+        console.log("\n--- Caption ---\n" + post.caption + "\n");
         return;
     }
 
@@ -178,19 +220,23 @@ function facebookPost(pageId, post, file, mediaUrl) {
     const igId = me.instagram_business_account && me.instagram_business_account.id;
     log(`posting as ${me.name}${igId ? " + Instagram" : " (no Instagram linked)"}`);
 
+    const url = f => `${SITE}/social/${path.basename(f)}`;
+    const urls = files.map(url);
     prune();
-    publishToSite(`Social media for ${today} (${post.type} ${post.format})`);
-    log(`published ${mediaUrl}; waiting for the deploy`);
+    publishToSite(`Social media for ${today} (${post.format})`);
+    log("published the media; waiting for the deploy");
     await waitForDeploy();
 
-    const entry = { date: today, type: post.type, key: post.key, format: post.format, file: path.basename(file), status: "posted" };
+    const entry = { date: today, type: post.style, format: post.format, files: files.map(f => path.basename(f)), status: "posted" };
     const errors = [];
-    if (igId) {
-        try { entry.instagram = await instagramPost(igId, post, mediaUrl); log(`Instagram: ${entry.instagram}`); }
-        catch (e) { errors.push(e.message); entry.instagram_error = e.message; }
-    }
-    try { entry.facebook = facebookPost(pageId, post, file, mediaUrl); log(`Facebook: ${entry.facebook}`); }
-    catch (e) { errors.push(e.message); entry.facebook_error = e.message; }
+    const attempt = async (name, fn) => {
+        try { entry[name] = await fn(); log(`${name}: ${entry[name]}`); }
+        catch (e) { errors.push(`${name}: ${e.message}`); entry[`${name}_error`] = e.message; }
+    };
+    if (igId) await attempt("instagram", () => instagramPost(igId, post, urls));
+    await attempt("facebook", () => facebookPost(pageId, post, files, urls));
+    if (igId && entry.instagram) await attempt("instagram_story", () => instagramStory(igId, post, urls, url(story)));
+    if (entry.facebook) await attempt("facebook_story", () => facebookStory(pageId, story));
     if (!entry.facebook && !entry.instagram) entry.status = "failed";
 
     history.push(entry);
