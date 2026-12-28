@@ -438,6 +438,18 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/blog/how-is-alcohol-free-beer-made</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/blog/best-alcohol-free-ipas</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
   <!-- GENERATED PAGES: scripts/buildPages.js (npm run pages), do not edit by hand -->
   <url>
     <loc>https://mybeerfinder.co.uk/beer/adnams-broadside-premium-ale/</loc>

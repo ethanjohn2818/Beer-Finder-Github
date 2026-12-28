@@ -54,6 +54,14 @@
   "blog_category": "dry-january",
   "blogs": [
     {
+      "slug": "best-alcohol-free-ipas",
+      "title": "The best alcohol-free IPAs and pale ales in UK supermarkets"
+    },
+    {
+      "slug": "how-is-alcohol-free-beer-made",
+      "title": "How is alcohol-free beer made? The methods explained"
+    },
+    {
       "slug": "dry-january-beer",
       "title": "Dry January with beer: the best alcohol-free swaps"
     },
