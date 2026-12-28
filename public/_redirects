@@ -8,6 +8,7 @@
 /hops      /             200
 /brewery   /             200
 /seasonal/christmas  /            200
+/seasonal/dry-january  /         200
 /christmas  /seasonal/christmas  301
 /partners  /             200
 /gifting   /gifts/       301

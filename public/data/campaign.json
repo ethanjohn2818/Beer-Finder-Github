@@ -1,154 +1,69 @@
 {
   "_doc": "The seasonal campaign shown on the home page banner, the menu and the /seasonal/SLUG page. Edited by the weekly refresh agents (see .claude/skills/weekly-refresh/SKILL.md). Plain text only in every string, no HTML. Regex strings in match.* use JSON escaping (\\b not \b). Run `npm run check` after any edit.",
   "active": true,
-  "slug": "christmas",
-  "name": "Christmas",
-  "starts": "2026-11-01",
-  "ends": "2026-12-26",
-  "nav_label": "Christmas",
+  "slug": "dry-january",
+  "name": "Dry January",
+  "starts": "2026-12-27",
+  "ends": "2027-01-31",
+  "nav_label": "Dry January",
   "banner": {
-    "kicker": "🎄 Seasonal",
-    "heading": "Last-minute Christmas beers",
-    "text": "Still need something for the big day? Winter warmers, spiced ales and rich festive stouts on the shelves now, with the cheapest shop for each, plus gift ideas for the beer lover in your life.",
-    "button": "See Christmas beers"
+    "kicker": "🌱 Dry January",
+    "heading": "Dry January, still with beer",
+    "text": "Taking a month off? Alcohol-free beer has never been better. Crisp lagers, hoppy IPAs and creamy stouts at 0.0% to 0.5%, with the cheapest shop for each.",
+    "button": "See alcohol-free beers"
   },
   "page": {
-    "title": "Christmas beers 🎄🍺",
-    "intro": "Ho ho ho! The festive beers worth pouring this winter, from rich spiced stouts and warming old ales to the Christmas brews drunk around the world. Here are the ones we have found on UK supermarket shelves, with the cheapest shop for each.",
-    "meta_title": "Christmas beers to buy in the UK | MyBeerFinder",
-    "meta_description": "Festive winter beers to buy in the UK, spiced ales, winter warmers and Christmas stouts, plus guides to the Christmas beers of the world, with where each is cheapest.",
-    "empty_message": "No festive beers in the listings right now. Christmas stock keeps arriving and selling out through December, so check back soon. In the meantime, unwrap our Christmas beer guides below.",
+    "title": "Dry January beers 🌱🍺",
+    "intro": "Doing Dry January, cutting down, or just fancy a clear head? These are the alcohol-free and 0.5% beers we have found on UK supermarket shelves, from crisp lagers to hoppy IPAs and stouts, with the cheapest shop for each.",
+    "meta_title": "Alcohol-free beers for Dry January in the UK | MyBeerFinder",
+    "meta_description": "Alcohol-free and 0.5% beers to buy in the UK for Dry January: lagers, IPAs, pale ales and stouts, with where each one is cheapest.",
+    "empty_message": "No alcohol-free beers in the listings right now. The shops restock through January, so check back soon, and in the meantime have a read of our alcohol-free guides below.",
     "sections": [
       {
-        "heading": "The most wonderful beers of the year",
+        "heading": "Alcohol-free beer has got good",
         "paragraphs": [
-          "Christmas is the one time of year when brewers really let loose: bigger, darker, spicier, and stronger. Think winter warmers laced with cinnamon and orange, imperial stouts that taste of Christmas pudding, Belgian Noël ales glowing ruby-red, and golden Scandinavian julebryg. The beers above are the genuinely festive and winter brews we have found in UK supermarkets right now. We only list beers that really fit the season, so the list is honest, and it fills out through December as the festive stock lands, so check back."
+          "A few years ago alcohol-free beer meant something thin and sweet. Not any more. Hoppy IPAs and pale ales are the stars, because hops give plenty of flavour without needing alcohol, and lagers and stouts have improved hugely too. The beers above are every alcohol-free and low-alcohol beer we have found in UK supermarkets right now.",
+          "A quick note on labels: beers at 0.5% contain a tiny amount of alcohol, which many people are happy with during Dry January. If you want none at all, for example when driving or pregnant, pick the ones labelled 0.0% and check the can."
+        ]
+      },
+      {
+        "heading": "Making the month easier",
+        "paragraphs": [
+          "Stick with the style you already enjoy, pour it into a proper glass, and keep a few in the fridge for Friday night. Dry January is run by the charity Alcohol Change UK, whose website has free tips and an app if you would like some support along the way."
         ]
       }
     ],
-    "gifting_cta": "Shopping for someone else? A good bottle of winter ale or a rich pastry stout makes a lovely stocking filler, and our gift guide has ideas for every kind of beer lover.",
-    "blogs_heading": "Christmas beers around the world",
-    "blogs_intro": "Guides to the festive beers of the season, and the traditions behind them:",
-    "gifting_link": "christmas-beer-gift-ideas"
+    "blogs_heading": "Guides for an alcohol-free January",
+    "blogs_intro": "Everything you need to know about beer without the alcohol:"
   },
   "theme": {
-    "from": "#1e6b4f",
-    "to": "#14503b",
+    "from": "#1d4e63",
+    "to": "#143847",
     "text": "#ffffff",
-    "kicker_bg": "#e8b84b",
-    "kicker_text": "#14503b",
-    "button": "#b23a2e",
-    "button_hover": "#933025"
+    "kicker_bg": "#9fe0c0",
+    "kicker_text": "#143847",
+    "button": "#1f7a5c",
+    "button_hover": "#186148"
   },
   "match": {
-    "words": [
-      "\\bchristmas\\b",
-      "\\bxmas\\b",
-      "\\bfestive\\b",
-      "no[eë]l\\b",
-      "\\byule",
-      "\\badvent\\b",
-      "\\bsanta\\b",
-      "reindeer",
-      "mince ?pie",
-      "ginger ?bread",
-      "\\bmulled\\b",
-      "plum pudding",
-      "christmas pudding",
-      "figgy",
-      "egg ?nog",
-      "wassail",
-      "mistletoe",
-      "\\bholly\\b",
-      "\\bjingle\\b",
-      "\\bsleigh\\b",
-      "naughty (&|and) nice",
-      "\\bjule(bryg|øl|ol|bier)?\\b",
-      "weihnacht",
-      "\\bwinter\\b",
-      "winterbock"
-    ],
-    "classics": [
-      "\\bold tom\\b",
-      "king goblin",
-      "samichlaus",
-      "our special ale",
-      "sierra nevada celebration",
-      "st\\.? ?bernardus (christmas|xmas)",
-      "gouden carolus no[eë]l",
-      "delirium no[eë]l",
-      "bush de no[eë]l",
-      "corsendonk christmas",
-      "affligem no[eë]l",
-      "n[oø]gne ø",
-      "old crafty hen",
-      "\\bbeheaded\\b",
-      "old peculier",
-      "plum porter",
-      "death by chocolate",
-      "monk oath|\\boath (opulent )?imperial",
-      "black chocolate stout",
-      "churros",
-      "salted caramel"
-    ],
-    "exclude": [
-      "hollyrood"
-    ],
-    "alcohol_free": false
+    "words": [],
+    "classics": [],
+    "exclude": [],
+    "alcohol_free": true
   },
-  "blog_category": "christmas",
+  "blog_category": "dry-january",
   "blogs": [
     {
-      "slug": "christmas-beer-gift-ideas",
-      "title": "Christmas beer gift ideas from the supermarket shelf"
+      "slug": "dry-january-beer",
+      "title": "Dry January with beer: the best alcohol-free swaps"
     },
     {
-      "slug": "alcohol-free-christmas-beers",
-      "title": "Alcohol-free beers for Christmas: a guide for drivers and anyone taking it easy"
+      "slug": "alcohol-free-beer-guide",
+      "title": "Alcohol-free beer has got good: where to start"
     },
     {
-      "slug": "new-years-eve-beers",
-      "title": "New Year's Eve beers: what to pour when the clock strikes midnight"
-    },
-    {
-      "slug": "christmas-beers-around-the-world",
-      "title": "Christmas beers around the world: a festive tour"
-    },
-    {
-      "slug": "what-is-a-winter-warmer",
-      "title": "What is a winter warmer? The big beer of the cold months"
-    },
-    {
-      "slug": "belgian-christmas-ales",
-      "title": "Belgian Christmas ales: the Noël beers explained"
-    },
-    {
-      "slug": "british-christmas-ales",
-      "title": "British Christmas ales and winter warmers"
-    },
-    {
-      "slug": "german-winter-beers",
-      "title": "German winter beers: Winterbock, Doppelbock and Festbier"
-    },
-    {
-      "slug": "scandinavian-julebryg",
-      "title": "Scandinavian julebryg: the Nordic Christmas brew"
-    },
-    {
-      "slug": "american-christmas-beers",
-      "title": "American Christmas beers: Anchor, Celebration and friends"
-    },
-    {
-      "slug": "christmas-stouts-and-pastry-stouts",
-      "title": "Christmas stouts: gingerbread, mince pie and pudding in a glass"
-    },
-    {
-      "slug": "mulled-beer-and-spiced-beer",
-      "title": "Mulled beer and spiced beer: a cosy Christmas how-to"
-    },
-    {
-      "slug": "christmas-beer-and-food-pairing",
-      "title": "Christmas beer and food pairing: what to drink with dinner"
+      "slug": "how-many-units-in-a-beer",
+      "title": "How many units are in a beer? A simple guide"
     }
   ]
 }
