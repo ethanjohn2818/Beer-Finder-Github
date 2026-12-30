@@ -1,5 +1,142 @@
 [
   {
+    "name": "St Austell Anthem",
+    "brewery": "St Austell",
+    "style": "Session Pale Ale",
+    "abv": 3.4,
+    "hops": [
+      "Target",
+      "Olicana",
+      "Jester",
+      "Harlequin"
+    ],
+    "flavours": [
+      "Mango",
+      "Peach",
+      "Apricot",
+      "Melon",
+      "Tangerine"
+    ]
+  },
+  {
+    "name": "Hobgoblin Session IPA",
+    "brewery": "Wychwood",
+    "style": "Session IPA",
+    "abv": 3.4,
+    "hops": [
+      "Ella",
+      "Cascade",
+      "Galaxy",
+      "Topaz",
+      "Citra"
+    ],
+    "flavours": [
+      "Tropical",
+      "Citrus"
+    ],
+    "exclude": [
+      "gold",
+      "ruby",
+      "king",
+      "treasure",
+      "trove",
+      "zero",
+      "alcohol",
+      "0.0"
+    ]
+  },
+  {
+    "name": "Fuller's Griffin Gold",
+    "brewery": "Fuller's",
+    "style": "Golden Ale",
+    "abv": 3.4,
+    "hops": [
+      "Hallertau Tradition",
+      "Cascade",
+      "Citra"
+    ],
+    "flavours": [
+      "Citrus",
+      "Pine"
+    ]
+  },
+  {
+    "name": "Duvel Tripel Hop Citra",
+    "brewery": "Duvel",
+    "style": "Belgian IPA",
+    "abv": 9.5,
+    "hops": [
+      "Saaz",
+      "Styrian Goldings",
+      "Citra"
+    ],
+    "flavours": [
+      "Grapefruit",
+      "Tropical",
+      "Lime"
+    ]
+  },
+  {
+    "name": "Staropramen Premium Czech Style Pilsner",
+    "brewery": "Staropramen",
+    "style": "Pilsner",
+    "abv": null,
+    "hops": [
+      "Saaz"
+    ],
+    "exclude": [
+      "alcohol",
+      "0.0"
+    ]
+  },
+  {
+    "name": "Stella Artois Lager",
+    "brewery": "Stella Artois",
+    "style": "Lager",
+    "abv": null,
+    "hops": [
+      "Saaz"
+    ],
+    "exclude": [
+      "alcohol",
+      "0.0"
+    ]
+  },
+  {
+    "name": "Kronenbourg 1664 Lager",
+    "brewery": "Kronenbourg",
+    "style": "Lager",
+    "abv": null,
+    "hops": [
+      "Strisselspalt"
+    ],
+    "flavours": [
+      "Citrus",
+      "Herbal"
+    ],
+    "exclude": [
+      "alcohol",
+      "0.0",
+      "citron",
+      "framboise"
+    ]
+  },
+  {
+    "name": "Northern Monk Tank Petrol",
+    "brewery": "Northern Monk",
+    "style": "Hazy DDH IPA",
+    "abv": 6.2,
+    "hops": [
+      "Citra",
+      "El Dorado"
+    ],
+    "flavours": [
+      "Mango",
+      "Orange",
+      "Guava"
+    ]
+  },
+  {
     "name": "Beavertown Gamma Ray",
     "brewery": "Beavertown",
     "style": "American Pale Ale",
@@ -4244,7 +4381,8 @@
       "ipa",
       "treasure",
       "ruby",
-      "amber"
+      "amber",
+      "king"
     ]
   },
   {
@@ -6664,6 +6802,9 @@
     "flavours": [
       "Elderflower",
       "Floral"
+    ],
+    "exclude": [
+      "mcewan"
     ]
   },
   {

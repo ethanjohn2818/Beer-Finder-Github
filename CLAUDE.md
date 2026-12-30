@@ -105,6 +105,14 @@ The knobs, all in `beerlogic.js`:
   "not in the shops" page is kept for them. The scrapers' `NON_BEER` in
   `scrapers/lib.js` carries the same words. Ciders and Crabbie's alcoholic
   ginger beer are deliberately still allowed ("cider" is a style word).
+- Each beer carries `names` (every wording it was listed under, before and
+  after `NAME_ALIASES`), and `beerKeys` in auth.js checks them all, so merging
+  two cards never loses anyone's "I've had this" ticks. Curated hop matching
+  tries the shop's text first, then the cleaned name (so an alias like
+  "Tangle Foot" -> "Tanglefoot" also finds its `beers.json` entry).
+- Big-brand lagers: brand prefixes map to the real brewer in `BRAND_BREWERY`
+  (Desperados -> Heineken, Asda's Asquith range -> Asda Exclusive). Days
+  Brewing, like Lucky Saint, is always treated as alcohol-free.
 When Katie reports duplicate cards, add a targeted rule here (usually one line)
 rather than editing data. Verify with `npm run regroup-diff` (groups the real
 catalogue with the committed vs your working `beerlogic.js` and lists exactly

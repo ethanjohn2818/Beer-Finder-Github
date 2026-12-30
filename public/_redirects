@@ -102,6 +102,9 @@
 /beer/asda-exclusive-asda-berry-sour  /beer/asda-exclusive-asda-berry-sour/  301
 /beer/asda-exclusive-asda-collab-collection-salt-double-ipa  /beer/asda-exclusive-asda-collab-collection-salt-double-ipa/  301
 /beer/asda-exclusive-asda-no7-west-coast-double-ipa  /beer/asda-exclusive-asda-no7-west-coast-double-ipa/  301
+/beer/asda-exclusive-asquith-1965-keep-rollin-hazy-pale  /beer/asda-exclusive-asquith-1965-keep-rollin-hazy-pale/  301
+/beer/asda-exclusive-asquith-1965-stormy-maine-new-england-ipa  /beer/asda-exclusive-asquith-1965-stormy-maine-new-england-ipa/  301
+/beer/asda-exclusive-asquith-break-the-cycle-session-ipa  /beer/asda-exclusive-asquith-break-the-cycle-session-ipa/  301
 /beer/ashfield-british-lager  /beer/ashfield-british-lager/  301
 /beer/asquith-1965-keep-rollin-hazy-pale  /beer/asquith-1965-keep-rollin-hazy-pale/  301
 /beer/asquith-1965-stormy-maine-new-england-ipa  /beer/asquith-1965-stormy-maine-new-england-ipa/  301
@@ -118,6 +121,8 @@
 /beer/badger-outland-dead-reckoning-west-coast-ipa  /beer/badger-outland-dead-reckoning-west-coast-ipa/  301
 /beer/badger-outland-east-of-eden-new-england-ipa  /beer/badger-outland-east-of-eden-new-england-ipa/  301
 /beer/badger-tangle-foot-traditional-golden-ale  /beer/badger-tangle-foot-traditional-golden-ale/  301
+/beer/badger-tanglefoot-traditional-golden-ale  /beer/badger-tanglefoot-traditional-golden-ale/  301
+/beer/banks-beer-banks-caribbean-lager-beer  /beer/banks-beer-banks-caribbean-lager-beer/  301
 /beer/banks-caribbean-lager-beer  /beer/banks-caribbean-lager-beer/  301
 /beer/bankss-amber-ale-beer  /beer/bankss-amber-ale-beer/  301
 /beer/basqueland-gilda  /beer/basqueland-gilda/  301
@@ -145,6 +150,7 @@
 /beer/black-isle-brewing-co-spider-monkey  /beer/black-isle-brewing-co-spider-monkey/  301
 /beer/black-sheep-ale  /beer/black-sheep-ale/  301
 /beer/black-sheep-brewery-milk-stout  /beer/black-sheep-brewery-milk-stout/  301
+/beer/black-sheep-milk-stout  /beer/black-sheep-milk-stout/  301
 /beer/black-sheep-milk-stout-alcohol-by-volume  /beer/black-sheep-milk-stout-alcohol-by-volume/  301
 /beer/blue-moon-belgian-style-wheat-beer  /beer/blue-moon-belgian-style-wheat-beer/  301
 /beer/boddingtons-draught-bitter-beer  /beer/boddingtons-draught-bitter-beer/  301
@@ -233,9 +239,12 @@
 /beer/crabbies-original-alcoholic-ginger-beer  /beer/crabbies-original-alcoholic-ginger-beer/  301
 /beer/cruzcampo-sevilla-lager-beer  /beer/cruzcampo-sevilla-lager-beer/  301
 /beer/cruzcampo-sevilla-orange-beer  /beer/cruzcampo-sevilla-orange-beer/  301
+/beer/damm-daura-damm-gluten-free-alcohol-free-beer  /beer/damm-daura-damm-gluten-free-alcohol-free-beer/  301
+/beer/damm-daura-damm-gluten-free-beer  /beer/damm-daura-damm-gluten-free-beer/  301
 /beer/daura-damm-gluten-free-alcohol-free-beer  /beer/daura-damm-gluten-free-alcohol-free-beer/  301
 /beer/daura-damm-gluten-free-beer  /beer/daura-damm-gluten-free-beer/  301
 /beer/days-brewing-lager  /beer/days-brewing-lager/  301
+/beer/days-brewing-lager-alcohol-free  /beer/days-brewing-lager-alcohol-free/  301
 /beer/delirium-belgian-strong-beer  /beer/delirium-belgian-strong-beer/  301
 /beer/desperados-tequila-flavoured-lager-beer  /beer/desperados-tequila-flavoured-lager-beer/  301
 /beer/double-barrelled-we-need-jungle  /beer/double-barrelled-we-need-jungle/  301
@@ -271,6 +280,7 @@
 /beer/full-circle-brew-co-me-vs-the-cat-people-west-coast-ipa  /beer/full-circle-brew-co-me-vs-the-cat-people-west-coast-ipa/  301
 /beer/full-circle-brew-co-oddballs-hippy-jungle-pale-ale  /beer/full-circle-brew-co-oddballs-hippy-jungle-pale-ale/  301
 /beer/fullers-fullers-griffin-gold-ale  /beer/fullers-fullers-griffin-gold-ale/  301
+/beer/fullers-griffin-gold-ale  /beer/fullers-griffin-gold-ale/  301
 /beer/fullers-griffin-gold-golden-ale-beer  /beer/fullers-griffin-gold-golden-ale-beer/  301
 /beer/fullers-london-pride-outstanding-amber-ale  /beer/fullers-london-pride-outstanding-amber-ale/  301
 /beer/fyne-ales-jarl-ale  /beer/fyne-ales-jarl-ale/  301
@@ -284,11 +294,13 @@
 /beer/greene-king-ipa  /beer/greene-king-ipa/  301
 /beer/greene-king-morland-oak-aged-strong-ale  /beer/greene-king-morland-oak-aged-strong-ale/  301
 /beer/greene-king-morland-old-crafty-hen-oak-aged-strong-ale  /beer/greene-king-morland-old-crafty-hen-oak-aged-strong-ale/  301
+/beer/greene-king-old-crafty-hen  /beer/greene-king-old-crafty-hen/  301
 /beer/greene-king-old-session-hen-beer  /beer/greene-king-old-session-hen-beer/  301
 /beer/greene-king-old-speckled-hen-distinctive-english-pale-ale  /beer/greene-king-old-speckled-hen-distinctive-english-pale-ale/  301
 /beer/greene-king-old-speckled-hen-english-pale-ale  /beer/greene-king-old-speckled-hen-english-pale-ale/  301
 /beer/greene-king-old-speckled-hen-zero  /beer/greene-king-old-speckled-hen-zero/  301
 /beer/greene-king-old-speckled-hen-zero-alcohol-free-english-pale-ale  /beer/greene-king-old-speckled-hen-zero-alcohol-free-english-pale-ale/  301
+/beer/greene-king-rich-and-malty-premium-ale  /beer/greene-king-rich-and-malty-premium-ale/  301
 /beer/guinness-draught-alcohol-free-stout-beer  /beer/guinness-draught-alcohol-free-stout-beer/  301
 /beer/guinness-draught-stout-beer  /beer/guinness-draught-stout-beer/  301
 /beer/guinness-draught-stout-beer-in  /beer/guinness-draught-stout-beer-in/  301
@@ -305,6 +317,7 @@
 /beer/hawkstone-premium-lager  /beer/hawkstone-premium-lager/  301
 /beer/hawkstone-wildthing-wildfarmed-lager  /beer/hawkstone-wildthing-wildfarmed-lager/  301
 /beer/heineken-alcohol-free-premium-lager-beer  /beer/heineken-alcohol-free-premium-lager-beer/  301
+/beer/heineken-desperados-tequila-flavoured-lager-beer  /beer/heineken-desperados-tequila-flavoured-lager-beer/  301
 /beer/heineken-lager-beer  /beer/heineken-lager-beer/  301
 /beer/heineken-lemon-elderflower-flavoured-beer-alcohol-free  /beer/heineken-lemon-elderflower-flavoured-beer-alcohol-free/  301
 /beer/heineken-nectarine-juniper-flavoured-beer-alcohol-free  /beer/heineken-nectarine-juniper-flavoured-beer-alcohol-free/  301
@@ -428,6 +441,7 @@
 /beer/robinsons-trooper-iron-maiden-premium-british-beer  /beer/robinsons-trooper-iron-maiden-premium-british-beer/  301
 /beer/roosters-double-hazy-assassin-hazy-dipa  /beer/roosters-double-hazy-assassin-hazy-dipa/  301
 /beer/roosters-hazy-faced-assassin-hazy-pale  /beer/roosters-hazy-faced-assassin-hazy-pale/  301
+/beer/roosters-peculier-assassin  /beer/roosters-peculier-assassin/  301
 /beer/roosters-roosters-brewery-baby-faced-assassin-american-ipa  /beer/roosters-roosters-brewery-baby-faced-assassin-american-ipa/  301
 /beer/rudgate-jorvik-flaxen-blonde-ale  /beer/rudgate-jorvik-flaxen-blonde-ale/  301
 /beer/salcombe-brewery-co-devon-amber  /beer/salcombe-brewery-co-devon-amber/  301
@@ -447,6 +461,7 @@
 /beer/saltaire-south-island-pale  /beer/saltaire-south-island-pale/  301
 /beer/san-miguel-especial-alcohol-free-0-lager-beer  /beer/san-miguel-especial-alcohol-free-0-lager-beer/  301
 /beer/san-miguel-especial-lager-beer  /beer/san-miguel-especial-lager-beer/  301
+/beer/san-miguel-especial-premium-lager-beer  /beer/san-miguel-especial-premium-lager-beer/  301
 /beer/san-miguel-premium-lager-beer  /beer/san-miguel-premium-lager-beer/  301
 /beer/sapporo-premium-beer  /beer/sapporo-premium-beer/  301
 /beer/schofferhofer-grapefruit  /beer/schofferhofer-grapefruit/  301
@@ -488,6 +503,7 @@
 /beer/staropramen-premium-czech-style-pilsner-lager-beer  /beer/staropramen-premium-czech-style-pilsner-lager-beer/  301
 /beer/stella-artois-belgium-premium-lager-beer  /beer/stella-artois-belgium-premium-lager-beer/  301
 /beer/stella-artois-lager  /beer/stella-artois-lager/  301
+/beer/stella-artois-lager-beer  /beer/stella-artois-lager-beer/  301
 /beer/stewart-brewing-edinburgh-gold-golden-ale  /beer/stewart-brewing-edinburgh-gold-golden-ale/  301
 /beer/stewart-brewing-hollyrood-pale-ale  /beer/stewart-brewing-hollyrood-pale-ale/  301
 /beer/stewart-brewing-mixed-cube  /beer/stewart-brewing-mixed-cube/  301

@@ -451,12 +451,6 @@
     <priority>0.6</priority>
   </url>  <!-- GENERATED PAGES: scripts/buildPages.js (npm run pages), do not edit by hand -->
   <url>
-    <loc>https://mybeerfinder.co.uk/beer/greene-king-abbot-ale-strong-bitter/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mybeerfinder.co.uk/beer/adnams-broadside-premium-ale/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -512,6 +506,12 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/beer/badger-iron-hart-pale-ale/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/beer/badger-tanglefoot-traditional-golden-ale/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -835,6 +835,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mybeerfinder.co.uk/beer/duvel-tripel-hop-citra-belgian-ipa-beer/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mybeerfinder.co.uk/beer/ossett-excelsius-nitro-dry-hopped-pale-ale/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -860,6 +866,12 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/beer/full-circle-brew-co-looper-ipa/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/beer/fullers-griffin-gold-ale/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -943,6 +955,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mybeerfinder.co.uk/beer/wychwood-hobgoblin-session-ipa-ale-beer/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mybeerfinder.co.uk/beer/ilkley-pale-ale/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -1015,12 +1033,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/beer/wychwood-king-goblin-imperial-ruby-beer/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mybeerfinder.co.uk/beer/ossett-king-rat-hazy-ipa/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -1064,6 +1076,12 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/beer/kirkstall-virtuous-session-ipa/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/beer/kronenbourg-1664-lager-beer/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1129,12 +1147,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/beer/badger-mcewans-champion-ale-beer/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mybeerfinder.co.uk/beer/neon-raptor-boneless-neipa/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -1183,6 +1195,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mybeerfinder.co.uk/beer/northern-monk-tank-petrol-citra-hazy-ddh-ipa/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mybeerfinder.co.uk/beer/northern-monk-transient-hazy-ipa/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -1196,12 +1214,6 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/beer/greene-king-old-session-hen-beer/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mybeerfinder.co.uk/beer/greene-king-old-speckled-hen-distinctive-english-pale-ale/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1292,12 +1304,6 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/beer/robinsons-brewery-trooper-pale-ale/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mybeerfinder.co.uk/beer/robinsons-trooper-iron-maiden-premium-british-beer/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1411,12 +1417,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/beer/shipyard-session-apa-ale-beer/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mybeerfinder.co.uk/beer/sierra-nevada-california-ipa-citrusy-and-sessionable-ale/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -1477,6 +1477,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mybeerfinder.co.uk/beer/st-austell-brewery-anthem-session-pale-ale/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mybeerfinder.co.uk/beer/st-austell-brewery-proper-job-cornish-ipa/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -1508,6 +1514,18 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/beer/st-ives-brewery-whistling-up-the-wind-ipa/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/beer/staropramen-premium-czech-style-pilsner-lager-beer/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/beer/stella-artois-lager-beer/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1556,12 +1574,6 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/beer/timothy-taylors-landlord-pale-ale/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mybeerfinder.co.uk/beer/timothy-taylors-landlord-pale/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1729,18 +1741,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/hops/fuggles/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mybeerfinder.co.uk/hops/challenger/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://mybeerfinder.co.uk/hops/first-gold/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -1748,6 +1748,12 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/hops/citra/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/hops/fuggles/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1796,6 +1802,12 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/hops/cascade/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/hops/challenger/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1981,6 +1993,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mybeerfinder.co.uk/hops/hallertau-tradition/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mybeerfinder.co.uk/hops/target/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -2011,6 +2029,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mybeerfinder.co.uk/hops/ella/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/hops/topaz/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mybeerfinder.co.uk/hops/super-styrian/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -2029,12 +2059,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/hops/topaz/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://mybeerfinder.co.uk/hops/sultana/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -2042,6 +2066,12 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/hops/superdelic/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/hops/strisselspalt/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -2101,6 +2131,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mybeerfinder.co.uk/hops/olicana/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/hops/jester/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mybeerfinder.co.uk/hops/harlequin/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mybeerfinder.co.uk/hops/motueka/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -2131,19 +2179,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/greene-king/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mybeerfinder.co.uk/brewery/adnams/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/angelo/</loc>
+    <loc>https://mybeerfinder.co.uk/brewery/angelo-poretti/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2167,12 +2209,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/asquith/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mybeerfinder.co.uk/brewery/athletic-brewing/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -2191,7 +2227,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/banks/</loc>
+    <loc>https://mybeerfinder.co.uk/brewery/banks-beer/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2269,7 +2305,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/blue/</loc>
+    <loc>https://mybeerfinder.co.uk/brewery/blue-moon/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2419,13 +2455,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/daura/</loc>
+    <loc>https://mybeerfinder.co.uk/brewery/damm/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/days/</loc>
+    <loc>https://mybeerfinder.co.uk/brewery/days-brewing/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2437,7 +2473,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/desperados/</loc>
+    <loc>https://mybeerfinder.co.uk/brewery/heineken/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2503,7 +2539,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/estrella/</loc>
+    <loc>https://mybeerfinder.co.uk/brewery/estrella-galicia/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2563,6 +2599,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mybeerfinder.co.uk/brewery/greene-king/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mybeerfinder.co.uk/brewery/guinness/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -2594,12 +2636,6 @@
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/brewery/hawkstone/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mybeerfinder.co.uk/brewery/heineken/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2809,19 +2845,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/old/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mybeerfinder.co.uk/brewery/paulaner/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/peculier/</loc>
+    <loc>https://mybeerfinder.co.uk/brewery/roosters/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2845,19 +2875,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/red/</loc>
+    <loc>https://mybeerfinder.co.uk/brewery/red-stripe/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mybeerfinder.co.uk/brewery/robinsons/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mybeerfinder.co.uk/brewery/roosters/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2971,7 +2995,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/stella/</loc>
+    <loc>https://mybeerfinder.co.uk/brewery/stella-artois/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2983,7 +3007,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/super/</loc>
+    <loc>https://mybeerfinder.co.uk/brewery/super-bock/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -3085,7 +3109,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mybeerfinder.co.uk/brewery/wold/</loc>
+    <loc>https://mybeerfinder.co.uk/brewery/wold-top/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

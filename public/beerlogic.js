@@ -325,7 +325,35 @@ const NAME_ALIASES = [
     [/\babbot rich\s*&\s*malty\b/gi, "Abbot"],
     [/\blandlord strong pale ale\b/gi, "Landlord Pale Ale"],
     [/\bheathen extra hazy\b/gi, "Heathen Hazy"],
-    [/\bvirtuous aromatic\b/gi, "Virtuous"]
+    [/\bvirtuous aromatic\b/gi, "Virtuous"],
+    // Dec 2026 scrape (Tesco's full range): the same beer under two wordings.
+    // A brand printed twice ("Greene King Greene King ...").
+    [/\b([A-Za-z']+\s+[A-Za-z']+)\s+\1\b/gi, "$1"],
+    [/\bcorona extra la cerveza mas fina\b/gi, "Corona Extra"],
+    [/\bsol cerveza original de mexico\b/gi, "Sol Original"],
+    [/\bmodelo especial (cerveza|mexican lager)\b/gi, "Modelo Especial"],
+    [/\befes pilsener the mediterranean\b/gi, "EFES The Mediterranean Beer"], // Efes Pilsener's tagline
+    [/\bestrella damm barcelona\b/gi, "Estrella Damm"],
+    [/\bstella artois belgium premium lager\b/gi, "Stella Artois Lager"],
+    [/\bnastro azzurro italian beer\b/gi, "Nastro Azzurro Lager Beer"],
+    [/\bcarlsberg danish pilsner\b/gi, "Carlsberg Pilsner"],
+    [/\bbirra moretti premium\b/gi, "Birra Moretti"],                   // its one regular lager,
+    [/\bsan miguel premium lager\b/gi, "San Miguel Especial Premium Lager"],
+    [/\babbot ale strong bitter\b/gi, "Abbot Ale"],
+    [/\bspeckled hen distinctive\b/gi, "Speckled Hen"],
+    [/\bstout beer in\b/gi, "Stout Beer"],                      // "... Beer In Can"
+    [/\btrooper iron maiden premium british beer\b/gi, "Trooper"], // Robinsons Trooper
+    [/^king goblin imperial ruby\b/gi, "Hobgoblin King Goblin"],
+    [/\bhoegaarden white beer\b/gi, "Hoegaarden Belgian Wheat Beer"],
+    [/\btimothy taylors\b/gi, "Timothy Taylor's"],
+    [/\bshipyard session apa\b/gi, "Shipyard American Session Pale"],
+    [/\bgriffin gold golden ale\b/gi, "Griffin Gold Ale"],
+    [/\bmorland oak-aged strong ale\b/gi, "Old Crafty Hen"],          // shops once listed it "Morland Old Crafty Hen Oak-Aged Strong Ale"
+    [/\bfullers\b/gi, "Fuller's"],                                  // "Fullers Griffin Gold"
+    [/\btangle foot\b/gi, "Tanglefoot"],                          // Badger Tanglefoot
+    [/\balcohol by volume\b/gi, "ABV"],
+    [/\u2019/g, "'"],                                            // curly apostrophe (McEwan’s)
+    [/^budweiser\s*$/i, "Budweiser Lager"]                        // "Budweiser 660ml"
 ];
 
 function applyAliases(s) {
@@ -334,6 +362,12 @@ function applyAliases(s) {
 }
 
 function cleanName(title) {
+    return applyAliases(cleanNameRaw(title));
+}
+
+// cleanName without the NAME_ALIASES fixes: the wording a card had before a
+// merge rule existed (kept on the beer so older ticks still match it).
+function cleanNameRaw(title) {
     const s = deHomoglyph(String(title || ""))
         .replace(/\d+\s*[x×]\s*\d+\s*ml/gi, " ")
         .replace(/\d+\s*(ml|cl|l|litre|litres|pint|pints)\b/gi, " ")
@@ -349,7 +383,7 @@ function cleanName(title) {
         .replace(/\s+/g, " ")
         .replace(/[-–,]\s*$/, "")
         .trim();
-    return applyAliases(s);
+    return s;
 }
 
 // Supermarket own-brand beers are brewed by third parties but sold only under
@@ -394,7 +428,22 @@ const BRAND_BREWERY = [
     ["fierce ", "Fierce Beer"],
     ["morland ", "Greene King"],            // Old Crafty Hen etc, a Greene King brand
     ["cherry chouffe", "La Chouffe"],
-    ["chouffe ", "La Chouffe"]
+    ["chouffe ", "La Chouffe"],
+    ["old crafty hen", "Greene King"],      // Morland brand, Greene King
+    ["peculier assassin", "Rooster's"],     // Rooster's x Theakston collab; Rooster's brews the cans
+    ["asquith", "Asda"],                    // Asda's own Asquith 1965 range (shown as Asda Exclusive)
+    ["budweiser budvar", "Budweiser Budvar"],
+    ["angelo poretti", "Angelo Poretti"],
+    ["banks caribbean", "Banks Beer"],      // Banks Barbados, not Banks's of Wolverhampton
+    ["blue moon", "Blue Moon"],
+    ["red stripe", "Red Stripe"],
+    ["super bock", "Super Bock"],
+    ["stella artois", "Stella Artois"],
+    ["estrella galicia", "Estrella Galicia"],
+    ["daura damm", "Damm"],
+    ["desperados", "Heineken"],            // a Heineken brand
+    ["wold top", "Wold Top"],
+    ["days brewing", "Days Brewing"]
 ];
 
 // Soft drinks that turn up on the shops' beer searches (J2O, Fever-Tree
@@ -515,8 +564,8 @@ function identityWords(clean, brewery) {
 
 // Does this beer read as alcohol-free? (name says AF / alcohol-free / 0.0 / 0.5)
 function looksAlcoholFree(name) {
-    // Lucky Saint only brews alcohol-free beer, but not every title says so.
-    return /\baf\b|alcohol[\s-]?free|non[\s-]?alcoholic|\b0\.0\b|\b0\.5\b|\blucky saint\b/i.test(String(name || ""));
+    // Lucky Saint and Days only brew alcohol-free beer, but not every title says so.
+    return /\baf\b|alcohol[\s-]?free|non[\s-]?alcoholic|\b0\.0\b|\b0\.5\b|\blucky saint\b|\bdays brewing\b/i.test(String(name || ""));
 }
 
 
@@ -563,7 +612,9 @@ function buildCatalogBeers(catalog, curated, knownBreweries = []) {
         if (!clean) continue;
 
         const text = product.text || product.title;
-        const match = findCurated(text);
+        // Try the shop's own wording first, then our cleaned-up name, so an
+        // alias fix ("Tangle Foot" -> "Tanglefoot") also finds its hop entry.
+        const match = findCurated(text) || findCurated(clean);
         const brewery = match ? match.brewery : deriveBrewery(clean, breweries);
 
         const identity = identityWords(clean, brewery);
@@ -573,11 +624,12 @@ function buildCatalogBeers(catalog, curated, knownBreweries = []) {
         const sig = `${breweryKey}||${[...identity].sort().join(" ")}`;
 
         if (!groups.has(sig)) {
-            groups.set(sig, { brewery, names: [], match: null, stores: new Map() });
+            groups.set(sig, { brewery, names: [], rawNames: [], match: null, stores: new Map() });
         }
 
         const g = groups.get(sig);
         g.names.push(clean);
+        g.rawNames.push(cleanNameRaw(product.title));
         if (match && !g.match) g.match = match;
         // Keep the longest brewery description we've seen for this beer (if a
         // scraper has captured a real product description, not the tile text).
@@ -651,6 +703,9 @@ function buildCatalogBeers(catalog, curated, knownBreweries = []) {
 
         beers.push({
             name,
+            // Every wording this beer was listed under, so a tick saved
+            // against an older card name still counts after cards merge.
+            names: [...new Set([...g.names, ...g.rawNames])],
             brewery: displayBrewery(match ? match.brewery : (g.brewery || deriveBrewery(name, breweries))),
             style,
             abv,

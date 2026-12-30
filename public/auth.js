@@ -30,14 +30,20 @@ function beerKey(beer) {
 // "brewery" ("Full Circle ..." -> "Full", "Liquid Visions ..."), so ticks
 // saved then used that. Counting those old keys too means fixing a brewery
 // name never loses anyone's ticks.
+// When two cards are merged into one, a tick saved under either card's old
+// name still counts: `names` lists every wording the beer is sold under.
 function beerKeys(beer) {
     const keys = [beerKey(beer)];
-    const parts = String(beer.name || "").split(/\s+/).filter(Boolean);
-    [1, 2].forEach(n => {
-        if (parts.length <= n) return;
-        const k = beerKey({ brewery: parts.slice(0, n).join(" "), name: beer.name });
-        if (!keys.includes(k)) keys.push(k);
-    });
+    const add = k => { if (!keys.includes(k)) keys.push(k); };
+    const names = [beer.name, ...(beer.names || [])].filter(Boolean);
+    for (const name of names) {
+        add(beerKey({ brewery: beer.brewery, name }));
+        const parts = String(name).split(/\s+/).filter(Boolean);
+        [1, 2].forEach(n => {
+            if (parts.length <= n) return;
+            add(beerKey({ brewery: parts.slice(0, n).join(" "), name }));
+        });
+    }
     return keys;
 }
 

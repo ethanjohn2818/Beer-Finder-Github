@@ -661,5 +661,37 @@
       "Resin"
     ],
     "notes": "High-alpha Australian hop, dank and resinous with tropical lychee and grassy notes."
+  },
+  "Strisselspalt": {
+    "flavours": [
+      "Floral",
+      "Spicy",
+      "Citrus"
+    ],
+    "notes": "French aroma hop from Alsace, delicate floral and spicy with a light citrus edge."
+  },
+  "Hallertau Tradition": {
+    "flavours": [
+      "Floral",
+      "Herbal",
+      "Grassy"
+    ],
+    "notes": "German aroma hop, a hardier Hallertau, mild floral and herbal."
+  },
+  "Olicana": {
+    "flavours": [
+      "Mango",
+      "Grapefruit",
+      "Passion Fruit"
+    ],
+    "notes": "Modern British hop, mango, grapefruit and passion fruit."
+  },
+  "Jester": {
+    "flavours": [
+      "Grapefruit",
+      "Lychee",
+      "Blackcurrant"
+    ],
+    "notes": "Modern British hop, grapefruit, lychee and blackcurrant."
   }
 }
