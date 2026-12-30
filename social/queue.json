@@ -320,33 +320,41 @@
         "or": "Swipe →"
       },
       {
-        "type": "cream",
-        "pill": "For the hop lover",
+        "type": "split",
+        "kicker": "For the",
+        "word": "hop lover",
         "big": "Athletic Brewing Run Wild IPA",
-        "text": "One of the best known alcohol-free IPAs."
+        "text": "One of the best known alcohol-free IPAs.",
+        "colour": "#3f6b4f"
       },
       {
-        "type": "cream",
-        "pill": "For the lager crowd",
+        "type": "split",
+        "kicker": "For the",
+        "word": "lager crowd",
         "big": "Lucky Saint",
-        "text": "An unfiltered alcohol-free lager that tastes like a proper pint."
+        "text": "An unfiltered alcohol-free lager that tastes like a proper pint.",
+        "colour": "#ee8c1c"
       },
       {
-        "type": "cream",
-        "pill": "For the ale drinker",
+        "type": "split",
+        "kicker": "For the",
+        "word": "ale drinker",
         "big": "Adnams Ghost Ship 0.5%",
-        "text": "A low-strength take on a well-loved British ale."
+        "text": "A low-strength take on a well-loved British ale.",
+        "colour": "#a8441f"
       },
       {
-        "type": "cream",
-        "pill": "For the dark beer fan",
+        "type": "split",
+        "kicker": "For the",
+        "word": "dark beer fan",
         "big": "Guinness 0.0",
-        "text": "Keeps that creamy, roasty character."
+        "text": "Keeps that creamy, roasty character.",
+        "colour": "#2b2c38"
       },
       {
         "type": "photo",
-        "photo": "27623563",
-        "pos": "50% 60%",
+        "photo": "1269025",
+        "pos": "60% 50%",
         "shade": "dark",
         "pin": true,
         "pill": "Save this for January",
@@ -378,25 +386,29 @@
     "format": "image",
     "slides": [
       {
-        "type": "list",
+        "type": "scale",
         "title": "Drinking it",
         "accent": "too cold?",
         "rows": [
           [
             "Craft lager & wheat beer",
-            "4 to 7°C"
+            "4 to 7°C",
+            "#2f7fb8"
           ],
           [
             "Pale ales & IPAs",
-            "7 to 10°C"
+            "7 to 10°C",
+            "#3f8f6b"
           ],
           [
             "Bitter & amber ale",
-            "11 to 13°C"
+            "11 to 13°C",
+            "#d98a1c"
           ],
           [
             "Imperial stout & barley wine",
-            "12 to 14°C"
+            "12 to 14°C",
+            "#a8441f"
           ]
         ]
       }
@@ -448,41 +460,34 @@
     "format": "carousel",
     "slides": [
       {
-        "type": "photo",
-        "photo": "27623563",
-        "pos": "50% 60%",
-        "shade": "dark",
-        "pin": true,
-        "pill": "What does DDH mean?",
-        "text": "It's on the can.\nHere's the **plain English**.",
-        "or": "Swipe →"
+        "type": "define",
+        "word": "DDH",
+        "say": "It's on the can. What is it?",
+        "text": "Swipe for the **plain English**. →"
       },
       {
-        "type": "cream",
-        "pill": "Dry-hopped",
-        "big": "Hops added after the boil",
-        "text": "Lots of aroma and flavour, without much extra bitterness."
+        "type": "define",
+        "word": "Dry-hopped",
+        "say": "adjective",
+        "text": "Hops added **after the boil**: lots of aroma and flavour, without much extra bitterness."
       },
       {
-        "type": "cream",
-        "pill": "DDH",
-        "big": "Double dry-hopped",
-        "text": "An extra-big or second dose. Expect it to be loud, fruity and aromatic."
+        "type": "define",
+        "word": "DDH",
+        "say": "double dry-hopped",
+        "text": "An **extra-big or second dose**. Expect it to be loud, fruity and aromatic."
       },
       {
-        "type": "cream",
-        "pill": "The catch",
-        "big": "Drink it fresh",
-        "text": "Hop aroma is fragile, so these taste best within weeks of canning."
+        "type": "define",
+        "word": "Fresh",
+        "say": "the catch",
+        "text": "Hop aroma is fragile, so these taste best **within weeks of canning**."
       },
       {
-        "type": "photo",
-        "photo": "27623563",
-        "pos": "50% 60%",
-        "shade": "dark",
-        "pin": true,
-        "pill": "Save this for the beer aisle",
-        "text": "Find hoppy beers on\nmybeerfinder.co.uk"
+        "type": "define",
+        "word": "Save this",
+        "say": "for the beer aisle",
+        "text": "Find hoppy beers on **mybeerfinder.co.uk**"
       }
     ],
     "caption": "DDH, dry-hopped... what does it actually mean? 🌿\n\nSwipe for the plain English version 👉 and save it for your next trip down the beer aisle.\n\nWhich beer word confuses you most? 👇\n\n🔍 mybeerfinder.co.uk\n\n#hops #ddh #craftbeer #beertips #mybeerfinder"

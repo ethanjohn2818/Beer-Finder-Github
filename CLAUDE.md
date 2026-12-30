@@ -252,6 +252,9 @@ posting (Dec 2026), feed and Story.
   *photo* post (beer photography, few words) and a *designed* one (cream or
   navy graphic, list, carousel); mix statics, carousels and videos; never the
   same design twice running. Hooks are conversational and end in a question.
+  **Designed posts must not look alike:** rotate the layouts (`cream`, `list`,
+  `split`, `scale`, `define`) so no two designed posts in a row (or in the same
+  week, where possible) share one, or add a new layout to `design.js`.
   The old data-template posts (same video every day) were rejected.
 - `social/queue.json` holds one hand-written entry per date (`style`,
   `format` image|carousel|reel, `slides`, `caption`). Facts only from the

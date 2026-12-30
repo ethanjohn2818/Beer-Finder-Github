@@ -4,6 +4,9 @@
 //   { type:"photo", photo, pos, shade, pin, pill, text, or, bottom }
 //   { type:"cream", pill, big, text }
 //   { type:"list", title, accent, rows:[[name, detail]] }
+//   { type:"split", kicker, word, big, text, colour }
+//   { type:"scale", title, accent, rows:[[name, temperature, colour]] }
+//   { type:"define", kicker, word, say, text }
 // Photos live in social/photos/ (Pexels licence, file name = Pexels id).
 const fs = require("fs");
 const os = require("os");
@@ -30,7 +33,7 @@ function html(s, H) {
 .bg{position:absolute;inset:0;background-size:cover}.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:${tall ? "220px 80px 320px" : "70px 80px"}}
 .pin{width:150px;margin-bottom:36px}.pill{background:#fff;color:#2b2c38;border-radius:28px;padding:10px 44px;font-size:58px;font-weight:700;line-height:1.3}
 .or{background:#ee8c1c;border-radius:28px;padding:14px 40px;font-size:42px;font-weight:600;margin-top:24px}
-.url{position:absolute;left:0;right:0;bottom:${tall ? 230 : 48}px;font-size:34px}
+.url{position:absolute;text-align:center;left:0;right:0;bottom:${tall ? 230 : 48}px;font-size:34px}
 .cream{background:#fae3c8;color:#2b2c38}.cream .url{color:#c96f08}
 .navy{background:radial-gradient(circle at 100% 0,rgba(238,140,28,.45),transparent 45%),radial-gradient(circle at 0 100%,rgba(238,140,28,.35),transparent 45%),#2b2c38}
 h1{font-size:92px;line-height:1.1;font-weight:700}h1 b{color:#ee8c1c}p{font-size:44px;line-height:1.45}
@@ -53,6 +56,34 @@ ${s.pill ? `<div class=pill>${esc(s.pill)}</div>` : ""}${s.text ? `<p style="mar
     if (s.type === "list") {
         return `${css}<body class=navy><div class=c>${pin}<h1>${esc(s.title)}<br><b>${esc(s.accent)}</b></h1>
 <div style="width:100%;margin-top:28px">${s.rows.map(([a, c]) => `<div class=row><b>${esc(a)}</b>${esc(c)}</div>`).join("")}</div></div>${url}</body>`;
+    }
+    // A bold colour block over cream: one pick per slide.
+    if (s.type === "split") {
+        const top = tall ? 46 : 44;
+        return `${css}<body style="background:#fae3c8;color:#2b2c38;text-align:left">
+<div style="position:absolute;left:0;right:0;top:0;height:${top}%;background:${s.colour || "#ee8c1c"};color:#fff;padding:0 80px 60px;display:flex;flex-direction:column;justify-content:flex-end">
+<div style="font-size:40px;font-weight:600">${esc(s.kicker)}</div><h1 style="font-size:118px;line-height:1.02">${rich(s.word)}</h1></div>
+<div style="position:absolute;left:80px;right:80px;top:${top}%;padding-top:70px"><h1 style="font-size:70px">${rich(s.big)}</h1><p style="margin-top:36px">${rich(s.text)}</p></div>
+<div class=url style="color:#c96f08;text-align:left;left:80px">www.mybeerfinder.co.uk</div>${pin.replace("class=pin", `style="position:absolute;right:70px;bottom:${tall ? 230 : 48}px;width:100px"`)}</body>`;
+    }
+    // A thermometer: rows run cold to warm, [name, temperature, colour].
+    if (s.type === "scale") {
+        return `${css}<body style="background:#fff;color:#2b2c38;text-align:left">
+<div style="position:absolute;inset:0;padding:${tall ? "230px 80px 340px" : "80px 80px 150px"};display:flex;flex-direction:column">
+<h1>${esc(s.title)}<br><b>${esc(s.accent)}</b></h1>
+<div style="flex:1;display:flex;margin-top:50px"><div style="width:56px;border-radius:40px;background:linear-gradient(${s.rows.map(r => r[2]).join(",")})"></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:space-around;padding-left:56px">${s.rows.map(([a, t, c]) => `<div><div style="font-size:78px;font-weight:700;color:${c};line-height:1.1">${esc(t)}</div><div style="font-size:40px">${esc(a)}</div></div>`).join("")}</div></div></div>
+<div class=url style="color:#c96f08">www.mybeerfinder.co.uk</div></body>`;
+    }
+    // A dictionary entry on paper.
+    if (s.type === "define") {
+        return `${css}<body style="background:#fbf7f0;color:#2b2c38;text-align:left">
+<div style="position:absolute;left:0;top:0;bottom:0;width:34px;background:#ee8c1c"></div>
+<div style="position:absolute;inset:0;padding:${tall ? "220px 100px 340px 130px" : "70px 90px 140px 120px"};display:flex;flex-direction:column;justify-content:center">
+<div style="font-size:38px;color:#c96f08;font-weight:600">${esc(s.kicker || "The beer dictionary")}</div>
+<h1 style="font-size:${s.word.length > 9 ? 110 : 170}px;margin-top:30px;border-bottom:4px solid #2b2c38;padding-bottom:24px">${esc(s.word)}</h1>
+<p style="margin-top:28px;color:#77727a">${esc(s.say)}</p><p style="margin-top:44px;font-size:56px;line-height:1.4">${rich(s.text)}</p></div>
+<div class=url style="color:#c96f08">www.mybeerfinder.co.uk</div></body>`;
     }
     throw new Error(`Unknown slide type "${s.type}"`);
 }
