@@ -354,5 +354,154 @@
       }
     ],
     "caption": "Happy New Year! 🎉🍻\n\nDoing Dry January? Here are four alcohol-free picks worth a try. Swipe 👉 and save it for later.\n\nAre you in this year? 👇\n\n🔍 mybeerfinder.co.uk\n\n#happynewyear #dryjanuary #alcoholfreebeer #craftbeer #mybeerfinder"
+  },
+  {
+    "date": "2027-01-02",
+    "style": "photo",
+    "format": "image",
+    "slides": [
+      {
+        "type": "photo",
+        "photo": "1552630",
+        "pos": "42% 50%",
+        "shade": "bottom",
+        "bottom": true,
+        "pill": "New year, new beer?",
+        "or": "Name your first find"
+      }
+    ],
+    "caption": "New year, new beer? 🍺\n\nOne style you've never tried but keep meaning to. What is it? 👇\n\n🔍 Find your next one at mybeerfinder.co.uk\n\n#newyear #trysomethingnew #craftbeer #beerlover #mybeerfinder"
+  },
+  {
+    "date": "2027-01-03",
+    "style": "designed",
+    "format": "image",
+    "slides": [
+      {
+        "type": "list",
+        "title": "Drinking it",
+        "accent": "too cold?",
+        "rows": [
+          [
+            "Craft lager & wheat beer",
+            "4 to 7°C"
+          ],
+          [
+            "Pale ales & IPAs",
+            "7 to 10°C"
+          ],
+          [
+            "Bitter & amber ale",
+            "11 to 13°C"
+          ],
+          [
+            "Imperial stout & barley wine",
+            "12 to 14°C"
+          ]
+        ]
+      }
+    ],
+    "caption": "Your fridge might be hiding the flavour 🥶\n\nA home fridge runs at about 3 to 5°C, so most craft beer is better with a little while out before you pour. Are you a straight-from-the-fridge person? 👇\n\n🔍 mybeerfinder.co.uk\n\n#beertips #craftbeer #beerlover #ukbeer #mybeerfinder"
+  },
+  {
+    "date": "2027-01-04",
+    "style": "photo",
+    "format": "reel",
+    "slides": [
+      {
+        "type": "photo",
+        "photo": "12360534",
+        "shade": "mid",
+        "pill": "First Monday back"
+      },
+      {
+        "type": "photo",
+        "photo": "27623563",
+        "pos": "50% 60%",
+        "shade": "light",
+        "bottom": true,
+        "pill": "Inbox: full"
+      },
+      {
+        "type": "photo",
+        "photo": "1552630",
+        "pos": "42% 50%",
+        "shade": "light",
+        "bottom": true,
+        "pill": "Willpower: low"
+      },
+      {
+        "type": "photo",
+        "photo": "1267363",
+        "pos": "65% 50%",
+        "shade": "mid",
+        "pin": true,
+        "pill": "What's your reward?",
+        "or": "Alcohol-free counts 👀"
+      }
+    ],
+    "caption": "First Monday back. We made it 😅\n\nWhat are you pouring tonight? Alcohol-free picks very much count 👇\n\n🔍 mybeerfinder.co.uk\n\n#mondaymood #dryjanuary #craftbeer #beerlover #mybeerfinder"
+  },
+  {
+    "date": "2027-01-05",
+    "style": "designed",
+    "format": "carousel",
+    "slides": [
+      {
+        "type": "photo",
+        "photo": "27623563",
+        "pos": "50% 60%",
+        "shade": "dark",
+        "pin": true,
+        "pill": "What does DDH mean?",
+        "text": "It's on the can.\nHere's the **plain English**.",
+        "or": "Swipe →"
+      },
+      {
+        "type": "cream",
+        "pill": "Dry-hopped",
+        "big": "Hops added after the boil",
+        "text": "Lots of aroma and flavour, without much extra bitterness."
+      },
+      {
+        "type": "cream",
+        "pill": "DDH",
+        "big": "Double dry-hopped",
+        "text": "An extra-big or second dose. Expect it to be loud, fruity and aromatic."
+      },
+      {
+        "type": "cream",
+        "pill": "The catch",
+        "big": "Drink it fresh",
+        "text": "Hop aroma is fragile, so these taste best within weeks of canning."
+      },
+      {
+        "type": "photo",
+        "photo": "27623563",
+        "pos": "50% 60%",
+        "shade": "dark",
+        "pin": true,
+        "pill": "Save this for the beer aisle",
+        "text": "Find hoppy beers on\nmybeerfinder.co.uk"
+      }
+    ],
+    "caption": "DDH, dry-hopped... what does it actually mean? 🌿\n\nSwipe for the plain English version 👉 and save it for your next trip down the beer aisle.\n\nWhich beer word confuses you most? 👇\n\n🔍 mybeerfinder.co.uk\n\n#hops #ddh #craftbeer #beertips #mybeerfinder"
+  },
+  {
+    "date": "2027-01-06",
+    "style": "photo",
+    "format": "image",
+    "slides": [
+      {
+        "type": "photo",
+        "photo": "1267363",
+        "pos": "68% 50%",
+        "shade": "bottom",
+        "bottom": true,
+        "pill": "Stout or porter?",
+        "or": "Pick a side"
+      }
+    ],
+    "caption": "Dark beer season is here 🖤\n\nStout or porter? And can you actually tell them apart? Be honest 👇\n\n🔍 mybeerfinder.co.uk\n\n#stout #porter #darkbeer #craftbeer #mybeerfinder"
   }
 ]
