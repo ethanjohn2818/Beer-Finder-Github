@@ -256,6 +256,9 @@ posting (Dec 2026), feed and Story.
   `split`, `scale`, `define`) so no two designed posts in a row (or in the same
   week, where possible) share one, or add a new layout to `design.js`.
   The old data-template posts (same video every day) were rejected.
+- **Strict alternation, photo then designed, every single day** (including
+  special days), and a designed post never opens on a photo (the grid shows the
+  first slide). `npm run check` enforces this on the queue.
 - `social/queue.json` holds one hand-written entry per date (`style`,
   `format` image|carousel|reel, `slides`, `caption`). Facts only from the
   site's data and blog, never invented. Keep a few days queued ahead; include

@@ -310,14 +310,12 @@
     "format": "carousel",
     "slides": [
       {
-        "type": "photo",
-        "photo": "7016492",
-        "pos": "40% 50%",
-        "shade": "dark",
-        "pin": true,
-        "pill": "Happy New Year! 🎉",
-        "text": "Doing **Dry January**?",
-        "or": "Swipe →"
+        "type": "split",
+        "kicker": "Happy New Year! 🎉",
+        "word": "Dry January?",
+        "big": "Four alcohol-free picks",
+        "text": "Swipe to find yours →",
+        "colour": "#5b3a6e"
       },
       {
         "type": "split",
@@ -352,13 +350,12 @@
         "colour": "#2b2c38"
       },
       {
-        "type": "photo",
-        "photo": "1269025",
-        "pos": "60% 50%",
-        "shade": "dark",
-        "pin": true,
-        "pill": "Save this for January",
-        "text": "Find them on\nmybeerfinder.co.uk"
+        "type": "split",
+        "kicker": "Save this",
+        "word": "for January",
+        "big": "Find them all",
+        "text": "on mybeerfinder.co.uk",
+        "colour": "#5b3a6e"
       }
     ],
     "caption": "Happy New Year! 🎉🍻\n\nDoing Dry January? Here are four alcohol-free picks worth a try. Swipe 👉 and save it for later.\n\nAre you in this year? 👇\n\n🔍 mybeerfinder.co.uk\n\n#happynewyear #dryjanuary #alcoholfreebeer #craftbeer #mybeerfinder"
@@ -444,8 +441,8 @@
       },
       {
         "type": "photo",
-        "photo": "1267363",
-        "pos": "65% 50%",
+        "photo": "14356408",
+        "pos": "45% 50%",
         "shade": "mid",
         "pin": true,
         "pill": "What's your reward?",

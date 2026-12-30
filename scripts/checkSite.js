@@ -298,6 +298,27 @@ if (data["beers.json"] && data["hops.json"]) {
     if (missing.size) err(`hops named in beers.json with no profile in hops.json: ${[...missing].join(", ")}`);
 }
 
+// ---- 7. Social queue: photo and designed posts alternate -------------
+// Katie's rule. A "designed" post must also LOOK designed on the profile
+// grid, so its first slide (the cover) is never a photo.
+try {
+    const queue = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "social", "queue.json"), "utf8"))
+        .filter(p => p.date >= "2026-12-31").sort((a, b) => a.date.localeCompare(b.date));
+    let prev = null, lastDesign = "";
+    for (const p of queue) {
+        const cover = p.slides[0].type;
+        if (prev && prev.style === p.style) err(`social/queue.json: ${prev.date} and ${p.date} are both "${p.style}" posts; alternate photo and designed`);
+        if (p.style === "designed") {
+            if (cover === "photo") err(`social/queue.json: ${p.date} is designed but opens on a photo`);
+            if (cover === lastDesign) err(`social/queue.json: ${p.date} repeats the last designed layout (${cover})`);
+            lastDesign = cover;
+        } else if (p.slides.some(s => s.type !== "photo")) {
+            err(`social/queue.json: ${p.date} is a photo post but has designed slides`);
+        }
+        prev = p;
+    }
+} catch (e) { err(`social/queue.json: ${e.message}`); }
+
 // ---- Report ------------------------------------------------------------
 for (const w of warnings) console.log(`WARN  ${w}`);
 for (const e of errors) console.log(`ERROR ${e}`);
