@@ -24,7 +24,8 @@
     "blog-seo": "node scripts/blogSeo.js",
     "thin-posts": "node scripts/thinPosts.js",
     "test": "node scripts/checkSite.js",
-    "social": "node scripts/social/post.js"
+    "social": "node scripts/social/post.js",
+    "keepalive": "node scripts/keepAlive.js"
   },
   "keywords": [],
   "author": "",

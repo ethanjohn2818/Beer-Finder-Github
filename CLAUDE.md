@@ -309,6 +309,13 @@ info@mybeerfinder.co.uk, which only holds this project) is a network secret for
 `xbjsmbnpcdtohutsofvg.supabase.co`, so the site's public RPCs can be called with
 the publishable key from `auth.js`.
 
+**Keep-alive (don't remove):** Supabase pauses free projects after about a
+week of low activity; it paused on 30 Dec 2026 and took sign-in, ticks and the
+leaderboard down until restored. `npm run keepalive` (scripts/keepAlive.js)
+checks the project's status via the Management API, restores it if paused, and
+calls the public `leaderboard` RPC. The daily social post runs it first thing
+(`post.js`, not in `--dry-run`), so the database is touched every day.
+
 **Email sign-up needs a custom SMTP provider.** With none set (as of 18 Dec
 2026), Supabase's built-in sender only emails members of the Supabase team and
 refuses everyone else ("Email address not authorized"), so no one signed up by

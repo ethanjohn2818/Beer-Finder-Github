@@ -16,6 +16,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 const os = require("os");
 const { shoot, renderReel } = require("./design");
+const { keepAlive } = require("../keepAlive");
 
 const ROOT = path.join(__dirname, "..", "..");
 const SOCIAL_DIR = path.join(ROOT, "public", "social");
@@ -196,6 +197,10 @@ async function render(post, dir) {
 }
 
 (async () => {
+    // Daily touch so Supabase never pauses the accounts database (and wake
+    // it if it has). Runs even on days the post is already done; never stops
+    // the post if Supabase misbehaves.
+    if (!DRY) keepAlive();
     const history = readHistory();
     if (!DRY && history.some(p => p.date === today && p.status === "posted")) {
         log(`Already posted today (${today}); nothing to do.`);
