@@ -185,5 +185,23 @@
     "facebook": "1550876204771593_122112287769579005",
     "instagram_story": "18107891873414380",
     "facebook_story": "1930901218352052"
+  },
+  {
+    "date": "2027-01-01",
+    "type": "designed",
+    "format": "carousel",
+    "files": [
+      "2027-01-01-carousel-myda9tvz-1.jpg",
+      "2027-01-01-carousel-myda9tvz-2.jpg",
+      "2027-01-01-carousel-myda9tvz-3.jpg",
+      "2027-01-01-carousel-myda9tvz-4.jpg",
+      "2027-01-01-carousel-myda9tvz-5.jpg",
+      "2027-01-01-carousel-myda9tvz-6.jpg"
+    ],
+    "status": "posted",
+    "instagram": "17877941640649020",
+    "facebook": "1550876204771593_122112586977579005",
+    "instagram_story": "18445684867176631",
+    "facebook_story": "1792980365135824"
   }
 ]
